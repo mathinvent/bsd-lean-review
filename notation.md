@@ -1,0 +1,6 @@
+# Reading key
+
+* I uses E = E_D with D = 7585. The reference curve E_1 has coefficient one. K is the Gaussian field. F is a character field and H a ray field. A denotes a class-group component. In III, A_m is instead the ordinary finite Selmer group. The class-group length at a split prime is over the p-adic integers.
+* In II, F is a Dirichlet series, K a Laplace transform and B a symmetric matrix. P_n is a sum over first primes and r and s are analytic order and rational rank. The e in a matrix product is the all-ones column. The exponential uses the real base.
+* In III, W is a normalized actual leading coefficient, not the assumption that the analytic order is four. W_p in V is a finite abscissa residue. R is always the full abscissa regulator in leading-term formulas. Analytic order is measured at 1 and the Taylor coefficient includes division by r factorial.
+* IV and V use v_p for the additive prime valuation, t for the torsion size, t_n for its n-kernel, S_n for the ordinary Selmer size and N(n) for the order of the corresponding Tate–Shafarevich kernel. For j at least two the square schedule is m_j = (4j)! and n_j = m_j squared. The convolution P(j) includes powers and bad factors. It differs from the first-prime statistic. The same smooth weight is held fixed in every limiting argument.

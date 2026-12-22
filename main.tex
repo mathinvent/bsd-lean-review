@@ -1,0 +1,311 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.95in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{142A40}\definecolor{sea}{HTML}{08675F}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F23}
+\fancyhead[R]{\small\color{ink}Research supplement}\fancyfoot[R]{\thepage}
+\linespread{1.06}\setlength{\parskip}{5pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Reg}{\mathrm{Reg}}\newcommand{\Sel}{\mathrm{Sel}}
+\newcommand{\ord}{\operatorname{ord}}\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\sectiontitle}[1]{{\color{sea}\section*{#1}}}
+\newtheorem{prop}{Proposition}
+\newtheorem{lem}{Lemma}
+\hypersetup{pdftitle={Ray units and a two-scale test for full BSD},pdfauthor={Andrew S. Rice},pdfsubject={F23 research supplement and validation}}
+\newcommand{\R}{\mathbf R}
+\newcommand{\C}{\mathbf C}
+\newcommand{\Gal}{\mathrm{Gal}}
+\begin{document}
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH NOTES \quad / \quad 22 DECEMBER 2026}\par
+{\LARGE\bfseries\color{ink} Ray units and a two-scale test for full BSD\par}
+\medskip
+
+We give finite prime exclusions for one CM curve, a signed rank statistic, a determinant filter and a two-sample equivalence for the full formula. The existence of the samples remains open. F18--F22 refer to earlier project notes. Formal verification is partial.
+
+\sectiontitle{I. The odd primes of bad reduction}
+\textbf{1. A local bound.}
+Put $K=\Q(i)$, $\delta=(1+i)^3$, $B=37\cdot41$, $D=5B$, $E_c:y^2=x^3-cx$, $E=E_D$, $J(x,y)=(-x,iy)$. Use rank four and rational torsion of order two from F18. For split odd $p$ take $\lambda\mid p$ (also denoting a generator). Let $F=K(E[\lambda])$, $G=\Gal(F/K)$, and $\chi$ its action on this line. Assume all decomposition groups at $2Dp$ act nontrivially. For $A$ the Teichm\"uller $\chi$-part of the $p$-class group of $F$ and $s_p=\dim_{\F_p}\Sha(E/\Q)[p]$,
+\[
+             3+s_p\le\dim_{\F_p} A/pA\le\operatorname{length}_{\Z_p} A. \tag{1}
+\]
+Restriction and averaging identify the rational $p$-Selmer group with invariants over $K$, locally as well as globally. Conjugation exchanges the factors, so $\Sel_\lambda(E/K)$ has dimension $4+s_p$. At places over $2Dp$ the local quotient has order $|\lambda|_v^{-1}$ with normalized absolute values. The deep formal logarithm gives this index on an open subgroup. The finite quotient contributes equal kernel and cokernel orders and the full kernel is trivial. Only $\lambda$ costs one dimension. Classes vanishing there restrict injectively to unramified homomorphisms over $F$ by good reduction elsewhere and $p\nmid |G|$. Class field theory gives (1) by equivariance.
+
+\textbf{2. Changing the curve at five.}
+For $\lambda=2+i$, $\lambda'=2-i$ and $0\ne P\in E[\lambda]$, $2P=-JP$ gives $2x^2/(x^2-D)=-i$ by duplication. Thus $x^2=D/(1-2i)$ and $t=y/((1+i)x)$ has $t^2=x$, $t^4=B(1+2i)$. For $E'=E_{B^3}$ on the $\lambda'$-line, conjugating gives $t'^2=-x'$ and $t'^4=B^3/(1+2i)$ with the same parameter convention. Thus $tt'\in B\mu_4$ and
+\[
+               F=K(t)=K(E'[\lambda']),\qquad [F:K]=4.             \tag{2}
+\]
+The valuation at $\lambda'$ proves the degree. Each parameter recovers both coordinates and $J$ multiplies it by $-i$. Opposite rotations give the same character since $(-2)^j=2^{-j}$ in $\F_5$. At $\lambda$ the radicand reduces to $4$, which is not a fourth power. At $\lambda'$ and above $B$ its valuation is one. At the dyadic place its imaginary coordinate is $2\bmod4$, impossible for a square of a Gaussian dyadic unit since the coordinates have opposite parity. This suffices for (1).
+
+\textbf{3. Characters on a ray group.}
+Use arithmetic Frobenius and primary $\alpha\equiv1\bmod\delta$. The CM formula for $E_c$ is $\alpha(c/\alpha)_4^{-1}$ away from $2c$ by quartic twisting from $E_1$ (F20, Step 2). Quartic reciprocity moves $D$ or $B$ to the denominator without a sign, since both are primary with norm $1\bmod8$. Take $H=K(\mathfrak f)$ the ray field with
+\[
+\begin{array}{c|c|c}
+ p&\mathfrak f & \chi(\alpha)\\ \hline
+ 5&(\delta B\lambda')&\alpha(\alpha/B)_4\bmod\lambda'\\
+ 37,41&(\delta D)&\alpha(\alpha/D)_4^{-1}\bmod\lambda
+\end{array}                                                       \tag{3}
+\]
+In the last row use $i=r_p$ modulo $\lambda$, where $r_5=2,r_{37}=6,r_{41}=9$. For residues $a,b$ on the $-r_p,+r_p$ lines the local factor is $a^j b^{1-j}$, $j=(p-1)/4$. For $p=37,41$ both exponents are nonzero modulo $p-1$ and together they generate $\Z$. CRT gives the full image and nontrivial inertia on both lines. Each other odd factor acts by a nontrivial quartic character. A generator $-1\bmod\delta$ and $1\bmod D$ acquires character $-1$ upon primary normalization since $(-1/D)_4=1$. This completes (1). In each row $F\subset H$ and $[F:K]=p-1$. Ramification away from $p$ excludes $\mu_p\subset F$ by degree.
+
+\textbf{4. Bounding the class component.}
+Let $U$ be the corresponding component of completed units of $F$. Dirichlet's theorem gives rank one by the regular action on complex places with the trivial summand removed. Step 3 gives torsion freeness. Take an $\mathcal O=\Z[i]$ generator $P$ of $E_1[\mathfrak f]$. For the division polynomial $\psi_7$ put
+\[
+ V=N_{H/F}(64^{48}\psi_7(P)^{-12}),\qquad
+ \operatorname{length} A\le\operatorname{length}(U/\Z_p V_\chi). \tag{4}
+\]
+Here $V_\chi=e_\chi V$ in the completed multiplicative group with $e_\chi=|G|^{-1}\sum_{g\in G}\widetilde\chi(g)^{-1}g$. Indeed Rubin's finite abelian Gras theorem applies to $F/K$, since the base has class number one and $p\nmid4[F:K]$ (Oukhaba--Vigui\'e, \href{https://arxiv.org/pdf/1102.0903}{1102.0903}, introduction and Remark 4.3). It gives equality with the index length for the entire elliptic unit component. To see inclusion, take the Robert function for lattices $\mathfrak f,7^{-1}\mathfrak f$ at $1$, with $(7)$ prime to $6\mathfrak f$. By the product and scaling rules (\href{https://arxiv.org/pdf/1311.3565}{1311.3565}, Sec.~3), its twelfth power after scaling to $E_1$ has discriminant factor $64^{48}/7^{12}$ and denominator $\prod_{Q\in (E_1[7]-0)/\pm}(x(P)-x(Q))^{12}$. This yields (4) since $\psi_7$ has leading coefficient 7. Changing generator gives a ray translate up to a Gaussian unit, harmless in this power. For a generator $\sigma$ of $G$, $V^{\sigma-1}$ belongs to Rubin's group by the cited norm description and $\sigma-1$ acts by a unit on this component.
+
+\textbf{5. Direct finite certificates.}
+At the prime $1+ki$ of norm $q=1+k^2$ in the table one has $i=k\bmod q$, complete splitting in $H$ and $p^4\mid q-1$. Use $T=(i,1-i)$ of annihilator $(\delta)$. For each $\ell\mid D$ choose a point of order $\ell$ on each $J$-line with eigenvalue $-r_\ell,+r_\ell$ on $E_1(\F_q)$. Drop the negative 5-line for $p=5$. Add to $T$ these points with all nonzero multipliers $a_\ell,b_\ell$ respectively. CRT gives exactly the ray orbit by primary normalization. Write $r_\ell^{e_\ell(u)}=u^{(\ell-1)/4}$ and $e$ for the sum over the paired factors. By (3) the inverse weights modulo $p$ are
+\[
+ w_5=2^{e(a)-e(b)}/b_5,\qquad w_p=r_p^{e(b)-e(a)}/b_p\quad(p=37,41).
+\]
+For each orbit point $P$ raise $\psi_7(P)$ to $(w_p^{p^3}\bmod p^4)(q-1)/p^4$ and multiply to get $\Psi$. The Teichm\"uller lift is exact modulo $p^4$. Grouping norm fibers gives $\Psi^{-12}$ for the reduction followed by the $(q-1)/p^4$ power of $(p-1)V_\chi$ because the constant has zero total weight.
+\[
+\begin{array}{r|r|r|r}
+p&k&\Psi&\Psi^{-12}\\\hline
+5&151700&13016648120&11194630722\\
+37&1122580&1207061014260&527032273226\\
+41&3731820&1576716120138&12689379422928
+\end{array}
+\]
+The direct programs in \texttt{checks} give the bases and products, with $8\,294\,400$ terms at 5 and four times as many in each other row. Nonidentity rules out $V_\chi\in p^4U$, so (1) and (4) force length three and $s_p=0$. This excludes the entire $p$-primary group over $\Q$ and also over $K$ by conjugation and restriction.
+
+\sectiontitle{II. A signed rank comparison using first primes}
+\textbf{6. Even powers.}
+For any elliptic curve over $\Q$, let $r=\ord_{z=1}L(E,z)$ and $s=\rank E(\Q)$. For $\Re z>1/2$ write
+\[
+ F(z)=-\sum_{p\ {\rm good}}\frac{a_p\log p}{p^{1+z}}
+ =\frac{L'}L(E,1+z)-\frac{L_2'}{L_2}(1+2z)+G(z).                 \tag{5}
+\]
+Here $a_p$ is the Frobenius trace and $L_2$ has the two squared unitary parameters at good primes and no bad factors. Differentiation in the second quotient is in its own argument. This subtracts all even powers. The correction is holomorphic for $\Re z>-1/6$ by summing $2(\log p)p^{-j(1/2+\Re z)}$ for $j\ge3$ and treating bad primes separately. By K. Conrad, \href{https://kconrad.math.uconn.edu/articles/eulerprod.pdf}{Partial Euler Products on the Critical Line}, Example 4.7, the second moment continues across the line of real part one with a simple zero at one and no other zeros or poles there, including in the CM case. Thus the residue at zero is $r-1/2$.
+
+\textbf{7. A finite exponential sum.}
+Let $w=2{\bf1}_{[1/2,1]}$, $W_n=w^{*n}$, $K(z)=2(e^z-e^{z/2})/z$ with $K(0)=1$. For $n\ge2$ Fourier inversion gives
+\[
+ P_n=-\sum_{p\ {\rm good}}\frac{a_p\log p}p W_n(\log p)
+ =\frac1{2\pi i}\int_{\Re z=1} F(z)K(z)^n\,dz .
+\]
+On $-1/7\le\Re z\le1$ and $|\Im z|\ge T>20$ we have $|K|\le 2(e+\sqrt e)/|\Im z|<1/2$. Absolute convergence on the original line and integrability of $|K|^2$ bound its tails exponentially. Choose $T$ avoiding zero ordinates. Shift only the truncated part to $-\eta$, $0<\eta<1/7$. Compactness up to height $2T$ in the second moment argument allows avoidance of all other second moment singularities and all boundary poles. Horizontal errors are exponentially small, as is the left edge by $|K|\le K(-\eta)<1$. Absorb residues with $|K|<1$. Thus for some $0<q<1$,
+\[
+ P_n=r-\tfrac12+\sum_{\xi\in S}m_\xi\xi^n+O_E(q^n),             \tag{6}
+\]
+where $S$ consists of distinct $K(\rho)$ of modulus at least one from noncentral zeros $1+\rho$ of the completion, with multiplicities added. The usual critical strip and the bound at height $T$ ensure finiteness. For $\Re\rho<0$ one has $|K(\rho)|\le K(\Re\rho)<1$.
+
+\textbf{8. Separating the constant mode.}
+For a surviving zero, $|\Re\rho|\le1/2$ implies $|\rho|\le 2(\sqrt e+e^{1/4})<2\pi$. For $\gamma=\Im\rho>0$, the arguments of $e^{t\rho}$ for $1/2\le t\le1$ are in $[\gamma/2,\gamma]\subset(0,2\pi)$, of width less than $\pi$. Their integral cannot be positive real. Conjugate for negative ordinates. Strict increase of $K$ on the real axis handles real zeros. Therefore $1\notin S$. Let $e$ now be $b=\lceil\log n\rceil$ ones and $H_{ij}=P_{n+i+j}$ for $0\le i,j<b$. The coefficient vector $a$ of $\prod_{\xi\in S}(v-\xi)/(1-\xi)$, eventually padded to length $b$, is real with $a^Te=1$ and bounded norm. For $B=H-(r-1/2)ee^T$,
+\[
+                  \|Ba\|_2=O_E(q^n).                             \tag{7}
+\]
+Each mode vanishes by evaluation of the polynomial. The remaining rows are bounded by a constant times $q^{n+i}$. This vector witnesses the estimate and need never be calculated.
+
+\textbf{9. Reciprocal of a quadratic form.}
+For real symmetric $B$, real $t$, $X=B+t ee^T$ and $\delta>0$ set $y=(X+i\delta I)^{-1}e$ and $z=e^Ty$. The inverse exists by real spectrum. Taking imaginary parts gives $-\Im z=\delta\|y\|_2^2>0$. With $a^Te=1$, multiply the equation by $a^T$ to get
+\[
+ |1-tz|\le \|(B+i\delta I)a\|_2\|y\|_2,\quad
+ \delta|z^{-1}-t|\le\|(B+i\delta I)a\|_2^2.                         \tag{8}
+\]
+Indeed $\delta\|y\|^2/|z|^2=\Im(z^{-1})\le|z^{-1}-t|$, and cancellation gives the bound.
+
+\textbf{10. A test for either sign of rank discrepancy.}
+Let $h_n=\log_2(\Theta_{2n}/\Theta_n)$ be the height-count statistic of F22, Step 9, so $h_n=s+O_E(n^{-2})$. For $X=H+(1/2-h_n)ee^T$ and $\delta=\exp(-\sqrt n)$, (7)--(8) give
+\[
+ \left[e^T(X+i\delta I)^{-1}e\right]^{-1}=r-h_n+O_E(\delta).       \tag{9}
+\]
+A real symmetric entry error at most $\delta/b$ has operator norm at most $\delta$ and leaves the stated order intact. The real part eventually rounds to $r-s$. Rank equality is equivalent to modulus below $1/2$ infinitely often, or eventually. This has no certified stopping point. An independent upper bound on the modulus is still required.
+
+\sectiontitle{III. Testing the marked leading term}
+\textbf{11. A sharp determinant obstruction.}
+For primitive $w=a+ib\in\Z[i]$ (so $\gcd(a,b)=1$) put $d_w(x)=\operatorname{dist}(wx,\Z[i])$ for real $x$. For a nearest $k+il$,
+\[
+ |w|^2 d_w(x)^2=(al-bk)^2+\bigl(|w|^2 x-ak-bl\bigr)^2.           \tag{10}
+\]
+If $|w|d_w(x)<1$, the determinant vanishes. B\'ezout gives $(k,l)=t(a,b)$ with $t\in\Z$, so $|x-t|=d_w(x)/|w|$. At equality the same conclusion holds unless $|w|^2x$ is integral, since a nonzero determinant must have modulus one and the second square must vanish. If $|w|^2=p$ is prime and $x$ has denominator prime to $p$, this exception forces $x$ integral and contradicts equality.
+
+\textbf{12. A quantitative bound.}
+For $N\ge1$ and $0<d<\operatorname{dist}(x,\Z)$,
+\[
+ \#\{w\ {\rm primitive}: |w|\le N,\ d_w(x)\le d\}\le (36Nd)^2. \tag{11}
+\]
+Indeed $(a,ax-k),(b,bx-l)$ lie in the box $[-N,N]\times[-d,d]$ in the unimodular lattice $\{(u,ux-v):u,v\in\Z\}$. They are independent by the zero determinant argument. Given a hit, fix one such pair of absolute determinant $D'$. Its sublattice has index $D'$. In each coset translate its half-open fundamental parallelogram by each lattice point of the coset in the box. The translates are disjoint in the triple box, so at most $36Nd/D'$ occur per coset. Sum and square since the ordered pair recovers $w$.
+
+\textbf{13. Rational tests.}
+For $E_D$ use $W=L^*/(4\Omega R)$, the first nonzero Taylor coefficient normalized by the full real period and full abscissa regulator, as in F22, Step 15. Use its inherited alternatives $r=2$ with $0<|W|<3\cdot10^{-174}$ or $r=4$ with $|W-1|<2.5\cdot10^{-175}$. Write $\mathcal B$ for $r=4,\ W=1$. For a good split prime $p$ choose $|w_p|^2=p$. At $n=\lceil\log_{13}p\rceil$ round the rational $Y_n$ of that step to a dyadic $y_p$ within $p^{-2}$. Since the earlier base is $\sqrt{13}$ and the error there is $O_E((\sqrt{13})^{-4n})$, $y_p=W+O_E(p^{-2})$. Set $M=10^{173}$ and
+\[
+ H_t(p)={\bf1}\left\{\min_{1\le m\le M,\ m\in\Z}d_{w_p}(m y_p)\le p^{-t}\right\},\qquad 0<t\le1/2. \tag{12}
+\]
+Give other primes value zero. On $\mathcal B$ every late good split prime passes. Otherwise each $mW$ has positive distance from $\Z$ by the enclosures. At $t=1/2$, (10) forces every late test to fail. Hence even an unbounded sequence of successes suffices at this endpoint.
+
+\textbf{14. Surviving trace mass.}
+Off $\mathcal B$, for $X/2<p\le X$ and fixed $m$ a success gives $d_{w_p}(mW)\le 2^{1+t}X^{-t}$ eventually. Thus (11) with $N=\sqrt X$ bounds the count by $O_{E,M,t}(X^{1-2t})$ after summing over $m$. Hasse gives
+\[
+ \sum_{X/2<p\le X} H_t(p)|a_p|(\log p)/p\ll_{E,M,t} X^{1/2-2t}\log X .
+\]
+Take $1/4<t\le1/2$. Restrict $P_n$ to passing primes to form $H'$ in Step 8. Off $\mathcal B$ the entries decay exponentially in $n$ by dyadic summation, support above $\exp(n/2)$ and $\|W_n\|_\infty\le2$. Use any coordinate vector as $a$ and target zero in (8). On $\mathcal B$ the matrix eventually agrees with $H$ since inert traces vanish by CM. Thus
+\[
+ \lim_{n\to\infty}\left[e^T(H'+i\exp(-\sqrt n)I)^{-1}e\right]^{-1}
+                           =\tfrac72{\bf1}_{\mathcal B}.            \tag{13}
+\]
+
+\textbf{15. Joint sampling.}
+For odd $m>1$ put $A_m=\Sel_m(E/\Q)$, $U_m=E(\Q)/mE(\Q)$ inside it, $X_m=\Sha(E/\Q)[m]$. Let $\mathcal P_m(C)$ consist of good primes away from $m$ splitting completely in the $m$-division field where $C$ localizes to zero. For every $0<t\le1/2$, F22 (3) gives
+\[
+ \lim_{x\to\infty}
+ \frac{\sum_{p\le x,\ p\in\mathcal P_m(A_m)}H_t(p)}
+      {\#\{p\le x:p\in\mathcal P_m(U_m)\}}
+       ={\bf1}_{\mathcal B}|X_m|^{-2}.                            \tag{14}
+\]
+These primes split in $K$ since $J$ and $-J$ differ on odd torsion. On the false branch the dyadic count is $o(x/\log x)$ for each $t>0$, whereas the denominator has positive density among primes. Full BSD for this curve is equivalent to (14) being one for every fixed odd $m>1$, using $X_2=0$ and the Tamagawa product 16 from F18. Indeed full BSD gives $W=\#\Sha$, hence $W=1$ by the enclosure. In reverse every finite torsion kernel vanishes and $\Sha$ is torsion.
+
+\sectiontitle{IV. Two nearby samples for the full formula}
+\textbf{16. A uniform cancellation.}
+Return to arbitrary $E/\Q$. Write $t$ for rational torsion order, $t_n$ for the size of its $n$-kernel, $C$ for the Tamagawa product, $\Omega$ for the full real period of a minimal differential and $R$ for the regulator in the full abscissa convention (one at rank zero). Put $S_n=|\Sel_n(E/\Q)|$, $N(n)=|\Sha(E/\Q)[n]|$. Use
+\[
+ \Theta_m=\sum_{H_x(P)\le 2^{m^2\lceil\log_2m\rceil^2}} H_x(P)^{-\pi/m^2}
+     =\frac{t m^s}{\sqrt R}(1+O_E(m^{-2})),
+\]
+over rational points with multiplicative abscissa height and $H_x(O)=1$ (F22, Steps 9 and 18). Let $\widehat s_j$ be the nearest nonnegative integer to $h_j$, ties downward. Eventually it equals $s$. By the Kummer sequence $S_n=n^s t_n N(n)$. Therefore with $m=j^2$,
+\[
+ Z_j(n)=\frac{t_n\Theta_m\Theta_{mn}}{\Omega C m^{2\widehat s_j}S_n}
+   =\frac{c_E}{N(n)}(1+O_E(j^{-4})),\qquad c_E=\frac{t^2}{\Omega C R}. \tag{15}
+\]
+The relative error is uniform in $n\ge1$ since $(mn)^{-2}\le m^{-2}$. No generating list of rational points or quotient by its Kummer image enters this expression.
+
+\textbf{17. A signed sum over one interval.}
+Fix a nonnegative smooth $\phi$ supported inside $(1,2)$ with $\int\phi(x)\,dx/x=1$. Let $a_k$ be the Dirichlet coefficients of $L(E,z)$ including bad factors and let $d_b$ count ordered factorizations into $b$ positive factors. Use Dirichlet convolution to form
+\[
+ P(j)=\sum_{j<k<2j}\frac{(a*d_{\widehat s_j+1})(k)}{k}\phi(k/j).
+\]
+Write $\Phi(z)=\int\phi(x)x^z\,dx/x$. For every fixed $A>0$,
+\[
+ P(j)=Q(\log j)+O_{E,A,\phi}(j^{-A}),\quad
+ Q(u)=\mathop{\rm Res}_{z=0} L(E,1+z)\zeta(1+z)^{s+1}\Phi(z)e^{uz}. \tag{16}
+\]
+Indeed after rounding stabilizes, Mellin inversion on $\Re z=1$ gives this integrand with $u=\log j$. Move to $-A$ by rapid decay from integration by parts and polynomial growth in fixed strips away from the pole (functional equations, absolute convergence and Phragm\'en--Lindel\"of for the finite-order functions). Modularity gives entireness of the elliptic $L$. Thus $Q=0$ for $r>s$ and otherwise has degree $d=s-r$ with leading coefficient $L^*/d!$, where $L^*=L^{(r)}(E,1)/r!$.
+
+\textbf{18. The comparison and its constant case.}
+Take positive integers $n_j\mid n_{j+1}$ with every integer eventually dividing $n_j$, for instance $n_j=j!$. Set $N_j=N(n_j)$. The kernels increase to the torsion group $\Sha$ and $N_j\mid N_{j+1}$. Call $j\ge2$ successful if
+\[
+                     |Z_j(n_j)P(j)-1|<j^{-2}.                    \tag{17}
+\]
+Full BSD means $r=s$, finite $\Sha$ and $c_E L^*=\#\Sha$. Then $N_j$ stabilizes at this value and (15)--(16) give every late success. Conversely put $A_j=c_E Q(\log j)$. Every late success implies
+\[
+                         |A_j-N_j|\le 2j^{-2}N_j.                 \tag{18}
+\]
+Indeed divide by $1+O_E(j^{-4})$ in (15) and use (16) with $A=4$ and $N_j\ge1$. An unbounded sequence of successes excludes $r>s$. If $r=s$, it bounds $N_j$ along that sequence, hence everywhere. The nested kernels stabilize, and (18) gives the full formula.
+
+\textbf{19. A divisibility gap versus a derivative.}
+Suppose $d=s-r>0$. A negative leading coefficient excludes late success. Otherwise $A(x)=c_EQ(\log x)$ is eventually positive and increasing. Uniformly for $J\le j<k\le2J$, $A_k/A_j=1+O_E(1/\log J)$ since $\phi$ is fixed. Two successes imply by (18) that $N_k/N_j\le(A_k/A_j)(1+2/J^2)/(1-2/J^2)<2$ eventually. Divisibility forces equality. Then
+\[
+ 0<A_k-A_j\le4J^{-2}N_j\ll_E J^{-2}(\log J)^d .
+\]
+But $A'(x)\gg_E (\log J)^{d-1}/J$ on this interval. Since $k-j\ge1$ this is impossible for large $J$. Thus at most one integer can succeed in such an interval.
+
+\textbf{20. Conclusion of the first twenty passes.}
+For every elliptic curve over $\Q$ with $\phi$ fixed and each fixed schedule in Step 18,
+\[
+ \boxed{\begin{aligned}
+ \text{full BSD}&\iff\text{every sufficiently large integer satisfies (17)}\\
+ &\iff\text{arbitrarily large }J\text{ have two distinct successes in }[J,2J].
+ \end{aligned}}                                                     \tag{19}
+\]
+This is a reduction. No abundance estimate has been proved. The two successful integers may have different Selmer levels. In particular equality of the denominators is deduced inside the proof for positive degree. It is not imposed on the data.
+
+\sectiontitle{V. Ten further steps on the comparison}
+\textbf{21. The remaining split primes below 100.}
+Return to $E_D$. For each prime in Step 22 take $\lambda=(p,i-r)$, $\mathfrak f=(\delta D)\lambda$, $H=K(\mathfrak f)$. Use F21 (1) with auxiliary 7, or apply (1) and (4) here. The character is $\alpha(\alpha/D)_4^{-1}\bmod\lambda$, with full inertia at $\lambda$ and nontrivial inertia at factors of $2D$. The conjugate prime has no invariants since $\#E(\F_p)$ is even by $(0,0)$ and strictly between zero and $2p$ by Hasse, so prime to $p$. In (4) the ray group now has one additional line with eigenvalue $r$. Use the same six labels as in the second row of (3) and append $cZ$, $c\in\F_p^\times$, on this extra line. The inverse weight is $r^{e(b)-e(a)}/c$ before lifting.
+
+Write $W_p$ for the weighted residue using $x$ in place of $\psi_7$. As in F20, Step 4,
+\[
+ \Psi^4=W_p^{49+\omega(7)},\qquad \omega(7)=7^{p^3}\bmod p^4.     \tag{20}
+\]
+Indeed the squared ratio of $\psi_7$ at $P$ and $P+2T$ has divisor that of $x(P)^{49}/x(7P)$ by $\operatorname{div}x=2[2T]-2[O]$. Negating the odd labels reverses the weight. Reindexing $7P$ up to sign multiplies weights by $\omega(-7)$ since $7T=-T$. The exponent reduces to 56, a unit in each row.
+
+\textbf{22. Eight more finite certificates.}
+Use $Q=|1+15170p(u+vi)|^2$. Reduce $i$ to $-(1+15170pu)/(15170pv)$ modulo $Q$. The generator is $1\bmod\mathfrak f$ since $u+v$ is even. All $Q$ are prime and $Q\equiv1\bmod p^4$.
+\[
+\begin{array}{r|r|rr|r|r}
+ p&r&u&v&Q&W_p\\\hline
+13&5&0&104&420653536825601&81723817600501\\
+17&4&0&170&1922059585690001&1920968772256491\\
+29&12&0&348&23438274987009601&19605519456467180\\
+53&23&0&212&29053243408014401&7851048127817956\\
+61&11&0&244&50981250542478401&49488316005485096\\
+73&27&2044&436&5356766222528951281&485809083242018836\\
+89&34&0&356&231020846477838401&166671429649016001\\
+97&22&0&4074&35938229639822067601&21233492956300605683
+\end{array}
+\]
+For reproducibility use the seven ordered generators in \texttt{split.in.log}. Write $X$ for the negative-line triple and $Y$ for the positive triple plus $cZ$. Rotating $X$ by $J$ preserves the weight and negating $Y$ reverses it. Use $a_5=1$, $b_5=1,2$. With $h=x(X)^2$ and $v'=x(T+Y)^2$, each orbit contributes $((hv'-1)/(h-v'))^4$ before weighting and reduction, by F20 (4). No exceptional denominator occurs by the dyadic component. The programs use $1440\cdot2880(p-1)$ pairs per row. The largest $Q$ exceeds $2^{64}$. In \texttt{split.cpp} split one such factor in base $2^{33}$ and reduce its high product before shifting. For this split multiplication each intermediate is below $2^{100}$. For $Q<2^{64}$ the direct product is below $2^{128}$ and uses that width. Each $W_p$ has exact order $p$, giving the nonidentity required in (4) by (20). Thus $s_p=0$ in all eight rows.
+
+\textbf{23. The resulting marked bound.}
+Use Steps 5 and 22 with F18 at 2, F19 (8) at 3, F20 (5) at $7,11,19,23$, F21 (6) at $31,43,47$, and F22 (6) at $59,67,71,79,83$. These inputs give
+\[
+                   \Sha(E_D/\Q)[p^\infty]=0\qquad(p<101).           \tag{21}
+\]
+For a finite nontrivial group the Cassels--Tate pairing forces square order, hence at least $101^2$. Even without assuming finiteness, it suffices in (14) to require the limit strictly greater than $101^{-4}$ at every fixed odd $m>1$. Indeed this forces $\mathcal B$ and $|X_m|<101^2$ at every such level. Any $101^2$ distinct elements would lie together in one odd kernel by taking the least common multiple of their orders. Thus the group is finite, then trivial. Conversely full BSD gives limit one. The threshold in F22 (17) for the first-power density can likewise be lowered to $101^{-2}$, retaining the determinant condition.
+
+\textbf{24. Removing the explicit rank power.}
+For general $E$ take $m_j=(4j)!$, $n_j=m_j^2$. Replace (15) in (17) by
+\[
+             Z'_j=\frac{t_{n_j}\Theta_{m_j}^2}{\Omega C S_{n_j}}.    \tag{22}
+\]
+Since $n_j^s=m_j^{2s}$ the same relative estimate holds with error $O_E(m_j^{-2})$, without rounding in the arithmetic factor. The analytic coefficient index in Step 17 still uses $\widehat s_j$. The proof of (19) applies unchanged. Also $t_{n_j}$ may be replaced by $t$ eventually. This schedule makes the inputs very large.
+
+\textbf{25. Using one division level.}
+At every good prime $7\le l<2j$ take the relaxed and strict Selmer groups $B_l^+,B_l^-$ at level $n_j$ with the full and zero local conditions respectively and ordinary conditions elsewhere. By F22 (23) the prime-to-$l$ part of $|B_l^+|/|B_l^-|$ equals $\#E(\F_l)$ unless it is one, in which case $\#E(\F_l)=l$. Indeed global duality compares the ratio to $|E(\Q_l)/n_j E(\Q_l)|$, reduction has pro-$l$ kernel, and $1<\#E(\F_l)<2l\le4j$ so this order divides $n_j$. Thus the good traces follow. The recurrence $a_{l^{b+1}}=a_l a_{l^b}-l a_{l^{b-1}}$, $b\ge1$, $a_1=1$, multiplicativity and the remaining small and bad factors recover the entire signed interval sum (16). The absolute ordinary size in (22) survives this procedure. Ratios alone do not determine that normalization.
+
+\textbf{26. A late near equality controls whole primary groups.}
+Use (22) and $T_j=Z'_j P(j)$. Even the weak inequality $|T_j-1|<1/2$ at a sufficiently large $j$ implies
+\[
+ N_j\ll_E (1+\log j)^{\max(s-r,0)},\qquad
+ \Sha[p^\infty]\subseteq \Sha[n_j]\quad(p\le4j).                 \tag{23}
+\]
+The first estimate follows from (15)--(16) with the replacement in Step 24. For the second put $a=v_p(n_j)$. If there were an element of order $p^{a+1}$ or higher, its cyclic subgroup would contribute at least $p^a$ to $N_j$. As $n_j=((4j)!)^2$, this is at least $p^{2\lfloor\log_p(4j)\rfloor}>4j$. This contradicts the first estimate for all large $j$. Thus every primary group at these primes has already been included. This does not rule out new primes.
+
+\textbf{27. A gap far larger than a factor of two.}
+Suppose full BSD fails and $j<k$ are sufficiently late successes for (17) using (22). If there are unbounded successes, Steps 18--19 force $d=s-r>0$ and positive leading coefficient. We must have $N_k>N_j$. In fact $k>2j$ by Step 19. If $N_k=N_j$, then (18) gives $A_k/A_j=1+O(j^{-2})$, whereas $A_{2j}/A_j=1+(d\log 2)/\log j+O_E((\log j)^{-2})$. By (23) a new factor is divisible by a prime greater than $4j$. Thus
+\[
+ \frac{A_k}{A_j}\ge 2j,\qquad
+ \log k\gg_E j^{1/d}\log j.                                      \tag{24}
+\]
+The first estimate follows from (18) and $N_k/N_j>4j$, the second from the degree and leading term. In particular successes at $j<k\le\exp((\log j)^2)$ for arbitrarily large $j$ suffice for full BSD. The implication requires no a priori rank bound.
+
+\textbf{28. Weak comparisons.}
+Let $\eta_J>0$ tend to zero. Count integers $j\in[J,2J]$ satisfying $|T_j-1|\le\eta_J$. If full BSD fails, their number obeys
+\[
+              O_E(1+J(\eta_J+J^{-4})\log J).                     \tag{25}
+\]
+For $r>s$ none occur eventually. For $r=s$ an unbounded sequence would force stabilization and equality as in Step 18. For positive degree and positive leading coefficient, (18) holds with error factor $O_E(\eta_J+J^{-4})$ by (16). Thus all passing integers in this interval have the same $N_j$ by the ratio argument. The difference between their extreme polynomial values is $O_E((\eta_J+J^{-4})(\log J)^d)$. Divide by the derivative lower bound of Step 19 to bound the diameter. Negative leading coefficient excludes successes. This proves (25) even for a disconnected set of passing indices.
+
+\textbf{29. An average with only two possible limits.}
+For integers $J\ge3$ define
+\[
+ \mathcal A_J=\frac1{J+1}\sum_{j=J}^{2J}
+       \max\{0,1-(\log J)^2|T_j-1|\}.
+\]
+Then
+\[
+ \boxed{\mathcal A_J=
+ \begin{cases}
+ 1+O_E(J^{-4}(\log J)^2)&\text{if full BSD holds},\\
+ O_E(1/\log J)&\text{otherwise}.
+ \end{cases}}                                                       \tag{26}
+\]
+Indeed on the first branch (15)--(16) give $T_j=1+O_E(j^{-4})$ uniformly in the tail. On the second use (25) with $\eta_J=(\log J)^{-2}$ and the upper bound one per summand. In particular an independent positive limsup would prove full BSD. Even $\limsup (\log J)\mathcal A_J=\infty$ suffices. The sum on each interval is finite, with no input of analytic rank or the order of $\Sha$.
+
+\textbf{30. What remains to prove.}
+For the rank question alone, an independent proof that the modulus in (9) is below $1/2$ infinitely often for every curve would suffice. For full BSD the new target is an unbounded sequence with
+\[
+             (\log J)\mathcal A_J\longrightarrow\infty.            \tag{27}
+\]
+Equations (19) and (26) prove reductions in both directions. The missing estimate concerns the actual correlation of the signed convolution in (16) with the absolute Selmer size and height sum in (22). Finite checks cannot establish (27). For $E_D$ specifically, (21) leaves all primes starting at 101 outside its coverage. The determinant and rank comparisons are still required.
+
+\sectiontitle{Verification scope}
+The accompanying source records distinguish three kinds of evidence. Lean checks the expected statements of 25 declarations, including the finite prime and residue certificates, determinant and matrix algebra, and parts of the divisibility argument. Compiled Lean programs evaluate the products separately. The class field and elliptic unit arguments, the analytic continuation and error estimates, height and duality inputs, and assembly of the criteria require mathematical review. No complete formalization of the supplement or of BSD is asserted.
+
+% END CURRENT
+\end{document}
