@@ -1,0 +1,17 @@
+# F24 review disposition
+
+**Accept as a research reduction with partial verification.** This is internal review. No independent human peer review or full formalization has occurred.
+
+## Findings that affect the headline
+
+1. The bounds in (7) are equivalent to the relevant rank inequalities. Establishing them with (5) after selecting the equal-rank branch would be circular. The extra term repairs a real loss of information. The examples in Steps 7–8 show that looking for a subsequence of the unprotected quantity is unsafe. They are examples of abstract torsion groups.
+2. The marked polynomial in Step 22 would prove the coefficient conclusion, which in turn gives the polynomial X−1. Treat existence as open. The shared F09/F12/F18 numerical data count as one input. Earlier F11 refers to F10 Step 19, which also discusses assumed vanishing. Import the conductor independently from F05. Step 21 uses the established low-order theorem and descent instead of such a vanishing assumption. The arithmetic rank is not obtained by reading off the analytic order.
+3. The finite computation at 101 uses external CM, local and norm results. The wrong inverse-character test failed in review15. The split valuation argument in Step 14 is independent of this computation. Its sufficient bound is unproved uniformly. A failure of that bound does not imply a nonzero obstruction.
+4. At the endpoint of (17) the lower bound stays positive, but need not tend to one. The final proof uses the weaker correct estimate. The original optimality explanation for the supplementary weight was incorrect. The corrected balance is between decay of the added term and the guaranteed growth exponent. The regulator normalization now names its polarization explicitly.
+5. An initial Lean attempt lacked a finite-sum import. The final Terms source imports it and exposes the induction step. The separate per-declaration run succeeded on the preliminary 36, then stalled with the expanded imports. A fresh 11-module build and one combined public import checked all 38 expected types with warnings treated as errors in the checking file. The two stalled per-declaration launches were stopped. A timed-out product call also led to a duplicate execution of the same program. This counts as one computational method. No mathematical inference follows from repeated output of identical code.
+
+## Scope and exclusions
+
+The graph in records/dependencies.py records inferred dependencies by hand. It includes hypothetical conclusion vertices with unproved inputs. It rejects deliberate feedback through rank, marked polynomial and full recurrence assumptions. Graph consistency is only a structural check. The six reports apply separate reviews at 05, 10, 15, 20, 25 and 30. Their hashes refer to frozen editions. Corrections and regression notes are in the gates. See history/history_audit.md for the F02–F23 scope. That scan, and targeted semantic review of selected paths, cannot exclude every implicit cycle in the earlier manuscript. F01 and pre-F materials, original analytic interval generation, proofs of external results and the entire historical corpus of Lean builds were not exhaustively reverified.
+
+The endpoint and degree arguments, unit conventions, CM interpretation, arithmetic/analytic comparison and all unformalized parts are explicitly distinguished in records/claims.md. The independent routes and failed ideas in research are exploratory. No external novelty or competition claim is made.
