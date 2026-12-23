@@ -1,0 +1,696 @@
+'F23.certificate13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.certificate17' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.certificate29' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.certificate37' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.certificate41' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.certificate5' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.certificate53' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.certificate61' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.certificate73' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.certificate89' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.certificate97' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.classBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.gaussianDeterminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.hankelCancel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.mixedHeightCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.realQuadratic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.resolventEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.signedResolvent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.sparseGrowth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.squareHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.stableTail' does not depend on any axioms
+'F23.twoHitRelativeSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.twoHitRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.twoHitSlopeExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F23.witnessEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.blockExchange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.certificate101' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.evenBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.generatorCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.localRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.lpDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.markedJetRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.markedTwoRootModel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.oneSample' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.protectedBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.slowMode' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.tailBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F24.zeroLocal' does not depend on any axioms
+'F25.blockLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.boundedAlternative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.halfInteger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.heckeAt13' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.jetBasis' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.jetWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.layerFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.localDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.normStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.oddCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.phaseCutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.phaseGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.prefixDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.rankTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.rotationCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.roucheBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.sampleNonzero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.singleLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.slowStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.transportBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.transportIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F25.twoSpikes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.boundedPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.carryFree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.criticalScale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.dyadicBudgets' depends on axioms: [propext]
+'F26.dyadicRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.errorStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.initialPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.intervalBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.lateCrossing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.lockPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.noisyBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.normIndex' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.numericWindow' depends on axioms: [propext]
+'F26.pairedCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.phaseCounts' depends on axioms: [propext]
+'F26.phaseFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.phaseWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.relativePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.residueTests' depends on axioms: [propext]
+'F26.rowCount' depends on axioms: [propext]
+'F26.separateModes' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.sixthSupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.squareRound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.supportExclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.tinyInt' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F26.triangleSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.clearDenominator' depends on axioms: [propext]
+'F27.directTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.directTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.earlyProduct' depends on axioms: [propext]
+'F27.evenCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.failureSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.integralRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.lateInteger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.markedOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.markedSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.moment103' does not depend on any axioms
+'F27.moment107' does not depend on any axioms
+'F27.moment109' does not depend on any axioms
+'F27.moment113' does not depend on any axioms
+'F27.moment127' does not depend on any axioms
+'F27.moment131' does not depend on any axioms
+'F27.moment137' does not depend on any axioms
+'F27.moment139' does not depend on any axioms
+'F27.moment149' does not depend on any axioms
+'F27.moment151' does not depend on any axioms
+'F27.moment157' does not depend on any axioms
+'F27.moment163' does not depend on any axioms
+'F27.moment167' does not depend on any axioms
+'F27.moment173' does not depend on any axioms
+'F27.moment179' does not depend on any axioms
+'F27.moment181' does not depend on any axioms
+'F27.moment191' does not depend on any axioms
+'F27.moment193' does not depend on any axioms
+'F27.moment197' does not depend on any axioms
+'F27.moment199' does not depend on any axioms
+'F27.moment211' does not depend on any axioms
+'F27.orderFour' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.ordinaryPropagation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.overlapSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.proxyGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.rationalHeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.scaledPrecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.signedImprovement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.smoothedBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F27.traceCorrection' depends on axioms: [propext, Quot.sound]
+'F27.twoLengths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.adaptiveCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.blockCurvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.borderFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.borderMixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.borderSingle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.bound263' depends on axioms: [propext]
+'F28.closedArcCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.energyAttained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.energyLattice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.energyPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.energySupport' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.energyTail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.finiteEnergyGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.finiteTransfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.jumpChain' depends on axioms: [propext]
+'F28.lastCarryEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.layerFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.layerGenerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.moment223' does not depend on any axioms
+'F28.moment227' does not depend on any axioms
+'F28.moment229' does not depend on any axioms
+'F28.moment233' does not depend on any axioms
+'F28.moment239' does not depend on any axioms
+'F28.moment241' does not depend on any axioms
+'F28.moment251' does not depend on any axioms
+'F28.moment257' does not depend on any axioms
+'F28.moment263' does not depend on any axioms
+'F28.pairCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.phaseIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.recoverCurvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.recoverLinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.recoverSpacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.sharpEnergyGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.signed263' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.smithEven' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.tripleCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F28.weightedCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.averageBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.badGenerators' depends on axioms: [propext]
+'F29.cutoff311' depends on axioms: [propext]
+'F29.determinant103' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant107' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant127' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant131' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant139' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant151' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant163' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant167' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant179' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant191' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant199' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant211' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant223' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant227' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant239' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant251' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant263' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant271' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant283' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant307' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.determinant311' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.dilatedFamily' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedDensityBounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedDriftBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedEvenHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedFixedAccuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedHalfPeriod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedIntervalSpacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedNumeratorWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedOddHalf' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedPairClassification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedRationalHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedResultant' depends on axioms: [propext, Quot.sound]
+'F29.markedSampleEquivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedSignedPair' depends on axioms: [propext, Quot.sound]
+'F29.markedSmallNumerators' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedSupportSpacing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.markedZeroShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.moment269' does not depend on any axioms
+'F29.moment271' does not depend on any axioms
+'F29.moment277' does not depend on any axioms
+'F29.moment281' does not depend on any axioms
+'F29.moment283' does not depend on any axioms
+'F29.moment293' does not depend on any axioms
+'F29.moment307' does not depend on any axioms
+'F29.moment311' does not depend on any axioms
+'F29.noLocalGenerator' depends on axioms: [propext]
+'F29.relativeOrder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.secondIndex' depends on axioms: [propext, Quot.sound]
+'F29.secondLayer223' depends on axioms: [propext]
+'F29.signGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.signedUpdate' depends on axioms: [propext, Quot.sound]
+'F29.signedValuation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.towerCancellation' does not depend on any axioms
+'F29.towerFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F29.towerNorm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.bad30' depends on axioms: [propext]
+'F30.corankAdjustment' depends on axioms: [propext]
+'F30.corestrictionKernelExact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.determinant331' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.determinant347' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.determinant359' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.determinant367' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.determinant379' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.determinant383' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.firstLayerVanishing' depends on axioms: [propext]
+'F30.gapBudget' depends on axioms: [propext]
+'F30.gapDenominator' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.gapDensity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.gapFlank' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.gapGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.gapInteger' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.gapLinearPair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.gapLinearThreshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.gapSharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.gapSlope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.gapWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.globalCorestrictionLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.moment313' does not depend on any axioms
+'F30.moment317' does not depend on any axioms
+'F30.moment331' does not depend on any axioms
+'F30.moment337' does not depend on any axioms
+'F30.moment347' does not depend on any axioms
+'F30.moment349' does not depend on any axioms
+'F30.moment353' does not depend on any axioms
+'F30.moment359' does not depend on any axioms
+'F30.moment367' does not depend on any axioms
+'F30.moment373' does not depend on any axioms
+'F30.moment379' does not depend on any axioms
+'F30.moment383' does not depend on any axioms
+'F30.moment389' does not depend on any axioms
+'F30.moment397' does not depend on any axioms
+'F30.orbitLevel' depends on axioms: [propext]
+'F30.orbitShiftDeterminant' depends on axioms: [propext, Quot.sound]
+'F30.orbitShiftInjective' depends on axioms: [propext, Quot.sound]
+'F30.orbitShiftSquare' depends on axioms: [propext]
+'F30.orbitValence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.rankDelta' depends on axioms: [propext]
+'F30.restrictionMiddle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.signCoefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.signPhaseSeparation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.splitOff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.tangentTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F30.traceFormula' depends on axioms: [propext]
+'F31.absoluteGap' depends on axioms: [propext]
+'F31.anchor103to139' depends on axioms: [propext, Classical.choice]
+'F31.anchor149to181' depends on axioms: [propext, Classical.choice]
+'F31.anchor191to229' depends on axioms: [propext, Classical.choice]
+'F31.anchor233to271' depends on axioms: [propext, Classical.choice]
+'F31.anchor277to317' depends on axioms: [propext, Classical.choice]
+'F31.anchor331to373' depends on axioms: [propext, Classical.choice]
+'F31.anchor379to421' depends on axioms: [propext, Classical.choice]
+'F31.anchor431to463' depends on axioms: [propext, Classical.choice]
+'F31.auxiliaryValence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.bad31' depends on axioms: [propext]
+'F31.characterLevel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.determinant419' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.determinant431' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.determinant439' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.determinant443' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.determinant463' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.localDimensionBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.moment401' does not depend on any axioms
+'F31.moment409' does not depend on any axioms
+'F31.moment419' does not depend on any axioms
+'F31.moment421' does not depend on any axioms
+'F31.moment431' does not depend on any axioms
+'F31.moment433' does not depend on any axioms
+'F31.moment439' does not depend on any axioms
+'F31.moment443' does not depend on any axioms
+'F31.moment449' does not depend on any axioms
+'F31.moment457' does not depend on any axioms
+'F31.moment461' does not depend on any axioms
+'F31.moment463' does not depend on any axioms
+'F31.normSquareResidue' depends on axioms: [propext]
+'F31.primitiveComplementaryImages' depends on axioms: [propext]
+'F31.primitiveDualFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.primitiveHighStageControl' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.primitiveLocalCocycles' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.residueWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.sharpSeparatedDescent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F31.tame1009' does not depend on any axioms
+'F31.tame401' does not depend on any axioms
+'F31.tame409' does not depend on any axioms
+'F31.tame419' does not depend on any axioms
+'F31.tame421' does not depend on any axioms
+'F31.tame431' does not depend on any axioms
+'F31.tame433' does not depend on any axioms
+'F31.tame439' does not depend on any axioms
+'F31.tame443' does not depend on any axioms
+'F31.tame449' does not depend on any axioms
+'F31.tame457' does not depend on any axioms
+'F31.tame461' does not depend on any axioms
+'F31.tame463' does not depend on any axioms
+'F31.tame467' does not depend on any axioms
+'F31.tame479' does not depend on any axioms
+'F31.tame487' does not depend on any axioms
+'F31.tame491' does not depend on any axioms
+'F31.tame499' does not depend on any axioms
+'F31.tame503' does not depend on any axioms
+'F31.tame509' does not depend on any axioms
+'F31.tame521' does not depend on any axioms
+'F31.tame523' does not depend on any axioms
+'F31.tame541' does not depend on any axioms
+'F31.tame547' does not depend on any axioms
+'F31.tame557' does not depend on any axioms
+'F31.tame563' does not depend on any axioms
+'F31.tame569' does not depend on any axioms
+'F31.tame571' does not depend on any axioms
+'F31.tame577' does not depend on any axioms
+'F31.tame587' does not depend on any axioms
+'F31.tame593' does not depend on any axioms
+'F31.tame599' does not depend on any axioms
+'F31.tame601' does not depend on any axioms
+'F31.tame607' does not depend on any axioms
+'F31.tame613' does not depend on any axioms
+'F31.tame617' does not depend on any axioms
+'F31.tame619' does not depend on any axioms
+'F31.tame631' does not depend on any axioms
+'F31.tame641' does not depend on any axioms
+'F31.tame643' does not depend on any axioms
+'F31.tame647' does not depend on any axioms
+'F31.tame653' does not depend on any axioms
+'F31.tame659' does not depend on any axioms
+'F31.tame661' does not depend on any axioms
+'F31.tame673' does not depend on any axioms
+'F31.tame677' does not depend on any axioms
+'F31.tame683' does not depend on any axioms
+'F31.tame691' does not depend on any axioms
+'F31.tame701' does not depend on any axioms
+'F31.tame709' does not depend on any axioms
+'F31.tame719' does not depend on any axioms
+'F31.tame727' does not depend on any axioms
+'F31.tame733' does not depend on any axioms
+'F31.tame739' does not depend on any axioms
+'F31.tame743' does not depend on any axioms
+'F31.tame751' does not depend on any axioms
+'F31.tame757' does not depend on any axioms
+'F31.tame761' does not depend on any axioms
+'F31.tame769' does not depend on any axioms
+'F31.tame773' does not depend on any axioms
+'F31.tame787' does not depend on any axioms
+'F31.tame797' does not depend on any axioms
+'F31.tame809' does not depend on any axioms
+'F31.tame811' does not depend on any axioms
+'F31.tame821' does not depend on any axioms
+'F31.tame823' does not depend on any axioms
+'F31.tame827' does not depend on any axioms
+'F31.tame829' does not depend on any axioms
+'F31.tame839' does not depend on any axioms
+'F31.tame853' does not depend on any axioms
+'F31.tame857' does not depend on any axioms
+'F31.tame859' does not depend on any axioms
+'F31.tame863' does not depend on any axioms
+'F31.tame877' does not depend on any axioms
+'F31.tame881' does not depend on any axioms
+'F31.tame883' does not depend on any axioms
+'F31.tame887' does not depend on any axioms
+'F31.tame907' does not depend on any axioms
+'F31.tame911' does not depend on any axioms
+'F31.tame919' does not depend on any axioms
+'F31.tame929' does not depend on any axioms
+'F31.tame937' does not depend on any axioms
+'F31.tame941' does not depend on any axioms
+'F31.tame947' does not depend on any axioms
+'F31.tame953' does not depend on any axioms
+'F31.tame967' does not depend on any axioms
+'F31.tame971' does not depend on any axioms
+'F31.tame977' does not depend on any axioms
+'F31.tame983' does not depend on any axioms
+'F31.tame991' does not depend on any axioms
+'F31.tame997' does not depend on any axioms
+'F31.twoTranslatedGrids' depends on axioms: [propext]
+'F32.normIntersection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.transverse' does not depend on any axioms
+'F32.strictQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.nilKernel' depends on axioms: [propext, Quot.sound]
+'F32.selectedMinimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.towerStep' depends on axioms: [propext]
+'F32.adjacentNorm' depends on axioms: [propext]
+'F32.gap32' depends on axioms: [propext]
+'F32.at1013' does not depend on any axioms
+'F32.lucas7' does not depend on any axioms
+'F32.digit7' does not depend on any axioms
+'F32.extra7' depends on axioms: [propext]
+'F32.lucas11' does not depend on any axioms
+'F32.digit11' does not depend on any axioms
+'F32.extra11' depends on axioms: [propext]
+'F32.lucas19' does not depend on any axioms
+'F32.digit19' does not depend on any axioms
+'F32.extra19' depends on axioms: [propext]
+'F32.lucas23' does not depend on any axioms
+'F32.digit23' does not depend on any axioms
+'F32.extra23' depends on axioms: [propext]
+'F32.lucas31' does not depend on any axioms
+'F32.digit31' does not depend on any axioms
+'F32.lucas43' does not depend on any axioms
+'F32.digit43' does not depend on any axioms
+'F32.lucas103' does not depend on any axioms
+'F32.digit103' does not depend on any axioms
+'F32.fiberQuartic' depends on axioms: [propext, Quot.sound]
+'F32.fiberSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.rootRatio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.commonVector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.signedDet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.thirdResidue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.towerCongruence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.localScalar' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.polynomialWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.averageElimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.traceElimination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.firstFailure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.alternatingBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.stationary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F32.uniformRun' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.at1019' does not depend on any axioms
+'F33.determinant7' does not depend on any axioms
+'F33.determinant11' does not depend on any axioms
+'F33.determinant19' does not depend on any axioms
+'F33.determinant23' does not depend on any axioms
+'F33.bound1019' does not depend on any axioms
+'F33.localParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.splitProjector' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.eulerCancellation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.traceRecovery' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.thresholdSubstitution' does not depend on any axioms
+'F33.absoluteLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.perturbFour' depends on axioms: [propext, Quot.sound]
+'F33.regulatorPrecision' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.adjugateOne' depends on axioms: [propext, Quot.sound]
+'F33.adjugateTwo' depends on axioms: [propext, Quot.sound]
+'F33.commutatorCoordinate' depends on axioms: [propext, Quot.sound]
+'F33.proportionalForms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.filterStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.nearestTrace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.gaussianStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.cyclotomicFactor' depends on axioms: [propext, Quot.sound]
+'F33.supportCriterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.globalAdjustment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.liftedKernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F33.localNormImage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F34.stepThirty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F34.finiteProductLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F34.oneSided' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F34.lowerProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F34.rigidDifference' depends on axioms: [propext, Quot.sound]
+'F34.liftInduction' depends on axioms: [propext, Quot.sound]
+'F34.scaledExclusion' depends on axioms: [propext, Quot.sound]
+'F34.twistFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F34.fourthShift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F34.cochainNormalize' depends on axioms: [propext, Classical.choice]
+'F34.cochainInverse' depends on axioms: [propext, Classical.choice]
+'F34.duplicationPolynomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F34.realFold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F34.numericalThreshold' depends on axioms: [propext]
+'F34.at1021' does not depend on any axioms
+'F34.ratio1021' does not depend on any axioms
+'F34.at1031' does not depend on any axioms
+'F34.ratio1031' does not depend on any axioms
+'F34.at1033' does not depend on any axioms
+'F34.ratio1033' does not depend on any axioms
+'F34.at1039' does not depend on any axioms
+'F34.ratio1039' does not depend on any axioms
+'F34.at1049' does not depend on any axioms
+'F34.ratio1049' does not depend on any axioms
+'F34.at1051' does not depend on any axioms
+'F34.ratio1051' does not depend on any axioms
+'F34.at1061' does not depend on any axioms
+'F34.ratio1061' does not depend on any axioms
+'F34.at1063' does not depend on any axioms
+'F34.ratio1063' does not depend on any axioms
+'F34.at1069' does not depend on any axioms
+'F34.ratio1069' does not depend on any axioms
+'F34.at1087' does not depend on any axioms
+'F34.ratio1087' does not depend on any axioms
+'F34.at1091' does not depend on any axioms
+'F34.ratio1091' does not depend on any axioms
+'F34.at1093' does not depend on any axioms
+'F34.ratio1093' does not depend on any axioms
+'F34.normalizeQuotient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F34.commonDivisor' depends on axioms: [propext, Quot.sound]
+'F34.crossRigidity' depends on axioms: [propext, Quot.sound]
+'F34.jointLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.overlap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.translatedLift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.noCarry' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.progression' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.denseBlock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.blockLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.gridWidth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.gridLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.broadGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.wideLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.smallGrid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.contactUnit' depends on axioms: [propext, Quot.sound]
+'F35.contactRigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.diagonalChange' depends on axioms: [propext, Quot.sound]
+'F35.intervalEdge' does not depend on any axioms
+'F35.indicatorDivisibility' depends on axioms: [propext]
+'F35.indicatorCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.indicatorEdge' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.sizeTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.finiteWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.strictPrefix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.flatNormalizer' depends on axioms: [propext, Classical.choice]
+'F35.orbitParity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.weightedCup' depends on axioms: [propext, Quot.sound]
+'F35.traceCancellation' depends on axioms: [propext, Quot.sound]
+'F35.towerDefect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F35.towerExponent' depends on axioms: [propext, Quot.sound]
+'F35.firstUnexcluded' depends on axioms: [propext]
+'F35.at1097' does not depend on any axioms
+'F35.ratio1097' does not depend on any axioms
+'F35.at1103' does not depend on any axioms
+'F35.ratio1103' does not depend on any axioms
+'F35.at1109' does not depend on any axioms
+'F35.ratio1109' does not depend on any axioms
+'F35.at1117' does not depend on any axioms
+'F35.ratio1117' does not depend on any axioms
+'F35.at1123' does not depend on any axioms
+'F35.ratio1123' does not depend on any axioms
+'F35.at1129' does not depend on any axioms
+'F35.ratio1129' does not depend on any axioms
+'F35.at1151' does not depend on any axioms
+'F35.ratio1151' does not depend on any axioms
+'F35.at1153' does not depend on any axioms
+'F35.ratio1153' does not depend on any axioms
+'F35.at1163' does not depend on any axioms
+'F35.ratio1163' does not depend on any axioms
+'F35.at1171' does not depend on any axioms
+'F35.ratio1171' does not depend on any axioms
+'F35.at1181' does not depend on any axioms
+'F35.ratio1181' does not depend on any axioms
+'F35.at1187' does not depend on any axioms
+'F35.ratio1187' does not depend on any axioms
+'F36.span' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.rangeGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.blockDistinct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.blockCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.sharpCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.pack' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.variableCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.driftCap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.driftNumerical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.density' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.densityLimit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.squareSum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.gram' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.doubleAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.tripleAngle' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.pairEnergy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.idempotent' depends on axioms: [propext, Quot.sound]
+'F36.inverseCollapse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.localWeight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.growth' depends on axioms: [propext]
+'F36.absoluteFactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.jumps' depends on axioms: [propext]
+'F36.dimension' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.markov' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.pivot' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.FourierStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F36.firstGap' depends on axioms: [propext]
+'F36.at1193' does not depend on any axioms
+'F36.ratio1193' does not depend on any axioms
+'F36.at1201' does not depend on any axioms
+'F36.ratio1201' does not depend on any axioms
+'F36.at1213' does not depend on any axioms
+'F36.ratio1213' does not depend on any axioms
+'F36.at1217' does not depend on any axioms
+'F36.ratio1217' does not depend on any axioms
+'F36.at1223' does not depend on any axioms
+'F36.ratio1223' does not depend on any axioms
+'F36.at1229' does not depend on any axioms
+'F36.ratio1229' does not depend on any axioms
+'F36.at1231' does not depend on any axioms
+'F36.ratio1231' does not depend on any axioms
+'F36.at1237' does not depend on any axioms
+'F36.ratio1237' does not depend on any axioms
+'F36.at1249' does not depend on any axioms
+'F36.ratio1249' does not depend on any axioms
+'F36.at1259' does not depend on any axioms
+'F36.ratio1259' does not depend on any axioms
+'F36.at1277' does not depend on any axioms
+'F36.ratio1277' does not depend on any axioms
+'F36.at1279' does not depend on any axioms
+'F36.ratio1279' does not depend on any axioms
+'F37.smallSine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.smallDen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.centralRange' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.geometricChord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.chord' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.seriesSine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.scales' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.scaledLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.fromLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.parabola' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.twoPowers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.margin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.strictWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.pairUnit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.point' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.totalWalk' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.wave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.finiteLaw' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.twice' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.evaluate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.lawCentral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.strict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.decay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.centralDecay' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.inverse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.otherExcluded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.limitValue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.failure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.shiftBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.binSums' depends on axioms: [propext, Classical.choice]
+'F37.highMoment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.fourthTerm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.cosineCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.stripCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.supportFloor' depends on axioms: [propext]
+'F37.selmerFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.sparseHit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.scaleMean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F37.at1283' does not depend on any axioms
+'F37.ratio1283' does not depend on any axioms
+'F37.at1289' does not depend on any axioms
+'F37.ratio1289' does not depend on any axioms
+'F37.at1291' does not depend on any axioms
+'F37.ratio1291' does not depend on any axioms
+'F37.at1297' does not depend on any axioms
+'F37.ratio1297' does not depend on any axioms
+'F37.at1301' does not depend on any axioms
+'F37.ratio1301' does not depend on any axioms
+'F37.at1303' does not depend on any axioms
+'F37.ratio1303' does not depend on any axioms
+'F37.at1307' does not depend on any axioms
+'F37.ratio1307' does not depend on any axioms
+'F37.at1319' does not depend on any axioms
+'F37.ratio1319' does not depend on any axioms
+'F37.at1321' does not depend on any axioms
+'F37.ratio1321' does not depend on any axioms
+'F37.at1327' does not depend on any axioms
+'F37.ratio1327' does not depend on any axioms
+'F37.at1361' does not depend on any axioms
+'F37.ratio1361' does not depend on any axioms
+'F37.at1367' does not depend on any axioms
+'F37.ratio1367' does not depend on any axioms
+'F37.at1373' does not depend on any axioms
+'F37.ratio1373' does not depend on any axioms
+'F37.at1381' does not depend on any axioms
+'F37.ratio1381' does not depend on any axioms
+'F37.at1399' does not depend on any axioms
+'F37.ratio1399' does not depend on any axioms
+'F37.at1409' does not depend on any axioms
+'F37.ratio1409' does not depend on any axioms
+'F37.at1423' does not depend on any axioms
+'F37.ratio1423' does not depend on any axioms
+'F37.at1427' does not depend on any axioms
+'F37.ratio1427' does not depend on any axioms
+'F37.at1429' does not depend on any axioms
+'F37.ratio1429' does not depend on any axioms
+'F37.at1433' does not depend on any axioms
+'F37.ratio1433' does not depend on any axioms
