@@ -1,0 +1,3 @@
+eafdae29855230063c417f5059ddf499d99ea58f00604f1c13aed2de1c1cf65d  BSD-F33-Checkpoint.zip
+7bc9dc88d1e93037f26a28780ff5456d96a2f3b80e1adab28f64a0424dcddb9c  BSD-F33-Overleaf.zip
+6bf732cebe71f6afab0c81d3e9ba4c80672328345d7bd6a31c643ad8a9d602fc  BSD-F33-Validation.pdf
