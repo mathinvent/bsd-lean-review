@@ -1,0 +1,410 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.93in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F46}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F32}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 23 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={Two auxiliary primes and higher cyclotomic coefficients},pdfauthor={Andrew S. Rice}}
+\begin{document}
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH SUPPLEMENT \quad / \quad 23 DECEMBER 2026}\par
+{\LARGE\bfseries\color{ink} Two auxiliary primes and higher\\ cyclotomic coefficients\par}
+\medskip
+\textbf{Result.} For the marked curve, simultaneous localization makes an auxiliary fourth moment a two-way test. Over all squarefree tame conductors the minimum valuation equals the full mod-$p$ Selmer dimension. At inert primes a trace calculation removes a height direction from the local comparison. For general curves one can replace two density tests by long runs of signs. These statements depend on the arithmetic and analytic inputs identified below. The absolute leading coefficient remains open.
+\medskip
+\head{I. A choice of auxiliary primes that controls the local conditions}
+% pass 1
+\step{Set-up}
+Take $E:y^2=x^3-7585x$, $N=32\cdot7585^2$, with the F18 inputs of rank four, sign $+1$, rational torsion of order two and additive bad places with component orders prime to $p\ge103$. Throughout this section $p$ is prime. Write
+\[
+ V=E[p],\quad S=\Sel_p(E/\Q),\quad s=\dim_{\F_p}S,\quad
+ X_j=\Sha(E/L_j)[p^\infty],\qquad L_0=\Q.
+\]
+Kummer gives $d:=s-4=\dim X_0[p]$. By [DD, Thm.~4.19] and the sign, the $p^\infty$-Selmer corank is even. The finite quotient of $X_0$ by its divisible subgroup has a perfect alternating pairing, hence even $p$-rank. Thus $s$ is even without assuming finiteness of $X_0$.
+% pass 2
+\step{Independence after restriction}
+Put $K=\Q(i)$. Let $G$ be the image on $V$ over $\Q$. Its subgroup over $K$ centralizes $[i]$ and lies in a Cartan. Thus $p\nmid\#G$, since the index is at most two. Frobenius at 17 has trace $-8$ and determinant 17 by the count of 26 points. Its discriminant is $-4$, so its only invariant lines over $\overline{\F}_p$ are the two $[i]$-lines. Conjugation interchanges these. Thus $V$ is absolutely irreducible.
+For any $b$ independent classes of $S$, restriction to $\Q(V)$ gives independent equivariant homomorphisms to $V$ by inflation--restriction. Their joint image is $V^b$. A proper image in this semisimple module would be killed by a nonzero map to $V$, hence by a scalar linear combination by Schur's lemma.
+% pass 3
+\step{Prescribing local values}
+The extension with this image is Galois over $\Q$ and disjoint over $\Q(V)$ from $\Q(V,\mu_{p^a})$, for any fixed $a\ge1$. An intersection would give a trivial $G$-quotient of $V^b$ by commutativity on roots of unity. For even $b$, prescribe Frobenius vectors supported on successive pairs of coordinates, the two entries a basis of $V$. Impose trivial action on $\mu_{p^a}$. Chebotarev gives distinct good primes $q_i\ne p$, split on $V$ and $1\bmod p^a$. Conjugation preserves each pair's rank. Unramified evaluation identifies the local Kummer image with $V$ by good reduction and unramified division. The chosen classes map isomorphically onto the sum of these $b/2$ images. We will use $b=4$ for the known points and $b=s$ for an existence theorem.
+\newpage
+% pass 4
+\step{Adjacent traces}
+Let $m>1$ be squarefree, supported on good $q\equiv1\bmod p^a$. Select a cyclic quotient of $(\Z/m)^\times$ of order $p^a$ onto on every local factor, and let $L_j$ be its subfield of degree $p^j$. All these $q$ are totally ramified in the tower. For $1\le j\le a$ write $B_j=\operatorname{Res}_{L_j/\Q}E$ and $A_j=\ker(B_j\to B_{j-1})$ for the adjacent trace, with $B_0=E$. The trace is a sum on disjoint blocks over $\overline\Q$, hence has connected kernel. With $\sigma$ a generator and $T=\sigma-1$, its integral lattice is the primitive cyclic lattice $\Z[\zeta_{p^j}]$ by monic division. The dual lattice is isomorphic by principality of the cyclotomic different and inversion. In particular $A_j\simeq A_j^\vee$, $A_j[T]=V$ diagonally and the absolute Lie determinant of $T$ is $p$.
+% pass 5
+\step{The local intersection}
+In $H^1(\Q_v,V)$ let $U_v,W_v$ be the $p$- and $T$-Kummer images for $E,A_j$. For $pR=P\in E(\Q_v)$, the diagonal cocycle of $R$ is a coboundary in $A_j$ precisely if one can subtract a point of $A_j$ from diagonal $R$ to obtain a rational lift through the trace of diagonal $P$. Thus membership in $U_v\cap W_v$ is a local norm condition. The images have equal size by the local isogeny index formula, since kernels and determinant absolute values agree.
+
+Away from $m$ the norm is onto. At good reduction use Lang's theorem and the surjective residue trace on successive formal quotients, then completeness. At bad additive places multiplication by $p$ is invertible, since the residue characteristic differs from $p$ and component orders remain prime to $p$ by F30. At infinity the odd-primary cohomology vanishes. Hence $W_v=U_v$ there. At $q\mid m$ the adjacent trace reduces to multiplication by $p$ and all formal points lift by division by $p$. Consequently
+\[
+ U_q\cap W_q=0,\qquad [E(L_{j-1,q}):N E(L_{j,q})]=p^{r_q},
+ \qquad r_q=\dim_{\F_p}E(\F_q)/p .
+\]
+A split prime gives $r_q=2$. Write $r_m=\sum_{q\mid m}r_q$.
+% pass 6
+\step{Reciprocity with prescribed images}
+If $S$ surjects onto $\bigoplus_{q\mid m} U_q$, then
+\[
+ \Sel_T(A_j/\Q)=\ker\big(S\longrightarrow\bigoplus_{q\mid m} U_q\big).
+ \tag{1}
+\]
+Indeed pair a $T$-Selmer class against every class in $S$ by the Weil pairing. The sum of local invariants vanishes by reciprocity. Away from $m$ each pair belongs to the same self-annihilating Kummer condition by local duality. Surjectivity isolates each remaining place, so its $W_q$-component belongs to $U_q^\perp=U_q$, hence vanishes. The reverse inclusion follows from the local descriptions. For a pair chosen on the four rational classes, the kernel maps isomorphically to $X_0[p]$. Subtract the unique point class having the same localization. With the whole Selmer basis the kernel is zero.
+% pass 7
+\step{Torsion and the rational representation}
+Inertia at any ramified prime $q$ fixes prime-to-$q$ torsion and maps onto the Galois group. For a single ramified prime, a nonzero $q$-torsion point and its $[i]$-image would be independent by opposite conjugation signs. Then $\mu_q\subset L_j(i)$ by the Weil pairing, impossible since the unique quadratic subfield is ramified at 2. Thus all torsion is rational and $A_j(\Q)_{\rm tors}=0$.
+
+If (1) vanishes then $A_j(\Q)/T=0$ and $\Sha(A_j)[T]=0$. Since $T^{\varphi(p^j)}$ is $p$ times a unit, finite generation gives $A_j(\Q)=0$, and any nonzero primary class would have a nonzero last iterate killed by $T$. Thus $\Sha(A_j)[p^\infty]=0$. The rational Bloch--Kato Selmer group of $V_p(A_j^\vee)$ is zero by Kummer and [BF, Lemma 1].
+\newpage
+% pass 8
+\step{Complex nonvanishing in the required direction}
+Over a finite coefficient extension containing the character values, the rational trace kernel retains exactly the twists by characters of exact order $p^j$. The corresponding representations are $V(f_E\otimes\chi)(1)$ in the cohomological convention, with inversion permuting the list. These are weight-two CM newforms on $\Gamma_1$ by twisting the Hecke character by $\chi\circ N_{K/\Q}$. Conductors are coprime to $N$ before twisting. At primes of $m$ both unramified dimensions lose inertia invariants. Bloch--Kato conditions commute with this scalar extension and finite direct sums. Thus each summand has zero rational Selmer group. Apply [BT, Thm.~3.1] to each to get $L(A_j/\Q,1)\ne0$. Mere finiteness of $\Sel_p$ would be insufficient here.
+% pass 9
+\step{Valuation formula}
+For a character direction as above let $P_j$ denote the product of the primitive evaluations of its modular element over the $\varphi(p^j)$ conjugates. At denominator $m$ use $I(r)=2\pi\int_0^\infty f_E(r+iy)\,dy$, full period $\Omega$, and sum $I(a/m)/\Omega$ over units in each class. Centering by the class-zero sum does not change primitive evaluations. F31 Step 2 gives the grid $1/(64\cdot7585^3)$ by pairing opposite residues. Conjugate even Gauss sums multiply to $m$, giving
+\[
+ P_j=m^{\varphi(p^j)/2}L(A_j/\Q,1)/\Omega^{\varphi(p^j)}.
+\]
+Whenever this is nonzero, $\operatorname{End}_K A_j=\Z[i,\zeta_{p^j}]$ by the centralizer on the primitive lattice and disjointness. This is the full integer ring. The CM type is induced from $K$, and $[i]$ identifies the quadratic twist. Thus $L(A_j/K,1)=L(A_j/\Q,1)^2\ne0$. Apply [BF, Thm.~1.2 and Cor.~7] in the forward direction. F30's volume disintegration gives
+\[
+ v_p(P_j)=r_m+\log_p\#\Sha(A_j/\Q)[p^\infty].\tag{2}
+\]
+Indeed the adjacent discriminant ratio is $m^{\varphi(p^j)}$ by conductors. The trace image has index $p^{r_m}$ in the product of local points, so the volume of the kernel is $p^{r_m}$ times the quotient of the two restriction volumes. Their component ratio is a $p$-unit. The points and dual points contribute no torsion. There is just one place over each $q\mid m$.
+% pass 10
+\step{An attained minimum}
+Let $\rho$ be the dimension of the image of $S$ at the ramified primes. Even without surjectivity the kernel injects into $\Sha(A_j)[T]$ when $P_j\ne0$, since rank-zero BSD and the torsion calculation give zero points. Therefore $v_p(P_j)\ge r_m+s-\rho\ge s$, with $v_p(0)=\infty$. Choose $s/2$ primes as in Step 3. Then (1) vanishes, Step 8 applies and (2) equals $s$, simultaneously at all selected depths. In particular
+\[
+ \boxed{\min_{m,\chi\ {\rm of\ order}\ p} v_p(P_1)=\dim_{\F_p}S.}\tag{3}
+\]
+Here $m$ is the squarefree conductor and every local component is nontrivial. Attainment using a basis of $S$ does not determine $s$ in advance.
+\newpage
+% pass 11
+\head{II. Two consequences and an additional prime}
+\step{A two-way criterion with four known points}
+Choose $q_1,q_2$ using only the four basis classes from F18 as in Step 3. Let $b_i$ be the centered sums of Step 9 for their product, in exponent coordinates $0\le i<p$. For \emph{every} direction of order $p$ ramified at both,
+\[
+ \boxed{X_0[p]=0\quad\Longleftrightarrow\quad
+       \sum_i \binom i4 b_i\ne0\bmod p.}\tag{4}
+\]
+In the forward direction $s=4$, so the selected pair uses all of $S$ and attains 4. Conversely total ramification in $\Q(\zeta_p)$ identifies the norm valuation with the order in $\zeta_p-1$. Up to degree four, multiples of $p$ cannot affect this order because $p-1>4$. By Step 10 the first four lower coefficients vanish and a nonzero fourth gives $s\le4$. For a zero norm the polynomial is a multiple of $\Phi_p$ and its coefficient of $X^0$ is zero by centering, so it is zero. Deducing nontrivial $X_0[p]$ from a zero fourth moment requires the point localization hypothesis. One arbitrary conductor does not suffice.
+% pass 12
+\step{A tower computation}
+For the full selection, the groups of points stay equal to $E(\Q)$. The difference of any point with its adjacent conjugate lies in the zero trace kernel on rational points. Inflation--restriction gives injection on $X_{j-1}$ because the common point group has no $p$-torsion. By F30 Steps 6--7 (primary duality with $A_j^\vee(\Q)=0$ and zero primary group for $A_j$), corestriction is onto and its kernel $J_j$ has order $p^s/p^4=p^d$. The denominator is the global point index. No base finiteness was required.
+
+Inductively $J_j=\operatorname{res}X_{j-1}[p]$ by inclusion and order, starting at $j=1$. For an adjacent generator $h$, $(h-1)X_j\subset J_j$ and $(h-1)J_j=pJ_j=0$. Thus $\operatorname{res}\operatorname{cor}=\sum h^i=p+\binom p2(h-1)=p$, using oddness. Injectivity and surjectivity give
+\[
+ X_j[p]=J_j,\qquad p X_j=\operatorname{res}X_{j-1}.
+\]
+If $X_0$ has divisible corank $e$ and finite cyclic exponents $e_i>0$, then $X_j$ has corank $e$ and cyclic exponents $e_i+j$. Multiplication by $p$ determines all lengths above one and constant $p$-rank rules out extras. The chosen conductor can change with the prescribed depth.
+% pass 13
+\step{The first remaining tame test}
+For $p=1013$, $q=2027$, the quotient sending $2$ to one gives reflection index $397$ and moments of degrees zero through six
+\[
+                 (0,0,0,0,337,882,406).
+\]
+This uses F31's single-prime implication, with the numerical justification in Section IV. Combined with the inherited exclusions through 1009, the next unexcluded prime is 1019. If the group is finite, its order is either one or at least $1019^2=1\,038\,361$ by the alternating pairing. This bound is one-sided.
+\newpage
+\head{III. Recovering the local scalar from two consecutive layers}
+% pass 14
+\step{Integral recurrence}
+Let $p\equiv3\bmod4$ be good, $p\ge7$, $\alpha^2=-p$. Switch to cyclotomic layers and fix $\kappa(\gamma)=1-p$. With $X=1+T$, let $\Theta_j$ sum $\Re I(a/p^{j+1})/\Omega$ over units times $X^i$, where $a$ maps to $\gamma^i$ in the order-$p^j$ quotient and $0\le i<p^j$. In this section use the full sums. We have $\Theta_0=0$ by the central vanishing in F27. The projected period grid of F31 Step 2 applies directly after pairing opposite units since $I(0)=0$. Write $D_j=[T^4]\Theta_j$, $\nu_j=\Phi_{p^j}(X)$.
+By the Hecke trace in F27 Step 15, $\Theta_{j+1}+\nu_j\Theta_{j-1}$ is divisible by $X^{p^j}-1$. Through degree four this last polynomial and $\nu_j-p$ are zero modulo $p^j$. For the latter expand $\sum_{k=0}^{p-1}(1+T)^{kp^{j-1}}$ and use the first four power sums modulo $p$. Thus
+\[
+             D_{j+1}+pD_{j-1}\equiv0\bmod p^j,\qquad j\ge1. \tag{5}
+\]
+% pass 15
+\step{The two coordinates}
+The same recurrence holds separately in all lower degrees. It makes $D_{2k+1}/(-p)^k$ and $D_{2k}/(-p)^k$ integral, starting with $D_1,0$. Their consecutive differences from index $k-1$ to $k$ lie in $p^k$ and $p^{k-1}$ respectively. Their limits $e,o$ therefore satisfy
+\[
+ e\equiv D_{2k+1}/(-p)^k\bmod p^{k+1},\qquad
+ o\equiv D_{2k}/(-p)^k\bmod p^k,\quad k\ge1.
+\]
+In the interpolation convention of F31 Step 22, the odd approximants are
+$\alpha^{-2k}\Theta_{2k+1}-\alpha^{-2k-1}\nu_{2k+1}\Theta_{2k}$.
+Replacing $\nu_{2k+1}$ by $p$ costs valuation at least $k+1/2$ on these coefficients. Hence $\alpha^2[T^4]L_\alpha=e+\alpha o$. This derivation uses the interpolation convention of [SW], with no application of a non-CM theorem to the marked curve.
+% pass 16
+\step{Two splittings, one comparison}
+For the full polarization $\widehat H$ of the Bernardi height $h_\eta/p$, put
+$\A=\det\widehat H$, $\widehat l_i=\log_\omega(P_i)/p$ and $\B=\widehat l^t\operatorname{adj}(\widehat H)\widehat l$. Write $A,B$ for their reductions, $\omega=dx/(2y)$, $\eta=x\omega$, $\varphi\omega=c\eta$, with $\varphi$ crystalline pullback divided by $p$. F29 Step 2 gives the unit
+\[
+ c^{-1}\equiv\beta=\binom{(p-1)/2}{(p+1)/4}(-7585)^{(p+1)/4}\bmod p.
+\]
+The splitting $\langle\varphi\omega-\alpha^{-1}\omega\rangle$ has slope $-1/(\alpha c)$ in $\eta+t\omega$. Use $h_\eta=2\log_p(d_{nP}/\sigma(nP))/n^2$ for $n=p+1$ and $h_\omega=+\log_\omega^2$. This sign follows in this coordinate from $(\log\sigma)''=-x$ since shifting $x$ by $t$ changes $\log\sigma$ by $-t z^2/2$ in logarithm coordinate $z$. For $g=(\log_p(1-p)/p)^4$ the half-polarized, normalized determinant is
+\[
+ R_\alpha=(\A+2\alpha c^{-1}\B)/(16g).
+\]
+Indeed the updated matrix before normalization is $p\widehat H/2+t p^2\widehat l\widehat l^t$ and all minors using two updated columns vanish.
+\newpage
+% pass 17
+\step{Why collinearity matters}
+For $A\ne0$ define $q_\alpha=(e+\alpha o)/(4(1-\alpha)^2R_\alpha)$. We separate the mathematical input $q_\alpha=q_{-\alpha}$ from the computation. Here is the proposed justification, conditional on the comparison of the height and interpolation conventions below.
+
+Use [BKS, Hypothesis 2.2]. Rank four and primary finiteness are inherited for the primes tested. Irreducibility follows as in Step 2 at these primes too, since they are odd and distinct from 17. In the notation of [BKS, Thms.~5.6, 6.2(i)] let $G_\alpha$ be the splitting height, $\lambda$ the logarithm vector and $k,r$ the Iwasawa--Darmon derivative and Bockstein regulator vectors. Both vectors precede the choice of root. After trivializing the augmentation powers,
+\[
+ G_\alpha k=\lambda(1-1/\alpha)^{-1}(1-1/(-\alpha))
+       [T^4]\mathcal L_{S,p,\alpha},\qquad G_\alpha r=\lambda\det G_\alpha.
+\]
+Take the standard comparison of $G_\alpha$ with the splitting height of Step 16 up to a common rational $p$-adic scalar, and $\mathcal L_{S,p,\alpha}$ with $L_\alpha$ up to a common period factor. The detailed comparison argument in the accompanying notes uses Benois, Besser and Balakrishnan--Besser. In particular the local height for $\eta+t\omega$ has second derivative $2(x+t)$ in $z$. The cross terms away from $p$ on a multiple meeting the identity components contribute $2\log_p d_{nP}$. All bad primes are additive. These identifications are an explicit interface for further independent review.
+
+Then $G_\alpha$ is invertible, $\lambda\ne0$, and $r\ne0$. The ratio multiplying $r$ to give $k$ is independent of $\alpha$. As $(1-1/\alpha)(1+1/\alpha)=1+1/p$, the two $q$'s agree and are in $\Q_p$. This uses neither the leading-term conjecture of [BKS] nor equality of two independently chosen units.
+% pass 18
+\step{Eliminating the other height direction}
+With that common scalar $q$, divide $e+\alpha o$ by $(1-\alpha)^2$ and average over both roots. The term in $\B$ cancels and
+\[
+ \boxed{\displaystyle q\A=\frac{4g}{(1+p)^2}\big((1-p)e-2po\big).}\tag{6}
+\]
+Thus to precision $p^{k+1}$ one uses the numerator $(1-p)D_{2k+1}-2pD_{2k}$ divided by $(-p)^k$ in place of the bracket. No lift of $c$ is needed. Without the common scalar, this instead computes a weighted average. For example $q_{\pm\alpha}=1\pm p\alpha$ with $R_\alpha=a+\alpha b$ integral yields the same average of products as $q=1$ modulo $p^2$, even though the individual errors have valuation $3/2$.
+\newpage
+% pass 19
+\step{The next two residues}
+Write $m_4=D_1\bmod p$, $t=D_2/p\bmod p$. Since $(1-\alpha)^2=1-p-2\alpha$, the two coordinates of $16g(1-\alpha)^2R_\alpha$ are
+\[
+ U=(1-p)\A+4pc^{-1}\B,\qquad V'=-2\A+2(1-p)c^{-1}\B.
+\]
+Root agreement gives $Uo=V'e$. Thus if $4m_4=A\ne0$ we get $2t=A-\beta B\bmod p$. The opposite relative sign predicts $A+\beta B$. Further, $g\equiv1+2p\bmod p^2$ for this generator. By (6),
+\[
+ q\equiv1\bmod p^2\quad\Longleftrightarrow\quad
+       -4D_3/p\equiv(1+p)\A-8pt\bmod p^2.                    \tag{7}
+\]
+This last equivalence requires $A\ne0$ and collinearity. It needs no prior first-digit agreement. For $x(nP)=a/d^2$ reduced, the lifting formula used here is
+\[
+ \frac{h_\eta(P)}p\equiv\frac{u-pu^2/2}{(p-1)n^2}\pmod{p^2},
+ \qquad u=(a^{p-1}-1)/p .
+\]
+In F29 Step 3 the bound $4i-2\lfloor\log_p(4i)\rfloor$ is at least three for $p\ge7$, $i\ge1$. Thus the sigma correction vanishes modulo $p^3$ before division. Expand $\log_p(a^{p-1})$ to the quadratic term. This calculation concerns the reduced numerator, not an arbitrary projective representative.
+% pass 20
+\step{A shorter independent contraction}
+Write $b_{i+ph}$ for the coefficients of $\Theta_2$ and $l_i=\sum_{h=0}^{p-1}h b_{i+ph}$. The projection to level one vanishes, so every fiber sums to zero. Translation of the lift index leaves $l_i$ unchanged modulo $p$. For $f_k(x)=\binom{x}{k}$, Taylor expansion modulo $p^2$ yields
+\[
+ [T^k]\Theta_2/p\equiv\sum_{i=0}^{p-1} f'_k(i)l_i\bmod p\qquad (1\le k\le4).
+\]
+If the three lower coefficients are divisible by $p^2$, as checked directly on the lists, the $l_i$ annihilate all quadratics. Since $f'_4-f_3$ is quadratic, Lucas' theorem gives
+\[
+ \boxed{t=\sum_i\binom i3 l_i=[T^{p+3}]\Theta_2\bmod p.}        \tag{8}
+\]
+The trace-zero condition alone would lose the orientation of $(1,-1)$ versus $(-1,1)$. Keeping one signed moment in each fiber avoids this loss.
+% pass 21
+\newpage
+\head{IV. Integer recovery and the absolute coefficient}
+\step{Restoring imprimitive terms}
+Use the Gaussian transform of F31 Step 26 at modulus $Q=p^{j+1}$. Compute the coordinate by the discrete power table for $(1-p)^{p-1}$, and independently by dividing $\log(a^{p-1})$ by $\log((1-p)^{p-1})$ through degree $j$. At these inert primes $a_{p^2r}=-p a_r$ for all $r$, and odd valuations give zero. In layers one and two the multiples of $p^2$ contribute a constant by projection. In layer three they contribute $-1/p$ times the layer-one vector repeated, since $a_n/n$ supplies that factor and the exponential and reflection both descend to $p^2$. Restore this term \emph{before} rounding. Center on class zero, recover the grid, then subtract the exact mean since the total sum is zero. Every row passes reflection and the trace to the preceding layer. In particular the third row projects to the negative of the repeated first row.
+% pass 22
+\step{Error audit}
+Write $R=\lfloor\sqrt{80\cdot7000 Q}\rfloor+1$, $J=\lceil R/2\rceil(\lfloor R/2\rfloor+1)$, $H=2^{104}$, $P=64\cdot7585^3$. Here $R\le782258$. Integer interval checks enclose all $2\,312\,416$ tabulated weights to $2/H$ by upper and lower exponential recurrences. Machin's formula, the AGM enclosure and the 80-term cosine series give errors below $10^{-53}$ for the period and each cosine. Indeed the largest angle is at most $\pi$, the next term is bounded by $4^{160}/160!$, and the successive Taylor rounding errors propagate by at most the sum of the absolute exponential series times the number of terms in units $2^{-200}$. The period interval has width at most $5\cdot10^{-55}$. We allow $10^{-53}$ for period error including conversion, and $8Q\cdot10^{-55}$ for each rotation. With class bound $K=p$ (or 2 in Step 13), the F31 shell estimate gives total error in grid units at most
+\[
+ P\left[8K\left(\frac{J+42R}{H}+\frac{4(1+7000Q)}{5\cdot10^{34}}\right)
+ + (6R+1)\frac{64QK+1600K}{10^{55}}\right].
+\]
+Here $e^{80}>5\cdot10^{34}$. The total is below $0.00018$ including the residuals below $10^{-9}$. The 128-bit sum is bounded by $6RH<2^{127}$, and each product before division is at most $2RH<2^{125}$. The integer convolution uses 384-bit slots with a strict no-carry check. The rounding is unique given the F31 grid and analytic tail estimates.
+% pass 23
+\step{Signed data}
+The first two layers give, in $\F_p$,
+\[
+\begin{array}{c|rrrrrrr}
+p&7&11&19&23&31&43&103\\ \hline
+m_4&2&6&6&3&6&13&67\\
+t&2&7&4&13&9&15&98\\
+A&1&2&5&12&24&9&62\\
+\beta B&4&10&16&9&6&22&72
+\end{array}
+\]
+All seven satisfy $4m_4=A$ and $2t=A-\beta B$. None satisfies the opposite sign. At 103 the measured $D_2=-527778232849489108$ gives 98, against the alternative prediction 67.
+\newpage
+% pass 24
+\step{An additional rational digit}
+Directly computed third layers and independent rational point multiples give the following residues. Both comparison columns use modulus $p^2$.
+\[
+\begin{array}{r|r|r|r|r}
+p & \A\bmod p^2 & D_3& -4D_3/p & (1+p)\A-8pt\\ \hline
+7&43&6552090895&36&36\\
+11&2&14693606651933&13&13\\
+19&347&55174096984310158&195&195\\
+23&35&-80679310891448266&35&35
+\end{array}
+\]
+These are integer congruences. The interpretation as $q_\alpha\equiv1\bmod p^2$ uses Step 17. Wolfram recomputed the determinants and the signed controls from the matrices and moments. It used the same input data. The two digit tests include 35,416 cyclotomic coefficients in all. Neither the 103 computation nor the conjugate root adds a second rational digit at 103.
+% pass 25
+\step{A conditional extension of F31 (16)}
+In the marked analytic-rank-four branch let $y=W$ be the normalized real leading term. F30 gives $|y-1|<1/T_*$ with $T_*=5905\cdot10^{420}/11$. Put
+\[
+ M=\Big(\prod_{103\le p\le463,\ p\ {\rm prime}}p\Big)(7\cdot11\cdot19\cdot23)^2\,31\cdot43 .
+\]
+This has 167 digits. The additional factor is $1\,509\,296\,182\,933$. Suppose $y$ is algebraic with primitive irreducible polynomial $f=\sum f_i X^i$ over $\Z$. Assume at each $p^a\Vert M$ there is one place where $v_p(y-1)\ge a$, normalized by $v_p(p)=1$. This is an \emph{unproved} real-to-local input, even with all the measured local residues. It implies $M\mid f(1)$ by factoring $f(1)-f(y)$ at each place. If also
+\[
+        \sum_{i\ge1} i|f_i|(1+1/T_*)^{i-1}\le M T_* ,
+\]
+the mean value theorem gives $|f(1)|<M$. Thus $f=\pm(X-1)$ and $y=1$. To conclude full BSD it would now suffice to prove independently that any nontrivial primary support forces $|f(0)|\ne1$. This avoids assuming finiteness, since a nonzero torsion group has a prime-order element. This support implication is also open.
+
+For $f=bX-a$ the size test is $b\le M T_*$. Without a size condition, $1+M\sqrt2/b$ for arbitrarily large $b$ prime to $2M$ meets every local test and the real window. Even an exact value $y=1$ gives no bound on a separately specified group without an arithmetic comparison. These examples are abstract data.
+\medskip
+\head{The samples used in Section V}
+\small
+To construct $U_m$ without knowing either rank, set $J_m=\lceil\log_2 m\rceil^2$, $A_0=\sqrt{\operatorname{cond} E}/(2\pi)$, $z=m^{-2}$, $C_0=\prod c_\ell$, and $n_p=p^{\lfloor\log_p m\rfloor}$. For multiplicative abscissa height $H_x$ with $H_x(O)=1$, use the F24 formulas
+\[
+ T_m=\sum_{\substack{P\in E(\Q)\\H_x(P)\le 2^{m^2 J_m}}}H_x(P)^{-\pi/m^2},
+ \quad B_m=\prod_{p\le m}
+ \frac{\# E(\Q)[n_p]\,T_{mn_p}}{\#\Sel_{n_p}(E/\Q)\,T_m}.
+\]
+With root number $\epsilon$ and the usual coefficients $a_k$ of $L(E,s)$, including bad factors, set
+\[
+ U_m=\frac{(B_m+1/m)T_m^2 A_0^{-1-z}}{\Omega C_0\Gamma(1+z)}
+ \sum_{k\le J_m} a_k\int_1^\infty e^{-ky/A_0}(y^z+\epsilon y^{-z})\,dy .
+\]
+The extra $1/m$ prevents a large arithmetic kernel from hiding a positive rank discrepancy. F24 gives relative error $O_E(m^{-2})$ per prime in $B_m$. As there are $o(m)$ primes up to $m$, the combined error is $o_E(1/m)$.
+\normalsize
+% pass 26
+\newpage
+\head{V. A single sequence of signs for arbitrary curves}
+\step{Statement and finite angles}
+Let $E/\Q$ now be arbitrary, $r=\ord_{z=1}L(E,z)$, $d=\operatorname{rank} E(\Q)-r$, $X=\Sha(E/\Q)$, $H_m=\#X[\operatorname{lcm}(1,\ldots,m)]$. Set
+\[
+ W=\frac{\#E(\Q)_{\rm tors}^2 L^{(r)}(E,1)}
+ {r!\,\Omega\,\operatorname{Reg}(E)\prod_\ell c_\ell}.
+\]
+Use the full real period and full abscissa regulator. The proof applies to any real samples obeying F28 (22), including the F24 finite Selmer and split Mellin samples under that estimate. Explicitly,
+\[
+ U_m=Wm^{2d}(1+O_E(m^{-2}))
+       \big((1+o_E(m^{-1}))/H_m+1/m\big).
+\]
+Let $a_j=U_{j^2}-1$, $\beta_j=\sum_{k=M}^{j-1}2\arctan a_k$,
+$S(M)=\sum_{j=M}^{2M-1}(\cos\beta_j+\cos\beta_{j+1})$ and
+$\Delta S(M)=S(M+1)-S(M)$. We claim
+\[
+ \boxed{\text{full BSD}\iff \forall L\ge2\ \exists M\ge L\
+           \forall\,0\le i<L,\quad \Delta S(M+i)\ge0.}\tag{9}
+\]
+Indices are integers. Strict positivity works as well. On success $d=0$, $X$ is finite and $W=\#X$. Then $a_j=O_E(j^{-2})$ eventually, so $S(M)=2M+O_E(M^{-1})$. On failure with $d\le0$, the limiting tangent $a$ is $-1$ or $W/\#X-1\ne0$. For any fixed block, with $\theta=2\arctan a$, $\Psi_M=\beta_{2M}$, one has
+\[
+ \Delta S(M+i)=2\cos(\theta/2)\cos(\Psi_M+(i+1/2)\theta)+o_E(1).
+\]
+Indeed sum $\cos\beta_j+\cos\beta_{j+1}=(\sin\beta_{j+1}-\sin\beta_j)/a_j$ by parts. The reciprocal tail has vanishing variation since the monotone $1/H_{j^2}$ term has this property and the remaining errors are summable. Hence $S(M)=a^{-1}\sin\Psi_M+o(1)$ and $\Psi_{M+1}-\Psi_M\to\theta$. Every orbit hits the open negative semicircle, by density or by equally spaced order at least three. A finite subcover of starting phases and compactness give a bounded hitting time and a common strict margin. Thus arbitrarily long late runs are impossible.
+% pass 27
+\step{Regular intervals for positive discrepancy}
+Suppose $d>0$. Put $\rho=4d-2$, $h_j=H_{j^2}$ and $b_j=1/a_j$. On $M\le j\le2M+3$,
+\[
+ b_j=W^{-1}j^{-\rho} h_j/(h_j+j^2)\,(1+O_E(M^{-2})).
+\]
+If $h_j$ is constant, use the displayed main term $B(j)$. If $h_M\ge M^3$, use $B(j)=W^{-1}j^{-\rho}$. With $V=|B(M)|$ we have $|B|\asymp_E V$, derivatives of orders one and two of size $O_E(V/M)$ and $O_E(V/M^2)$, and error of supremum plus variation $O_E(V/M)$, using monotonicity of $1/h_j$.
+\newpage
+Put $\tau_j=2\sum_{k=M}^{j-1}\arctan b_k$. Summation by parts as above gives
+\[
+ (-1)^{M+1} S(M)=b_{2M-1}\sin\tau_{2M}
+    +\sum_{M<j<2M}(-1)^j(b_{j-1}-b_j)\sin\tau_j .
+\]
+The first term is positive of order $MV^2$. The errors inside the sum cost $O_E(V^2)$ since $\sin\tau_j=O_E(MV)$. The smooth summands without the sign have supremum plus variation $O_E(V^2)$ by the derivative bounds. Alternation controls their sum by the same bound. Thus $S$ and its forward differences strictly alternate on regular interiors.
+
+If $d$ is odd, [DD] forces every primary divisible corank to be odd. Then $h_M$ is at least $\operatorname{lcm}(1,\ldots,M^2)\ge M^2(M^2-1)$. For $d$ even each such corank is even, and the finite primary quotient is paired. Consequently a jump of $H$ at a prime power $n$ adds a primary part of size at least $n^2$ in the new group.
+% pass 28
+\step{An interval containing a jump}
+Suppose $d>0$ is even, so $\rho\ge6$. If runs as in (9) exist, take their starts $B_0\to\infty$ and truncate each length to at most $B_0$. On $[B_0,4B_0+10]$ let $J$ be the first jump index of $h$ after $B_0$. Without a jump the regular case applies. If $h_{B_0}\ge (2B_0+5)^3$, every window is regular. This includes the case of an infinite primary part, which gives $h_{B_0}\gg_E B_0^4$ by even corank. In the remaining jump case $h_J/B_0^4\to\infty$. Indeed, if $X$ is infinite, any fixed finite set of primary parts is eventually exhausted. Their orders have arbitrarily large finite products, while the new jump involves a different primary part of size $>B_0^4$. A finite $X$ eventually has no jumps.
+
+Outside a bounded number of endpoints the only possibility for a long run is $M<J<2M$, with $M,2M$ more than ten positions from $J$. Use $x=M/J$, $v=h_{B_0}/J^2$, $C=1/W$ and
+\[
+ P_0(y)=y^{-\rho}\frac v{v+y^2},\quad Q_0(y)=y^{-\rho},\quad
+ r_j=\begin{cases}P_0(j/J)&j<J,\\Q_0(j/J)&j\ge J.\end{cases}
+\]
+Then $u_j=b_j/(CJ^{-\rho})=r_j+o_E(J^{-2})$ uniformly here. This uses the little-oh in Step 26 and the stronger jump bound above. Write $P=\int_x^1 P_0$, $Q=\int_1^{2x}Q_0$, $D=1/(1+v)$ and
+\[
+ F(x)=Q_0(2x)(P+Q)-(-1)^J D P .
+\]
+% pass 29
+\newpage
+\step{Controlling second differences across the jump}
+Let $A_M=(-1)^{M+1}S(M)/(2C^2J^{-2\rho})$ and $Z_M=A_M+A_{M+1}$. For $C_j(w)=\sum_{k=M}^{j-1}w_k$, small-angle expansion gives
+\[
+ A_M=u_{2M-1}C_{2M}(u)+
+ \sum_{M<j<2M}(-1)^j(u_{j-1}-u_j)C_j(u)+O_E(J^{3-2\rho}).
+\]
+Total variation of $u$ is bounded. For $e_j=u_j-r_j$, terms with $C_j(e)$ and the change of the endpoint product are $o_E(1/J)$. The remaining error sum containing $e_{j-1}-e_j$ is $o_E(1)$, with first difference $o_E(1/J)$ since shifting $M$ changes common partial sums by $-r_M$ and changes only boundedly many endpoints.
+
+For the smooth terms the endpoint and the jump at $J$ together equal
+$JF(x)+G_0(x)+G_1(x)/J+O_E(J^{-2})$ by Euler--Maclaurin for the two left sums. Here and below coefficient functions have uniformly bounded first two derivatives, also at the compactified limits $v=0,\infty$. On each remaining piece $[a,b]$, $f_j=(r_{j-1}-r_j)C_j(r)$ satisfies $\Delta_j^k f_j=O_E(J^{-k})$ for $0\le k\le3$. Twice averaging alternating sums gives
+\[
+ \sum_{a\le j\le b}(-1)^j f_j=
+ \frac{(-1)^a f_a+(-1)^b f_b}{2}
+ +\frac{(-1)^a(f_a-f_{a+1})+(-1)^{b-1}(f_{b-1}-f_b)}4+O_E(J^{-2}).
+\]
+Indeed the remaining alternating second differences are bounded by their supremum plus variation. Expand the endpoints by the same left-sum formula. The sole $M$-dependent parity is at $M+1$, where $C_j(r)$ for the first two terms is bounded. Hence this part contributes a smooth expansion plus $(-1)^M H(x)/J$ and $O_E(J^{-2})$. The oscillatory term cancels to $O_E(J^{-2})$ in $Z_M$. Holding $v,J$ fixed gives
+\[
+ Z_M=2JF+O_E(1),\quad \Delta Z_M=2F'+O_E(J^{-1}),\quad
+ \Delta^2 Z_M=2F''/J+o_E(J^{-1}).
+\]
+% pass 30
+\step{Excluding a triple zero}
+For $(-1)^J=-1$, $F>0$ except at $v=0,x=1/2$, a simple zero. For even $J$, the limits $v=0,\infty$ have the same simple zero or no zeros. At finite positive $v$ both endpoints are positive. For an interior zero put $z=2x$, $R=z^\rho/(1+v)-1>0$ and $V=RP/Q$, so $F=Q_0(z)Q(1-V)$. With a dot denoting the derivative in $\log z$, set
+\[
+ a=\frac{\rho(1+v)}{z^\rho-1-v},\quad b=\frac{\rho-1}{z^{\rho-1}-1},
+ \quad Y=\rho+a-b,\quad Z=xP_0(x)/P.
+\]
+Then $(\log V)^{\displaystyle\cdot}=Y-Z$ and
+\[
+ \dot Y=-a(\rho+a)+b(\rho-1+b),\qquad
+ \dot Z=Z[Z-(\rho-1)-2x^2/(v+x^2)]>0.
+\]
+For strictness, the negative logarithmic slope of $P_0$ is increasing. Integrating its tangent power majorant from $x$ to 1 gives $Z>\rho-1+2x^2/(v+x^2)$. At stationarity $Y=Z$. If $v\le x^2$ this implies $a>b$. If $v\ge x^2$ use $1+v\ge1+x^2\ge z$ to get $a>b$ again. Thus $\dot Y<0$ there. Every stationary point of $V$ is a nondegenerate maximum. A triple zero of $F$ is impossible.
+
+Four successive nonnegative differences of $S$ force four alternating weak signs of $Z_M=(-1)^M\Delta S(M)/(2C^2J^{-2\rho})$, hence alternating signs of its first and second differences. Any arbitrarily long run contains such a four-term crossing interior, by Step 27 and the bounded endpoint exceptions. Taking a convergent subsequence of $x,v$ and fixed parity in Step 29 forces $F=F'=F''=0$, a contradiction. This proves (9).
+
+\newpage
+\head{VI. What has been verified}
+\textbf{F32 does not establish full BSD.} The marked curve has four independent point classes in the inherited basis. The two-prime construction uses them without assuming that they exhaust the Selmer group. There is still no argument forcing a nonzero fourth moment for every outstanding prime.
+
+\renewcommand{\arraystretch}{1.12}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.19\linewidth}XX@{}}
+\toprule
+\textbf{Argument} & \textbf{Evidence} & \textbf{Unresolved part}\\
+\midrule
+Auxiliary fields & Steps 1--12 use local duality, Chebotarev and CM results. The new single-prime calculation excludes 1013 on the F31 inputs. & The minimum in (3) can depend on unknown classes. A lower bound on a nontrivial order supplies no upper bound.\\
+\addlinespace
+Local leading term & Seven signed tests distinguish the two signs. Four comparisons hold modulo $p^2$. & The identification in Step 17 needs independent verification. A local scalar is not yet identified with $W$.\\
+\addlinespace
+Absolute value & Step 25 gives a sufficient inequality with one place per prime, even for a polynomial of degree greater than one. & Algebraicity, size, comparison and support are open. No real equality follows by decimal precision.\\
+\addlinespace
+General curve & Steps 26--30 give a criterion under the stated asymptotics, including the case of infinite primary support. & The existence of arbitrarily long late runs is unproved. Substituting BSD into the samples to obtain those runs would be circular.\\
+\bottomrule
+\end{tabularx}
+
+\medskip
+\textbf{Lean and numerical scope.} Lean 4.37.1 ran in Sprites. The combined check covered 442 named statements in 61 modules, including 42 new ones checked separately as well. The four new modules verify algebraic steps in descent, trace elimination, finite moments and residues, and implications involving signs and bounds. The expected types for the new statements were taken from their declarations. This checks consistency and proof acceptance. Translating the mathematics remains a separate responsibility. In particular the CM theorems, global duality, analytic recovery and the uniform estimates at the jump were not formalized here. The underlying Gaussian sums were computed in C++. Python recovered the lists and checked interval bounds. The Wolfram comparison reused the matrix data.
+
+\textbf{Circularity review.} The vanishing of rational Selmer for the auxiliary variety precedes complex nonvanishing in Step 8. Only then is the CM rank-zero formula used for the selected direction. In the lower bound for other directions the zero norm is treated separately. The comparison of roots is kept separate from all integer measurements. The dependency register and six reviews cover the declared implications. They cannot rule out a hidden assumption in an inherited proof.
+
+\textbf{Next decisive target.} For the marked curve, establish a period-normalized arithmetic formula that controls both the denominator of $W$ and the contribution of each nontrivial primary group. A first test is whether the proof rules out multiplying the real value by an independent scalar that passes every finite local test. For general curves, the analogous missing estimate must produce the runs using the original finite samples without inserting their conjectural limit.
+
+\newpage
+\normalsize
+\head{Sources and reproducibility}
+\small
+\textbf{Prior manuscripts.} F18 supplies the marked basis and curve data. F24--F25 define the finite samples and primary groups. F26--F28 give the estimates and trace identities. F29 supplies the Bernardi calculation. F30 supplies the adjacent volume and real window, and F31 the period grid and single-prime theorem. The checkpoint contains the F31 source, claim list, verification log and original nested archive. The four points used for the determinant, in matrix order, are
+\[
+ (-81,288),\quad(-49,504),\quad(-41,492),\quad(-4,174).
+\]
+
+\textbf{External results and comparisons.}
+
+[DD] T. Dokchitser and V. Dokchitser, \href{https://arxiv.org/pdf/math/0610290}{On the Birch--Swinnerton-Dyer quotients modulo squares}, Theorems 1.4 and 4.19. Parity here concerns the Selmer corank.
+
+[D] J. S. Milne, \href{https://jmilne.org/math/Books/ADTnot.pdf}{Arithmetic Duality Theorems}, second edition, I.6.26 and I.7. Primary duality and the Cassels--Tate pairing are used with the F30 hypotheses.
+
+[BT] A. Burungale and Y. Tian, \href{https://arxiv.org/pdf/2506.03465}{arXiv 2506.03465}, Theorem 3.1. The CM newform statement is needed for the twists in Step 8.
+
+[BF] A. Burungale and M. Flach, \href{https://arxiv.org/pdf/2206.09874}{The conjecture of Birch and Swinnerton-Dyer for certain elliptic curves with complex multiplication}, Lemma 1, Theorem 1.2 and Corollary 7.
+
+[BKS] D. Burns, M. Kurihara and T. Sano, \href{https://kurihara.math.keio.ac.jp/bks4.pdf}{On derivatives of Kato's Euler system for elliptic curves}, Hypothesis 2.2, Section 5.1.2 and Theorems 5.6 and 6.2(i). Step 17 labels the additional normalization input.
+
+[SW] W. Stein and C. Wuthrich, \href{https://wstein.org/papers/shark/shark.pdf}{Algorithms for the arithmetic of elliptic curves using Iwasawa theory}, Sections 3--5. We use the coordinates and height convention. Their conjectural leading-term equality is excluded from the inputs.
+
+Height comparisons for Step 17 include D. Benois, \href{https://arxiv.org/pdf/1412.7305}{arXiv 1412.7305}, Theorem III and Section 6, A. Besser, \href{https://arxiv.org/pdf/math/0209006}{arXiv math/0209006}, Theorem 1.1, and J. Balakrishnan and A. Besser, \href{https://arxiv.org/pdf/1201.6016}{arXiv 1201.6016}, Theorem 4.1. The longer comparison and the separate challenge to it accompany the source.
+
+\medskip
+\textbf{Reproduction.} In the checkpoint run \texttt{python3 -B replay.py}. The optional \texttt{--full} flag repeats the integer recovery from stored sums in temporary storage. The Lean project, the independent comparison script, the raw inputs and the evidence for each step are indexed in \texttt{README.md}. The compiled supplement is a research draft. No claim of priority or independent acceptance is made.
+\end{document}

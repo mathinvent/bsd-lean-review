@@ -1,38 +1,41 @@
-# Birch and Swinnerton-Dyer · F23 review
+# Birch and Swinnerton-Dyer research · F32
 
-**Full BSD remains open in this project.** This private archive separates the manuscript, formal proofs, finite computations and unresolved claims. It covers research through 22 December 2026.
+Andrew S. Rice · 23 December 2026 · Independent review
 
-[Read the nine-page supplement](BSD-F23-Validation.pdf) · [Check the 30 claims](claims.md) · [Download the full project](https://github.com/mathinvent/bsd-lean-review/releases/download/F23/BSD-F23-Sources.zip)
+**The Lean project checks 442 named statements. Full BSD remains open in this work.** The 14-page supplement contains mathematical arguments that go beyond these statements. In particular, the formalization does not establish the marked curve’s absolute leading coefficient or the general conjecture.
 
-## What Lean checked
+[Read the paper](BSD-F32-Validation.pdf) · [Review the 30 steps](F32-claims.md) · [Browse the proofs](F32/PaperAudit) · [Download F32](https://github.com/mathinvent/bsd-lean-review/releases/tag/F32)
 
-| Record | Scope |
-|---|---|
-| [25 F23 declarations](formal-scope.md) | Lean 4.37.1 checked the exported propositions against separate expected types. See the [build log](PaperAudit.log) and [type and axiom outputs](PaperAudit.jsonl). |
-| [11 finite evaluations](Products.md) | Compiled Lean programs reproduced the arithmetic outputs. Their results are computational evidence. See the [calculation audit](calculation.md). |
-| [858 earlier records](prior-lean.md) | Historical checks from F02 through F22. The [index](Historical-claims.jsonl) maps statements to sources. Those projects were not rebuilt in F23. |
+## Run the Lean checks
 
-The claim ledger gives the unformalized parts of each step. The central open estimates are the independent rank bound in Step 10 and the lower bound in Equation (27). See the [internal review](overview.md), [sources](sources.md) and [notation](notation.md).
-
-## Reproduce the checks
-
-This branch presents reading copies. For an independent build use the [complete source archive](https://github.com/mathinvent/bsd-lean-review/releases/download/F23/BSD-F23-Sources.zip) or the [compact F23 project](BSD-F23-Overleaf.zip). Both preserve the directory layout required by Lean. Compare the download to [SHA256SUMS.txt](SHA256SUMS.txt). Extract into an empty directory, inspect the scripts and run these commands from the folder containing `replay.py`.
+Start from a clean checkout. Reviewers with repository access can use Git, [elan](https://github.com/leanprover/elan), Python 3.10 or later and a Linux or WSL shell. No Sprites account is required. The first build needs network access and disk space for Lean and Mathlib.
 
 ```sh
-python3 -B replay.py --records-only
-python3 -B formal/rebuild.py
+set -e
+git clone --branch F32 --single-branch https://github.com/mathinvent/bsd-lean-review.git
+cd bsd-lean-review/F32
+lake exe cache get
+lake build +PaperAudit
+lake env lean -j2 -DwarningAsError=true Combined.lean > fresh.log 2>&1
+python3 -B check-report.py fresh.log
 ```
 
-The first command inspects stored evidence. The second performs a new build using elan, Lake, git and the pinned dependencies. Use Python 3.10 or later. To repeat the long computations, run `python3 -B replay.py` with g++ available, and `python3 -B replay.py --records-only --lean-products` with the pinned Lean toolchain. No Sprites credentials are required.
+If you already have the current main branch, start in its [F32 directory](F32) and run the last four commands with error checking enabled. Read `fresh.log` if Lean exits unsuccessfully. The comparison script checks that the local sources and the fresh report agree with the recorded names and axiom sets. A comparison of stored logs alone does not run Lean.
 
-## Archive and provenance
+## What reviewers should check
 
-The [F23 release](https://github.com/mathinvent/bsd-lean-review/releases/tag/F23) includes the complete 2,903-file source snapshot, portable Git bundle, research checkpoint, PDF and compact project. For the original Git tree, extract `BSD-F23-Review.zip` and run the following in the extracted directory.
+| Question | Evidence |
+| --- | --- |
+| What was stated in Lean? | [442 type checks](F32/Combined.lean) and their [61 imported modules](F32/PaperAudit.lean) |
+| Which foundations were used? | [Axiom report](F32/total.log). 174 statements report no axioms. The remaining 268 use only standard Lean foundations. |
+| What changed since F31? | [42 separate checks](F32/separate.jsonl), [claim ledger](F32-claims.md) and [review findings](F32-review.md) |
+| Which parts remain mathematical assumptions? | [F32 review guide](F32.md) and Section VI of the paper |
+| How can the numbers be reproduced? | [Compact project with raw inputs](BSD-F32-Overleaf.zip) and [SHA-256 digests](F32-SHA256SUMS.txt) |
 
-```sh
-git clone BSD-F23-Review.bundle bsd-f23
-git -C bsd-f23 fsck --full
-git -C bsd-f23 rev-parse HEAD
-```
+The source directory is the runnable project for the cumulative F23–F32 statements. The complete checkpoint contains the earlier research history. Historical records from before F23 are separate from the 442 declarations. The arithmetic meaning of the formal hypotheses requires independent mathematical review.
 
-The portable snapshot commit is `c950372b74f262a5228ab3cb9b1b9ae579eff06e`. GitHub's own branch and autogenerated source downloads contain the reading copies. The named release assets preserve the full evidence.
+## Previous rounds
+
+[F31](F31.md) · [F30](F30.md) · [F29](F29.md) · [F28](F28.md) · [F27](F27.md) · [F26](F26.md) · [F25](F25.md) · [F24](F24.md) · [Original F23 guide](https://github.com/mathinvent/bsd-lean-review/blob/F31/README.md) · [All releases](https://github.com/mathinvent/bsd-lean-review/releases)
+
+The unversioned manuscript and individual Lean files at the repository root are historical F23 reading copies. The downloadable research archives preserve the original directory structures.
