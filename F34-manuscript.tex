@@ -1,0 +1,236 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.93in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F46}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F34}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 23 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F34. Lower bounds and primary support},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH SUPPLEMENT \quad / \quad 23 DECEMBER 2026}\par
+{\LARGE\bfseries\color{ink} Lower bounds and primary support\\ on a rank-four elliptic curve\par}
+\medskip
+\textbf{Status.} The real lower bound without the support factor follows on the order-four branch. The support factor is the unresolved part of F33 Step 30. We give a single-prime construction for both evaluations, interval bounds for the real coefficient and a sharp integer lifting criterion. Twelve more primes pass the finite test. Full BSD remains open in this work.
+
+\head{I. The exact difficulty of the proposed inequality}
+% pass 1
+\step{Normalization}
+Take $E:y^2=x^3-7585x$, $N=32\cdot7585^2$, $A=\sqrt N/(2\pi)$. Take from F18 the saturated basis with coordinates $(-81,288),(-49,504),(-41,492),(-4,174)$, torsion order two and Tamagawa product sixteen. Use the full real period $\Omega$ and the regulator $R$ with full abscissa height on the diagonal. Write
+\[
+ W=\frac{L^{(4)}(E,1)}{96\Omega R}.
+\]
+On analytic order four the desired refined equality is $W=\#\Sha(E/\Q)$ with the group finite. The factor $96$ is $4!\cdot16/2^2$.
+% pass 2
+\step{Separate rank from the coefficient}
+We label analytic order four (R). It follows externally from the rank result of the December 19 preprint listed below and F18. Even its direction from points to vanishing suffices with the F30 nonzero fourth completed coefficient. Without that input the internal second-derivative gap persists. We use (F) for external finiteness and (H) for the completed elliptic zero-line hypothesis. None of these assertions supplies the higher-rank leading coefficient. On (R) take the F30 enclosure
+\[
+                 |W-1|<11/(5905\cdot10^{420}).
+\]
+% pass 3
+\step{Support}
+Let $D_m$ be the product of primes $103\le p\le m$. Write $b(D)=\prod_{p\mid D,\ \Sha(E)[p]\ne0}p$ for any squarefree $D$ on those primes and put $b_m=b(D_m)$. The identification with the F33 minimum uses the F33 tame comparison, an unformalized input called (T). We use the actual support definition even when discussing the target independently of (T). By the inherited small-prime exclusions and Section II, $b_m=1$ or $b_m\ge1097$. The sequence is nondecreasing.
+% pass 4
+\step{An equivalence}
+Use the real tensor evaluations $T_m^*,R_m^*$ of F33 Step 30. Given $R_m^*>0$ eventually and $T_m^*/R_m^*\to W$ on (R), one has
+\[
+ \left(\forall k\ \exists m\ge k,\quad
+     1000 T_m^*\ge b_m R_m^*\right)
+ \quad\Longleftrightarrow\quad
+                 \forall m,\ b_m=1 .
+\]
+Indeed the ratio eventually lies between $0.999$ and $1.001$. A single jump forces $1000T_m^*/R_m^*<1001<1097\le b_m$ thereafter. With no jump the inequality holds eventually. The marked group is torsion, so this equivalence with the previous exclusions needs no finiteness premise. The abstract implication in both directions is checked in Lean.
+% pass 5
+\step{What a real bound can prove}
+In particular $T_m^*>0.999 R_m^*$ eventually. More generally any constant replacing 1000 in the open inequality works for the equivalence if its product with $W$ lies strictly between 1 and 1097. Thus improving real precision alone cannot supply the missing support estimate. Even a solution of the support problem would leave the exact equality $W=1$ to prove. For instance a positive integer $d\le5905\cdot10^{420}/11$ with $dW\in\Z$ would settle that equality by the strict enclosure. No such denominator has been established.
+% pass 6
+\clearpage
+\head{II. Twelve further exclusions and a common residue}
+\step{Moment convention}
+Use the F31 integral $I(r)=2\pi\int_0^\infty f(r+iy)\,dy$ for the newform $f$. Write $B_a=\Re I(a/q)/\Omega$. For $q\equiv1\bmod p$ let $\lambda_p$ be the onto residue character with $\lambda_p(2)=1$ in the cases below. Form
+\[
+ b_j'=\sum_{\lambda_p(a)=j}B_a-\sum_{\lambda_p(a)=0}B_a,\qquad
+ m_i(q)=\sum_{j=0}^{p-1}\binom ji b_j'\pmod p .
+\]
+Use the inherited single-prime theorem of F31. Nonzero $m_4(q)$ implies absence of $p$-primary support. This use requires neither (R) nor the F33 density argument.
+% pass 7
+\step{Matrix convention}
+Write $a_q=q+1-\#E(\F_q)$, $n=q+1-a_q$ and require $p\nmid n$. Put $x(nP)=a_n(P)/d_n(P)^2$ in lowest terms. Give $H$ diagonal $h(P)=n^{-2}\lambda_p(a_n(P))$ and use $(h(P+Q)-h(P)-h(Q))/2$ off the diagonal. Compute the numerator at $2P$ by homogeneous multiplication of index $n/2$. This means applying the usual multiplication forms to the reduced coordinates of $2P$. At every good odd prime their reductions have no common zero by the degree of multiplication, including its inseparable part. At 2 the denominator of $2P$ is even and the numerator form is monic. At odd bad primes the form reduces to a pure power and the input numerator is a unit by F18. Thus there is no discarded factor.
+% pass 8
+\step{Results}
+The columns are $p,q,a_q,m_4(q),\det H$. Each $q$ is the least prime that is 1 modulo $p$. The moments of orders 0 through 3 vanish in each row.
+\begin{center}\small
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H$&$p$&$q$&$a_q$&$m_4$&$\det H$\\\midrule
+1021&10211&0&336&979&1061&6367&0&321&615\\
+1031&2063&0&726&167&1063&4253&76&439&199\\
+1033&4133&$-124$&991&947&1069&10691&0&863&293\\
+1039&4157&118&137&737&1087&4349&86&766&824\\
+1049&2099&0&915&279&1091&6547&0&783&584\\
+1051&12613&94&330&98&1093&4373&$-46$&404&385\\
+\bottomrule\end{tabular}
+\end{center}
+% pass 9
+\step{Recovery and verification}
+The F32 Step 22 bound with $K=(q-1)/p$ and cutoff $1+\lfloor\sqrt{80\cdot7000q}\rfloor$ gives error below $2.34\cdot10^{-7}$ grid units, including measured residuals. The weight audit covers 669,589 entries. The checkpoint supplies raw sums, centered rows, recurrence and matrices. Lean checks moments zero through four on the supplied residues and the expanded determinant arithmetic. Wolfram independently evaluates the twelve determinants and their scaled residues. The weight enclosures, character fibers, point arithmetic and the F31 theorem remain outside these Lean checks.
+% pass 10
+\step{Implications}
+With the earlier exclusions this leaves 1097 as the first unexcluded prime. Under finiteness and the alternating perfect pairing a nontrivial group has size at least $1097^2=1\,203\,409$. In addition, every row satisfies
+\[
+             m_4(q)=4(a_q-2)\det H\ne0\quad\text{in }\F_p.
+\]
+This finite relation needs no theorem identifying $H$ with an obstruction pairing. Interpreting 4 as a universal value would go beyond the calculation.
+% pass 11
+\clearpage
+\head{III. A single auxiliary prime chosen from point data}
+\step{A local obstruction formula}
+Here and below (T) includes the F33 Steps 26--29 shear obstruction, governing translations and moment comparison. We give the additional comparison with the matrix of Step 7. Detailed proofs in \texttt{records/tame.md} and \texttt{records/oldplaces.md} are part of the argument. For $V=E[p]$ use the division polynomial $\Psi_p$. For $t\in V$ normalize
+\[
+ \Lambda_t(W')^p=\Psi_p(W'+t)/\Psi_p(W'),\quad
+ \Lambda_t(W')\Lambda_t(-W'-t)=1.
+\]
+The divisor $p((O)-(-t))$ is principal. The quotient of the two successive translations by the combined one is a constant $C(t,s)$ in $\mu_p$. Inversion interchanges the inputs and inverts the constant. Its square is the commutator form, the Weil form up to convention as checked in \texttt{referee/check-tame.md}.
+% pass 12
+\step{The only surviving place}
+For $X=nP$, $pY=X$, $U^p=\Psi_p(Y)/d_n(P)$ and $c_g=gY-Y$, put $b(g)=gU/(U\Lambda_{c_g}(Y))$. Then $h=-2b$ in additive notation satisfies $dh=c\cup c$. At $q$ choose $Y$ formal. With $z=-x/y$, the class of $\Psi_p(Y)/d_n(P)$ modulo $p$th powers is $[z(X)/d_n(P)]$, twice which is $-[a_n(P)]$ in additive notation. The local invariant of the obstruction is therefore $\pm\lambda_p(a_n(P))$. Division by $n^2$ and half polarization give $\pm H$. The common sign drops out of the determinant. Away from $q,pN$ the terms are unramified. At the additive primes use nonsingular reduction of the double and invertibility of multiplication by $p$ there.
+% pass 13
+\step{Removing the splitting condition at the coefficient prime}
+A radical of a $p$-adic unit need not be unramified. Over $\Z_p$ use the flat cover $[p]^{-1}X$. For the universal section $t$ choose a function $f_t$ of the preceding Cartier divisor using relative $\operatorname{Pic}^0$ and semilocality. With $A'=f_t^p\Psi_p(W')/\Psi_p(W'+t)$ and $B'=f_t(W')f_t(-W'-t)$, one has $(A')^2=(B')^p$. Thus $f_t(B')^{(p-1)/2}/A'$ gives both normalizations integrally. A local equation $r$ for the identity divisor at $Y$ makes $\Psi_p(Y)r^{p^2}/d_n(P)$ a unit. Adjoin its radical by a flat cover. The overlap calculation in the note realizes the shear obstruction in $H^2_{\rm fppf}(\Z_p,\mu_p)=0$. This extension of the argument applies to tame characters unramified at $p$. It is a proof proposal, with the original split case available separately.
+% pass 14
+\step{Choosing the prime}
+For squarefree $D>1$ as in Step 3 there is, on these inputs, an inert prime
+\[
+ q\equiv1\bmod D,\qquad q\le(\operatorname{rad}(2ND)D^{21})^{310D^{21}},
+ \qquad \det H_p\ne0\quad(p\mid D).
+\]
+Use only the four doubled point classes. The residual, vector and central parts cost at most $2p^2,p^8,p^{10}$. The second derived groups give simultaneous central translations by coprimality. Prescribe inertness and cyclotomic splitting first. Apply the different bound and Kadiri--Wong to the resulting class as in the notes. With the extra radical splittings the analogous exponent uses 26 in place of 21.
+% pass 15
+\step{Exact finite evaluation}
+For any such $q$, on (T) and the local comparison,
+\[
+ C_p=\frac{m_4(q)}{(a_q-2)\det H_p},\qquad
+ b(D)=\gcd\left(D,64\cdot7585^3\sum_a B_a\lambda(a)^4\right),
+\]
+where $\lambda$ combines the $\lambda_p$ modulo $D$. This follows by the lower vanishings and $C_p=0$ precisely on support. The search uses no symbol values. The upper bound is on $q$ for specified $D$. It supplies no cutoff for $p$.
+% pass 16
+\clearpage
+\head{IV. One family of rational tensors for both evaluations}
+\step{A rational Fourier transform}
+Take a good $q\equiv1\bmod D$, regular at all $p\mid D$ and passing the determinant test. Work over rationals whose denominators are coprime to $D$. In the symmetric algebra on positive rational $q$-units over this ring, $[j]$ denotes a multiplicative argument written additively. Evaluation sends $[j]$ to $\log j$ or $\lambda_p(j)$, respectively. A residue character cannot extend by linearity over all of $\Q$. Approximate $\cos(2\pi t/q)$ for $1\le t<q$ by $v_t$ of denominator dividing $q^2$ and error at most $q^{-2}$, with sum $-1$. Floor after scaling and distribute the integer deficit in unit increments to distinct entries. Set
+\[
+       B^*_{q,j}=q^{-1}\sum_{a=1}^{q-1}B_a v_{aj\bmod q}.
+\]
+The F31 grid and central vanishing make all coefficients integral at the indicated primes.
+% pass 17
+\step{A single choice of smoothing}
+Let $l=\sqrt{\log q}$, $M=e^l$ and $V(x)=\pi^{-1/2}\int_{\log x}^{\infty}e^{-u^2}\,du$. Round $q^3 V(j/M)$ to a nearest integer congruent to 1 modulo $q-1$, breaking ties downward, and divide by $q^3$ to get $w_j$. The real error is below $q^{-2}$ and $w_j=1$ in every indicated residue field. For $0\le k\le4$ use
+\[
+ \mathcal U_{q,k}=\frac{\kappa_q}{48}\sum_{j=1}^{q-1}w_j B^*_{q,j}[j]^k,
+ \qquad\kappa_q=1-\frac{a_q}{q(a_q-2)} .
+\]
+Regularity makes the correction legal. Its difference from 1 is at most $3/q$.
+% pass 18
+\step{Exact and asymptotic values}
+At $p\mid D$ change variables to $t=aj$. Expand $(\lambda_p(t)-\lambda_p(a))^k$. The lower moments vanish and centering has no effect through degree four. At degree four this gives $-\kappa_q m_4(q)/(2q)=m_4(q)/(a_q-2)$, using the sum $-1$ and $4!=24$. At lower degrees the result is zero. At the real place the claim is
+\[
+ \operatorname{ev}_\infty\mathcal U_{q,k}
+     =\frac{(-1)^k L^{(k)}(E,1)}{96\Omega}+O_E(q^{-1/4+o(1)}).
+\]
+This limit needs no hypothesis about lower derivatives.
+% pass 19
+\step{Proof of the real estimate}
+The asymmetric Fourier split of the tame note at heights $q^{-3/2}$ and $(N\sqrt q)^{-1}$ gives $B^*_{q,j}=a_j/(2j\Omega)+O_{E,\epsilon}(q^{-1/4+\epsilon})$ up to $q/2$. The first-series aliases use absolute summation and the companion uses Weil's bound. Here $a_j$ are newform coefficients. The crude bound everywhere is $O_{E,\epsilon}(q^{1/2+\epsilon})$, so weight rounding costs $O_{E,\epsilon}(q^{-1/2+\epsilon})$. The exact weights sum to $O(M)$ by integration. Beyond $q/2$ their tails beat every power even with polynomial factors. The Mellin kernel of $V$ is $e^{s^2/4}/s$. Move the line for $M^s(-1)^k L^{(k)}(E,1+s)e^{s^2/4}/s$ from 1 to $-l$, picking up the derivative at zero shift. On the new line the functional equation, reflection and Stirling bound the derivative by
+$\exp(O_E((l+2)\log(2+l+|\Im s|)))$, also by Cauchy on fixed small circles. The Gaussian thus gives error $e^{-3l^2/4+O_E(l\log(2+l))}$. The horizontal ends vanish for each fixed $q$. This proves the claim since $M=q^{o(1)}$.
+% pass 20
+\step{A common quotient}
+Divide degree four by the F33 Step 16 determinant $\mathcal R_n$ formed with $[a_n(P)]/n^2$. Its real value is $R+O_E(q^{-2})$ by Hasse and its finite values are $\det H_p$. The quotient of evaluations therefore gives $W+O_E(q^{-1/4+o(1)})$ and exactly $C_p$ on the respective inputs. For comparison with the twelve residues one must still normalize the finite quotient by four. Multiplying $\mathcal U_{q,4}$ by $1-3/(4q)$ does this exactly while leaving the real limit unchanged. This choice is explicit and noncanonical. It gives no reason for the two evaluations to come from a single scalar.
+% pass 21
+\clearpage
+\head{V. Bounds for the real coefficient}
+\step{Positive observations far from the center}
+Use the twist family of F33 Steps 2--7 with $Y=2^{n^2}$, $D'=\prod_{p\le Y,\ p\nmid2N}p$, $X=Y^{64}(D')^{64}$. Condition the nonnegative central masses with the stated cutoff on $(d,D')=1$. The proof in \texttt{records/general.md} gives the joint sign law with relative error $O_E(Y^{-6}(D')^{-2})$ against the independent model of means $a_p/(p+1)$. Thus for $z\ge2$,
+\[
+ M_n(z)=\mathbb E\prod_{p\mid D'}(1-\chi_d(p)p^{-z})(1-\chi_d(p)p^{-1-z}),
+ \qquad L(E,1+z)=\frac{L_0(1+z)}{M_n(z)}(1+O_E(Y^{-3/2})).
+\]
+Here $L_0$ consists of the factors at primes dividing $2N$, and the error uses the Hasse tail $\sum_{j>Y}j^{-5/2}$. Each product in the expectation lies between $1/4$ and 4 by $\zeta(2)\zeta(3)<4$. This avoids the rare large observations near $z=0$. The conversion to finite Selmer masses uses the F33 CM results, or for general curves the separate low-corank input and classical analytic-rank-zero theorem.
+% pass 22
+\step{Extrapolation without (H)}
+Write $\Lambda(s)=A^s\Gamma(s)L(E,s)$, $r=\ord_1 L$, $G(x)=\Lambda(1+\sqrt x)/x^{r/2}$. This is entire by parity. Also $G(0)=A L^{(r)}(E,1)/r!$. Take $x_i=4+i/n$ for $0\le i\le n$. Lagrange evaluation at zero has integer weights
+\[
+ u_i=(-1)^i\binom{4n+i-1}{i}\binom{5n}{n-i},\qquad \sum_i|u_i|\le(10e)^n .
+\]
+The bound follows by replacing numerator factors by 5 and summing $n^n/(i!(n-i)!)$. Use Step 21 to supply each sample. The observation error is $O_E((10e)^nY^{-3/2})$. The growth bound $\log\max_{|x|=S}|G(x)|\ll_E\sqrt S\log(2+S)$ follows from the split Mellin formula. The interpolation contour at $S=(n/\log n)^2$ contributes at most the maximum times $(5/(S-5))^{n+1}$ for large $n$. Thus the combined error is $n^{-2n+o(n)}$.
+% pass 23
+\step{Alternating bounds before the rank input}
+Replace $r$ by sign parity $\delta\in\{0,1\}$, obtaining $f_0$. Then $[x^j]f_0$ has the same recovery rate for fixed $j$ by the contour estimate on the unit circle. On the marked curve all coefficients from index 100 are positive by the explicit Mellin estimate in \texttt{referee/check-local.md}. For $k>n$, the degree-$j$ coefficient of the interpolant of $x^k$ has sign $(-1)^{n-j}$ by the generalized Vandermonde determinant. For $k=n+1$ its magnitude is at least $\binom{n+1}j$. Thus for exact observations and $n\ge99$, the error (interpolant minus truth) has that sign. The first omitted coefficient alone dominates the observation error eventually. This yields lower and upper sequences for the completed fourth coefficient even before assuming lower vanishing.
+% pass 24
+\step{A positive lower expression on (H)}
+Factor $G(x)=G(0)\prod_\beta(1+x/\beta)$ by Hadamard, one $\beta=\gamma^2>0$ per conjugate zero pair with multiplicity. The order is at most $1/2$ and $\sum1/\beta<\infty$. Put
+\[
+ U=\prod_iG(x_i)^{u_i},\quad V'=\prod_iG(2x_i)^{u_i},
+ \quad P(t)=\prod_i\frac{x_i}{x_i+t}.
+\]
+The exact observations are positive by the Euler product. For each pair the error in $\log U$ is
+\[
+ E(\beta)=\sum_i u_i\log(1+x_i/\beta)=\int_\beta^\infty P(t)\,\frac{dt}{t}.
+\]
+Differentiate and use partial fractions $\sum_i u_i x_i/(x_i+t)=P(t)$, then take the zero limit at infinity.
+% pass 25
+\step{Eliminating the unknown zero ordinates}
+For $v\ge1$, expansion gives $1/P(v\beta)\ge1+v(1/P(\beta)-1)$. Integration implies $E(\beta)\le-\log(1-P(\beta))$. The contribution to $\log(V'/U)$ is $E(\beta/2)-E(\beta)\ge P(\beta)\log2$. Hence
+\[
+ 1-G(0)/U\le\sum_\beta P(\beta)\le2(V'/U-1),\qquad
+ 3U-2V'\le G(0)\le U .
+\]
+The sums tend to zero geometrically by retaining one factor for summability and bounding the others at the smallest $\beta$. When $5V'\le6U$ one also has $U^4/(V')^3\le G(0)$ by expansion. Use exact samples here, or enlarge log intervals for the observation errors in Step 22. On (R) divide by $4A\Omega R$ to bound $W$.
+% pass 26
+\medskip
+\head{VI. Integer lifts and the missing estimate}
+\step{How much local accuracy is sufficient}
+Write $N_m=\operatorname{lcm}(1,\ldots,m+1)$. The sigma-series argument in \texttt{records/local.md}, with the addition chain of \texttt{referee/check-local.md}, produces rational regulator approximations of log height $O_E(KN_m^2)$ before rounding. For $m\ge7,\ K\ge2$ the real error is $O_E((15/16)^K)$ and the valuation of the error after the F33 normalization $16p^{-4}$ is at least $2K-3-\log_p(2K+3)$ at good inert $7\le p\le m$. In this estimate $\log_p$ means logarithm to base $p$. Rounding in one residue class modulo $P=\prod p^{2K+4}$ over these primes with dyadic denominator between $P(16/15)^K$ and twice this value reduces the output log height to $O_E(K(m+1))$. This is an output size bound. It does not control the leading-term quotient.
+% pass 27
+\step{A countertest from the same height series}
+For $t=7585/x^2$ write $F(t)$ for the sigma correction of the note and $f(t)=16t(1-t)^2/(1+t)^4$. The duplication correction $B(t)=2\log(1+t)-F(f(t))+4F(t)$ vanishes formally at zero. Yet $2B(t)+B(f(t))=\pi$ on $1/4\le t\le1/3$ over the reals, by folding the doubled real logarithm back to the fundamental interval. Set $t=M^4/(3M^4+1)$ for a product $M$ of primes at least seven. Truncating after evaluation of the arguments, and multiplying by the dyadic partial sums for $1/\pi$, yields rationals tending to 1 over the reals and to 0 at $p\mid M$ with log height $O(K\log(2M))$. This order is optimal for the indicated precisions by divisibility. In Section IV even multiplication by $1/q$ preserves every selected residue and sends the real limit to zero. Neither operation preserves the required real normalization.
+% pass 28
+\step{An inductive criterion using only the twelve new rows}
+Assume the common scalar interpretation of Step 15 for all regular primes. Put $M_0=1946611527779155255022872513178517601$, the product of the twelve primes of Section II. List primes $p_j$ from 1097 in increasing order starting at $j=1$, and set $M_j=M_{j-1}p_j$. At stage $j$ suppose integers $a,d$ represent the normalized residues by
+\[
+   4a\equiv d C_p\pmod p\quad(p\mid M_j),\qquad p_j\nmid d .
+\]
+If at every stage such a pair exists with $|a-d|<M_{j-1}$, then $C_p=4$ for every $p\ge1021$. Indeed the previous residues give $M_{j-1}\mid a-d$, hence $a=d$, and the new prime cannot divide $d$. This proves the assertion by induction. The earlier exclusions then give Step 30. This is stronger than nonvanishing and its hypothesis is open. The strict threshold is sharp. At the first exception lift $a-d=M_{j-1}$ by solving $(C_{p_j}-4)d=4M_{j-1}$ modulo $p_j$. The resulting $d$ is a unit at $p_j$. Dropping that unit condition would even permit $(a,d)=(p_j,p_j)$.
+% pass 29
+\par\ifdim\dimexpr\pagegoal-\pagetotal\relax<13\baselineskip\newpage\fi
+\step{A joint criterion for the exact coefficient}
+Instead take a sequence of such pairs $(a_j,d_j)$ with $d_j>0$, requiring the congruences through $M_j$, including the seed at $j=0$, and the new-prime unit at every $j\ge1$. Suppose $|a_j/d_j-W|\le e_j\to0$. It suffices that
+\[
+ d_0(e_0+11/(5905\cdot10^{420}))<M_0,\qquad
+ \operatorname{lcm}(d_j,d_{j+1})(e_j+e_{j+1})<M_j
+\]
+for every $j$, \emph{provided both denominators are units modulo $M_j$} in each comparison. On (R) the first bound gives $a_0=d_0$ by divisibility by $M_0$. The successive differences after clearing denominators are multiples of $M_j$ by the common congruences, hence zero. Thus $W=1$ on (R) and every new residue is 4. For an alternative without the additional unit requirement, replace the lcm by $d_jd_{j+1}$ and apply divisibility to the cross product. This controls a difference, so a fixed nonzero offset in $W$ need not be estimated at progressively higher precision. The unresolved step is to construct these small lifts. Ordinary congruence rounding incurs an error of the same scale as the forbidden jump.
+% pass 30
+\step{Remaining obligations}
+The primary target is an independent denominator or difference bound for the scalar from Section IV, or a proof of support exclusion that avoids the stronger claim $C_p=4$. Neither the positive lower expression nor a fast approximation proves such a bound. In higher rank for general rational curves the same absolute analytic recovery leaves the arithmetic identification open. No refined coefficient theorem for those curves follows here.
+
+\textbf{Formal scope.} The combined Lean check covers 510 named statements including 42 additions. It checks Step 4 as an implication with premises, finite arithmetic, the successive product criterion of Step 29 given the seed equality and divisibilities, and selected algebraic steps. It does not establish (T), the real estimates, the lift existence or full verification of the manuscript. See the claim ledger for the boundaries.
+
+\smallskip
+\head{Sources and proof notes}
+\small
+F18 and F29--F33 accompany the source. The four F34 proof notes and the three cross-reviews give detailed derivations and source locations. The old-place calculation removes splitting assumptions in the proposed comparison. The acceleration in the review of the twist argument uses (H) separately.
+
+\href{https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026}{OpenAI, On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over the rationals}, Theorems 1.1--1.2.
+\href{https://math.mit.edu/~drew/openai-bsd/index.html}{Sutherland, verification report}, for the scope of the external results. These builds are separate from our Lean project.
+\href{https://arxiv.org/pdf/1403.7067}{Radziwi\l\l\ and Soundararajan}, Proposition 2.
+\href{https://www-math.nsysu.edu.tw/~pjwong/stuff/leastprimeALL.pdf}{Kadiri and Wong}, Theorem 1.
+\href{https://www.renyi.hu/~gharcos/weil.pdf}{Harcos}, Theorem 1.
+\href{https://arxiv.org/pdf/1302.0548}{Guillera and Zudilin}, equation (2).
+\end{document}
