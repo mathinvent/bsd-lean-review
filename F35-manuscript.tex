@@ -1,0 +1,221 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.93in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F46}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F35}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 23 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F35. From many approximate lifts to one exact coefficient},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH SUPPLEMENT \quad / \quad 23 DECEMBER 2026}\par
+{\LARGE\bfseries\color{ink}From many approximate lifts\\to one exact coefficient\par}
+\medskip
+\textbf{Result and limit.} A positive proportion of approximate lifts above an explicit threshold forces an exact integer lift. For the marked data we obtain the strict inequalities of F34 Step 29 through a finite prefix. The unbounded estimate, uniform support exclusion and full BSD remain open. We also give a proposed ramified obstruction calculation and an exact relative formula on the arithmetic inputs in the accompanying notes.
+\medskip
+\head{I. A different sufficient estimate}
+% pass 1
+\step{Fixed normalization}
+Let $E:y^2=x^3-7585x$. Use the rank-four saturated basis, torsion order two, Tamagawa product 16, full period $\Omega$ and full abscissa regulator $R$ of F18. Put
+\[
+ W=\frac{L^{(4)}(E,1)}{96\Omega R},\qquad
+ \epsilon_0=\frac{11}{5905\cdot10^{420}} .
+\]
+On analytic order four, denoted (R), take $|W-1|<\epsilon_0$ from F30. The December rank result can supply (R) externally. Our project has no internal proof of the required second derivative vanishing. The target is finiteness and $W=\#\Sha(E/\Q)$, which here requires $W=1$ and trivial support.
+% pass 2
+\step{What the full strict estimate would assert}
+Let $M$ range over the cumulative squarefree products of primes starting at 1021, with seed through 1093. Write $r\bmod M$ for the simultaneous lift of $C_p/4\bmod p$ of F34. The scalar interpretation requires the unformalized F33 obstruction and F34 local comparison, denoted (T). Under (R) the \emph{existence} of the entire sequence in F34 Step 29 is equivalent to $W=1$ and $r=1$ modulo every $M$. Forward use F34 or its Lean cross-product argument. Backward take all pairs $(1,1)$ and zero errors. The residue requirement is stronger than simply excluding zero values. We will give an alternative requiring only nonzero residues.
+% pass 3
+\step{Counting candidate denominators}
+For integers $M,K\ge1$, $H=10KM$, real $x$ with $|x-1|<1/2$ and an integer $r$, set
+\[
+ S=\{0\le d<H:\ d\in\Z,\ \exists a\in\Z,\quad M\mid a-dr,\quad |a-dx|<M/6\}.
+\]
+The entry at zero is included for convenience. No denominator unit, bound on the reduced denominator, or consistency between successive moduli is imposed here. The test uses the two numbers $r,x$ separately.
+% pass 4
+\step{Difference coverage}
+More generally let $H$ be any length. Suppose $2|S|>H+KM$. For every $0\le h\le KM$, the sets $S$ and $S+h$ intersect since both lie in the $H+h$ possible positions. Subtract the two witnesses to obtain an integer $b_h$ with
+\[
+                  M\mid b_h-hr,\qquad |b_h-hx|<M/3.
+\]
+This conclusion still holds if we start with any subset of the indicated size and one witness per chosen index.
+% pass 5
+\step{Rigidity}
+For $u+v\le KM$ the defect $b_{u+v}-b_u-b_v$ is divisible by $M$ and has absolute value strictly less than $M$. It vanishes. Hence $b_h=h b_1$ and $|b_1-x|<1/(3K)$. Since $|x-1|<1/2$ this integer is 1. Thus
+\[
+             M\mid1-r,\qquad |x-1|<1/(3K).
+\]
+% pass 6
+\clearpage
+\head{II. A sharp gap in the proportion of successful lifts}
+\step{A first infinite consequence}
+Take $M_j$ from a cofinal subsequence of the cumulative moduli, $K_j\to\infty$ and $x_j\to W$. For $H_j=10K_j M_j$ a proportion above $11/20$ along this sequence suffices by Step 5 for $W=1$ and all compatible residues to be one. No approximation rate is needed in this implication. To weaken the numerical threshold we now exploit the actual seed.
+% pass 7
+\step{Rotation of the residue classes}
+Suppose $|x-1|\le10^{-6}$. Put $b=M/\gcd(M,r-1)$. On a block $d=tM+k$, $0\le k<M$, success means
+\[
+ \left\|t(x-1)+\frac{k(1-r)}M+\frac{k(x-1)}M\right\|_{\mathbf R/\Z}<1/6 ,
+\]
+where the norm denotes distance to an integer. Without the last term the block consists of the translated grid of denominator $b$, each point repeated $M/b$ times. The last term has magnitude at most $10^{-6}$, regardless of $t$. Sandwich between arcs of lengths $1/3\pm2\cdot10^{-6}$. A grid of $b$ equally spaced points contributes between $bL-1$ and $bL+1$ points to any arc of length $L<1$, by rescaling to integer spacing. Repetitions cancel in the proportion.
+% pass 8
+\step{Exact constants}
+Suppose the residues equal one through 1187, as in Section III. If $b>1$ every prime dividing $b$ is at least 1193. For $b<10000$ the narrower and wider arc estimates bound the successful fraction between $\lfloor b/3\rfloor/b$ and $\lceil b/3\rceil/b$, since $3\nmid b$ and $2\cdot10^{-6}b<1/3$. For $b\equiv1\bmod6$ the least possible value is 1201 since $1195=5\cdot239$. For $b\equiv5\bmod6$ it is 1193. Comparing both endpoints, and applying the unsimplified arc bounds directly when $b\ge10000$, gives
+\[
+ \boxed{\qquad\frac{397}{1193}\ \le\ \frac{|S|}{10KM}\
+                   \le\ \frac{401}{1201}\qquad(b>1).\qquad}
+\]
+Both endpoints occur for abstract data. At $x=1$ take $r=1+M/b$ with $b=1193$ or 1201 dividing $M$. Count points strictly within $1/6$ of zero. This sharpness concerns the congruence model alone.
+% pass 9
+\step{Detecting a real discrepancy when the finite data agree}
+Suppose now $x_j\to W\ne1$ with $0<|W-1|<\epsilon_0$. Even if $b=1$, the proportion cannot stay large. In the block index $t$ the initial phase advances by $\delta=|x_j-1|$ up to reflection. Eventually $|W-1|/2\le\delta\le10^{-6}$. Put $L=\lfloor1/\delta\rfloor$. In $L$ successive blocks the phase travels less than one turn. An arc of length $v$ covers at most $v/\delta+2$ of the $L$ equally stepped starting phases, splitting the arc once if necessary. Hence the upper fraction is at most
+\[
+ \frac{1/3+2\cdot10^{-6}+2\delta}{1-\delta}+\frac{L}{10K_j}.
+\]
+The last term tends to zero because $L$ is bounded for this fixed nonzero discrepancy. The limiting upper bound is strictly below $401/1201$.
+% pass 10
+\step{The resulting sufficient estimate}
+It now suffices to prove $\limsup_j |S_j|/(10K_jM_j)>401/1201$. One bad prime would persist by compatibility. With none, Step 9 excludes any remaining real discrepancy. If $W=1$ and the residues are all one, full coverage holds eventually whenever $K_j|x_j-W|\to0$. Such a rate is available on the F34 tensor inputs with $K_j$ growing slowly. The sharp density implication uses the arc argument on paper. Lean checks the numerical inequalities and the full $11/20$ implication for a sequence of successful blocks.
+% pass 11
+\clearpage
+\head{III. Proving the finite prefix of the strict estimate}
+\step{Independent input}
+For each new $p$ take the least prime $q\equiv1\bmod p$ and the character sending 2 to 1. Use the F31 centered modular-symbol binomial moments $m_i(q)$ and the F34 half-polarized matrix $H$ with diagonal $n^{-2}\lambda_p(a_n(P))$, $n=q+1-a_q$. Here $a_n(P)$ is the reduced abscissa numerator of $nP$ and $a_q$ without point argument is the trace of Frobenius. We start the homogeneous multiplication calculation at $2P$ as in F34. The coefficient grid and its error estimate are inherited from F31 and F32 Step 22. The largest bound including the measured residual is less than $1.84\cdot10^{-6}$ grid units. The weight check encloses 926,459 entries.
+% pass 12
+\step{Recovered rows}
+In each row $m_0=m_1=m_2=m_3=0$ modulo $p$. The numerical columns below are $p,q,a_q,m_4,\det H$.
+\begin{center}\small
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H$&$p$&$q$&$a_q$&$m_4$&$\det H$\\\midrule
+1097&15359&0&711&871&1151&6907&0&93&420\\
+1103&2207&0&164&531&1153&25367&0&930&172\\
+1109&13309&$-170$&146&867&1163&37217&352&896&838\\
+1117&6703&0&1047&288&1171&7027&0&888&1060\\
+1123&4493&$-134$&152&875&1181&14173&44&704&904\\
+1129&4517&$-98$&941&644&1187&9497&$-122$&178&14\\
+\bottomrule\end{tabular}
+\end{center}
+The rows and expanded determinants satisfy
+\[
+                      m_4=4(a_q-2)\det H\ne0\pmod p.
+\]
+This is checked by Lean on the supplied arrays and matrices. The Wolfram output independently agrees on all determinant pairs. The construction of those inputs is computational and relies on the stated analytic and arithmetic results.
+% pass 13
+\step{Exclusion}
+The F31 single-prime implication and earlier exclusions now leave 1193 as the first unexcluded prime. With finiteness and the perfect alternating pairing, a nontrivial group has order at least $1193^2=1\,423\,249$. This use of $m_4\ne0$ requires no uniform scalar comparison. Interpreting the ratios as the same $C_p$ as in arbitrary regular directions does use (T).
+% pass 14
+\step{Strict lifts for twelve consecutive extensions}
+Combining with F34 gives 24 successive normalized residues equal to one in the tested directions. Under (T) this includes the F34 seed and each of its first twelve extensions. On (R) take $a_j=d_j=1$, $e_j=\epsilon_0$ throughout this finite prefix. The denominators are units. Both the seed and the consecutive inequalities follow from $2\epsilon_0<1\le M_j$, for the lcm and product versions. This is an actual finite verification. A constant positive error on a finite list has no limiting implication.
+% pass 15
+\step{How far this reaches in the counting formulation}
+For each such modulus and $1\le K\le10^{420}$ every index below $10KM$ succeeds at $x=W$ on the same inputs. Indeed take $a=d$. Then
+\[
+            |a-dW|<10KM\epsilon_0\le (110/5905)M<M/6 .
+\]
+At $d=0$ the error is exactly zero. Extending the range in $K$ at a fixed modulus would address the real value only. Extending the moduli at a fixed $K$ would address finite exceptions only.
+% pass 16
+\clearpage
+\head{IV. Eliminating dependence on the value of a unit}
+\step{A polynomial preserving the real approximation}
+Let $P$ be the largest prime of $M$ and $h\ge2$. Write $Y=X-1$. Construct
+\[
+ F_{M,h}(X)=X+Y^h\sum_{i=0}^{P-2} c_iY^i,\quad |c_i|\le M/2,\qquad
+ F_{M,h}(x)={\bf1}_{x\ne0}\quad(x\in\F_p,\ p\mid M).
+\]
+At each prime, expand $(1+Y)^{p-1}-(1+Y)$. For $1\le k\le p-1$ assign coefficient $(-1)^k-{\bf1}_{k=1}$ to the unique exponent in $[h,h+p-2]$ congruent to $k\bmod(p-1)$. Set unused coefficients to zero and combine by centered Chinese remaindering. The exponents are positive so the identity also holds at zero in the $Y$ coordinate. At $P$ all $P-1$ exponent classes are necessary by linear independence on the nonzero field elements. Thus degree $h+P-2$ is minimal with this order of contact.
+% pass 17
+\step{Specializing the polynomial}
+For real $|x-1|<1$ the correction is at most $M|x-1|^h/(2(1-|x-1|))$. The quotient of the F34 tensors with the factor $1-3/(4q)$ has real evaluation $W+O_E(q^{-1/4+o(1)})$ and finite evaluations $C_p/4$ on the F34 inputs. For fixed $A>0$ take $q>M^{4A+8}$ by adding one auxiliary prime to the list, and $h\ge (A+1)\log M/(422\log10)$. On (R) the real input is eventually within $10^{-422}$ of 1. We obtain real error $O_E(M^{-A})$ while the finite values are now precisely the indicators of absence of support. The construction is on evaluated tensors. It has produced no rational number simultaneously realizing those evaluations.
+% pass 18
+\step{A single-modulus criterion}
+Write $S_0$ for the product of supported primes dividing $M$ and $G=M/S_0$. For a pair $(a,d)$ congruent to the projected values the exact conditions are $S_0\mid a$ and $G\mid a-d$. Consequently
+\[
+   M\mid a(a-d),\qquad a\ne0,\ |a(a-d)|<M\ \Longrightarrow\ a=d.
+\]
+If $d$ is a unit this forces $S_0=1$. Equality at the boundary occurs for $(S_0,S_0+G)$, with unit denominator. Along cofinal moduli, positive such pairs satisfying the strict inequality and converging in ratio to $W$ force $W=1$. The same argument excludes support if no fixed prime divides every sufficiently late denominator. With finite support even $d=o(M)$ suffices because $S_0$ stabilizes and $a-d=O(d)$.
+% pass 19
+\step{What this saves}
+If $|a/d-1|\le e$ and $d>0$, then $|a(a-d)|\le d^2 e(1+e)$. On (R), accuracy $10^{-423}$ against $W$ and $d\le10^{211}\sqrt M$ suffice for the strict product bound. Alternatively, use the projected residues in Steps 3--10. Only the vanishing of a normalized scalar now creates a persistent grid of order greater than one. The required density above $401/1201$ would prove support exclusion and exact equality without proving the value of a nonzero $C_p$.
+% pass 20
+\step{An obstruction to rounding first}
+Take any nontrivial rational input $x\ne1$ integral and equal to one modulo a seed prime. At that prime
+\[
+       F_{M,h}(x)-1=(x-1)(1+(x-1)k),\qquad k\text{ integral locally}.
+\]
+The second factor is a unit. The output therefore cannot equal one. If positive, its reduced pair fails the strict product test whenever it realizes the indicated congruences. This eliminates the strategy of first choosing a nontrivial rational lift and then applying the polynomial. See \texttt{records/local.md} and \texttt{referee/check-local.md} for the denominator calculation and an explicit construction just outside the permitted range.
+% pass 21
+\clearpage
+\head{V. Ramification and the common scalar}
+\step{An independent calculation at the coefficient prime}
+The proposed argument of \texttt{records/tame.md} uses norms to revisit the flat comparison and handle ramified directions as well. At a good $p\ge103$, $n_p=p+1-a_p$ lies strictly between 0 and $2p$ and is even. Thus $1-a_p$ is a unit. In a ramified cyclic degree-$p$ local extension of conductor exponent two, the different exponent is $2p-2$. In the trace of the formal logarithm only the linear and degree-$p$ terms survive modulo $p^2$. The corresponding trace of $\log(1+s)$ vanishes there by the norm subgroup on principal units. The Hasse invariant therefore gives
+\[
+        \operatorname{Tr}\log_\omega(s)\equiv(1-a_p)\operatorname{Tr}s
+                 \pmod {p^2}
+\]
+in the parameter $s=x^{-1/2}$ with the indicated sign at the origin. This gives surjectivity on the base formal subgroup by closedness and the trace ideal. Unramified extensions use the residue trace.
+% pass 22
+\step{The symmetric unit}
+Take $X=n_pP$ and express it as the sum of the conjugates $R_i$ of a formal point. For the sum map $\Sigma$ and pair maps $s_{ij}$, the theorem of the cube makes the following divisor principal on $E^p$:
+\[
+ \Sigma^*(O)+(p-2)\sum_i\operatorname{pr}_i^*(O)-\sum_{i<j}s_{ij}^*(O).
+\]
+After removing the local parameters of these factors the normalized unit is even and cyclically invariant. A nonconstant fixed monomial below degree $2p$ would have all exponents one, contradicting parity. Remove free orbits in order by dividing by products of the conjugate unit factors. The remainder evaluates in $1+p^2\Z_p$, itself in the norm group. Thus the unit contributes no local symbol.
+% pass 23
+\step{The local cochain}
+In the shear lift take the first coordinate to be the index-weighted sum of the conjugate Kummer differences. Transport changes the index by the character. In the notation of the proof note the correction $d(K-J/2)=w\cup c-\chi\cup H$ cancels that shift. The remaining invariant is twice the character pairing with the class of $z(X)/d$, for $z=-x/y$ and $x(X)=a/d^2$. Its square equals $a^{-1}$ modulo $1+p^4\Z_p$. An unramified character contributes zero. A cyclotomic character gives the Fermat quotient up to common sign. This is consistent with the separate F34 unramified calculation.
+% pass 24
+\step{A new comparison on the inherited global inputs}
+Let $H_*$ have half-polarized diagonal $n_p^{-2}f_p(a_{n_p}(P))$ with $f_p(u)=(u^{p-1}-1)/p\bmod p$. On the F33 scalar theorem the preceding calculation gives
+\[
+              m_4(p^2)=(a_p-1)^2 C_p\det H_*\pmod p .
+\]
+At inert primes the F33 full polarization determinant $A_p$ satisfies $16\det H_*=A_p$, hence $16m_4(p^2)=C_p A_p$. One can read the scalar this way when the determinant is a unit. Its nonvanishing for all remaining primes is unproved.
+% pass 25
+\step{Higher moments}
+The fixed primitive on the one-dimensional local Kummer space gives linearity for mixed directions on the full Selmer space by the calculation in the note. At dimension $s<p-1$ the degree-$s$ moment after omission factors is then proportional to the full determinant, on the stated lift criterion. Restrict to diagonal matrices in a varying basis. Vanishing on each coordinate hyperplane forces the product of the $s$ coordinates. For a two-column change with all entries nonzero, new weights $(bd,-ac)$ give a common invertible diagonal form, identifying the constants. See \texttt{referee/check-tame.md} for an alternative interpolation proof, the proposed uncentered endpoint and a bound for split primes. These arguments do not force $s=4$.
+% pass 26
+\clearpage
+\head{VI. What can be determined exactly in higher rank}
+\step{Keeping the entire point group fixed}
+As detailed in \texttt{records/general.md}, take totally real multiquadratic fields $K_j$ of degree $m=2^j$ by successively adjoining square roots of coprime squarefree $d_i>1$, split at $2N$ and $3,7,13$, with $N=32\cdot7585^2$. Require all nonempty product twists $E^{d_S}$ to have nonzero central value. At each fixed stage Smith's density theorem applied to the finitely many previous twists, dyadic parity and the CM rank-zero converse give this choice. The auxiliary twists then have the exact rank-zero formula by Burungale--Flach on the stated inputs. The split reduction orders $4,8,18$ bound torsion by two. The rank-zero constituents force each conjugation difference of a point to be torsion. At new ramified good primes inertia fixes reduction, which is injective on this torsion. Thus $E(K_j)=E(\Q)$, with no hidden point index.
+% pass 27
+\step{An exact relative coefficient}
+Let $A_S$ denote the auxiliary twist obstruction order and $G_S=\prod_{\ell\mid d_S}\#E[2](\F_\ell)$. Use the first nonzero Taylor coefficient divided by the BSD arithmetic factor excluding $\Sha$, denoted $W_j^*$, with field-relative heights. On (R) one has $W_0^*=W$. On the inputs in the proof note,
+\[
+ T_j=\#\bigl(\Sha(E/K_j)/\mathrm{res}\,\Sha(E/\Q)\bigr)
+     =4^{1-m}m^{-4}\prod_{S\ne\varnothing}G_S A_S,\qquad W_j^*=T_j W_0^*.
+\]
+Indeed Artin factorization gives the coefficient ratio with regulator $m^4 R$. The character-table isogeny has reverse composite $[m]$, so the odd parts split. The base dyadic obstruction vanishes by F18. The finite dyadic valuation follows from the arithmetic isogeny and restriction-of-scalars identities, without base odd-primary finiteness. This is a relative statement.
+% pass 28
+\step{Growth and the remaining constant}
+The quadratic subextensions give $G_S A_S/64\in\Z$. Also $v_2(G_S)\ge2|S|$ by quadratic reciprocity and disjoint ramification. Summing the larger of these two bounds yields
+\[
+ v_2(T_j)\ge(j-2)2^j+j(j-1)+2,\qquad
+              |W_j^*-bT_j|=T_j|W_0^*-b|.
+\]
+The variant in \texttt{referee/check-general.md} proposes unbounded dyadic exponents via additional local conditions. The exact ratio still leaves every possible common base scalar unchanged. For arbitrary rational curves the separate low-corank input gives examples of large rank over number fields by decomposing into rank-one characters. That argument does not apply to the marked rational character.
+% pass 29
+\step{The next estimate}
+For the projected residues it suffices to force a successful proportion above $401/1201$ in the limsup for $M,K\to\infty$ and observations tending to $W$. The full support and the exact coefficient would then follow on the indicated inputs. A uniform lift argument for the original residues would further prove the stronger F34 assertion. Neither unbounded estimate is established.
+% pass 30
+\step{Verification scope}
+Lean on Sprites accepted 562 named statements including 52 new ones. These include the block theorem, threshold inequalities, product tests, finite arrays and selected algebraic identities. The arc comparison, identification of the data, geometric and tower arguments, external results and full manuscript are not verified end to end in Lean.
+
+\medskip
+\head{Detailed proofs and sources}
+The three proof notes in \texttt{records} and their three cross-reviews in \texttt{referee} are included in the source archive. See \texttt{records/claims.tsv} for the formal scope of each step and \texttt{history} for preceding arguments.
+\small
+\href{https://math.mit.edu/~drew/openai-bsd/index.html}{Sutherland, external verification report}.
+\href{https://arxiv.org/pdf/2503.17619}{Smith, Theorem 1.1}.
+\href{https://arxiv.org/pdf/2506.03465}{Burungale--Tian, Theorems 1.1 and 3.1}.
+\href{https://arxiv.org/pdf/2206.09874}{Burungale--Flach, Corollaries 2 and 7}.
+\href{https://www.jmilne.org/math/CourseNotes/AVc.pdf}{Milne, Abelian Varieties, Section 5}.
+\href{https://annals.math.princeton.edu/wp-content/uploads/annals-v172-n1-p11-p.pdf}{Dokchitser--Dokchitser, proof of Theorem 2.3}.
+\end{document}
