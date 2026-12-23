@@ -1,43 +1,41 @@
-# Birch and Swinnerton-Dyer research · F35
+# Birch and Swinnerton-Dyer research · F36
 
 Andrew S. Rice · 23 December 2026
 
-**Partial formalization. Full BSD remains unproved in this work.** The cumulative project checks 562 named statements, including 52 added in F35. The complete F35 paper is not a Lean theorem. The arithmetic interpretation of the data, the external theorems and the analytic estimates require independent review.
+**Partial formal verification.** The current build checks 617 named statements, including 55 new in F36. The strict arithmetic lifting estimate, full BSD for the marked curve and the general leading-coefficient formula remain open in this project.
 
-[Read the paper](BSD-F35-Validation.pdf) · [Inspect the 30 claims](F35-claims.md) · [Browse the Lean proofs](F35/PaperAudit) · [Download F35](https://github.com/mathinvent/bsd-lean-review/releases/tag/F35)
+[Six-page supplement](BSD-F36-Validation.pdf) · [Step-by-step Lean coverage](F36-claims.md) · [Research and open questions](F36.md) · [Corrections and internal reviews](F36-review.md) · [F36 release](https://github.com/mathinvent/bsd-lean-review/releases/tag/F36)
 
-## Reproduce the Lean verification
+## Reproduce the formal checks
 
-Start from a clean checkout using Git, elan, Python 3.10 or later and a Linux or WSL shell. The first build downloads Lean and Mathlib. Repository access is required. No Sprites account is needed.
+Use Git, elan and Python 3 with a network connection for the pinned Lean and mathlib v4.37.1 dependencies. Repository access is required. Run these commands in a fresh directory.
 
-~~~sh
+```bash
 set -e
-git clone --branch F35 --single-branch https://github.com/mathinvent/bsd-lean-review.git
-cd bsd-lean-review/F35
+git clone --branch F36 --single-branch https://github.com/mathinvent/bsd-lean-review.git
+cd bsd-lean-review/F36
 lake exe cache get
 lake build +PaperAudit
 lake env lean -j2 -DwarningAsError=true Combined.lean > fresh.log 2>&1
 python3 -B check-report.py fresh.log
-~~~
+```
 
-A successful Lean run is essential. The comparison script checks source hashes, names and axiom sets. Comparing stored logs alone does not check proofs. Of the 562 reports, 230 use no axioms. The others report only standard Lean foundations. The expected types were extracted from the statements. Verify independently whether each type captures the mathematics claimed.
+Compare [the 80 modules](F36/PaperAudit), [expected statements](F36/Combined.lean), [recorded Lean log](F36/total.log), [55 individual checks](F36/separate.jsonl) and [source hashes](F36/source-sha256.txt). The recorded run on Sprites reports 254 declarations with no axioms. All other reports reference only subsets of propext, Classical.choice and Quot.sound. The individual tests reuse types extracted from source. Review each statement against its mathematical use.
 
-## Review the argument
+## What changed
 
-| Topic | Derivation | Independent internal check |
-| --- | --- | --- |
-| Projecting the residue to detect support | [Polynomial and height](F35-local.md) | [Rounding obstruction](F35-check-local.md) |
-| Ramified comparison | [Norm and cochain calculation](F35-tame.md) | [Mixed moments and endpoints](F35-check-tame.md) |
-| Higher rank and absolute normalization | [Relative tower formula](F35-general.md) | [Dyadic growth and limitations](F35-check-general.md) |
+* [Counting](F36/PaperAudit/Count36.lean) proves the projected density implication at 401/1201. It requires a sequence with sufficiently many lifts.
+* [Harmonic estimates](F36/PaperAudit/Energy36.lean) establish the finite vector identities for a weighted lower bound of one third. An independent excess is still required. The trigonometric and limiting arguments are in the manuscript.
+* Twelve exact finite checks extend the tested prime interval through 1279. On the F31 arithmetic criterion, 1283 is the next unexcluded prime. The paper also gives conditional field and Selmer-count arguments.
 
-Read the [correction record](F35-review.md), [formal scope](F35.md), [52 separate checks](F35/separate.jsonl) and [cumulative log](F35/total.log). The [Overleaf archive](BSD-F35-Overleaf.zip) includes scripts, raw numerical inputs, the expected Lean types and the proof notes. The release adds the checkpoint and [checksums](F35-SHA256SUMS.txt).
+| Proof note | Cross-review |
+|---|---|
+| [Denominator weights](F36-local.md) | [Weighted and unweighted bounds](F36-check-local.md) |
+| [Selmer classes and minimum valuation](F36-tame.md) | [Field and filtration checks](F36-check-tame.md) |
+| [Absolute coefficient](F36-general.md) | [Twist average and mean square](F36-check-general.md) |
 
-**F34 Step 29 is still open at unbounded scales.** The [finite-set proof](F35/PaperAudit/Dense35.lean) shows how to recover an exact residue and control the real error from a success rate above 11/20. The paper gives a sharper sufficient threshold of 401/1201 for the marked inputs. Its circle counting argument remains informal. No independent estimate establishes either rate for unbounded moduli and growing blocks.
+[Manuscript source](F36-manuscript.tex) · [Overleaf project with numerical replay](BSD-F36-Overleaf.zip) · [Release checksums](F36-SHA256SUMS.txt) · [All releases and checkpoints](https://github.com/mathinvent/bsd-lean-review/releases)
 
-Steps 11–15 extend the finite calculation to 24 primes from 1021 through 1187 and give strict lifts on that prefix under the stated premises. The first unexcluded prime is 1193 on the earlier criteria. The [integer tests](F35/PaperAudit/Lift35.lean) and [grid bounds](F35/PaperAudit/Grid35.lean) have explicit hypotheses. The main remaining risk of circularity is assuming the target equality or trivial support to supply the successful lifts.
+## Earlier guides
 
-## Earlier work
-
-[F34](F34.md) · [F33](F33.md) · [F32](F32.md) · [F31](F31.md) · [F30](F30.md) · [F29](F29.md) · [F28](F28.md) · [F27](F27.md) · [F26](F26.md) · [F25](F25.md) · [F24](F24.md) · [Original F23 guide](https://github.com/mathinvent/bsd-lean-review/blob/F31/README.md) · [All releases](https://github.com/mathinvent/bsd-lean-review/releases)
-
-The versioned F35 project contains the F23–F35 checks. The older unversioned root files are historical copies. Earlier research records are separate from the 562 declarations.
+[F35](F35.md) · [F34](F34.md) · [F33](F33.md) · [F32](F32.md) · [F31](F31.md) · [F30](F30.md) · [F29](F29.md) · [F28](F28.md) · [F27](F27.md) · [F26](F26.md) · [F25](F25.md) · [F24](F24.md) · [Original F23 guide](https://github.com/mathinvent/bsd-lean-review/blob/F31/README.md)

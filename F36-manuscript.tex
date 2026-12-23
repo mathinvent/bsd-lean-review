@@ -1,0 +1,225 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F46}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F36}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 23 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F36. Integer lifts, two harmonics and the absolute coefficient},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH SUPPLEMENT \quad / \quad 23 DECEMBER 2026}\par
+{\LARGE\bfseries Integer lifts, two harmonics and the absolute coefficient\par}
+\medskip
+\textbf{Status.} We prove the projected density implication of F35 by counting integers. A different weighting of the same successful denominators has a universal lower bound of one third. The missing positive excess can now be as small as a specified decaying exponential. We also give twelve new calculations and investigate recovery from finite Selmer counts. The unrestricted lifting estimate and full BSD remain open.
+% pass 1
+\smallskip
+\head{I. Counting without a circle discrepancy hypothesis}
+\step{Arithmetic specialization}
+For $E:y^2=x^3-7585x$ retain the F18 basis and conventions, the full period $\Omega$, the abscissa regulator $R$ and
+\[
+ W=L^{(4)}(E,1)/(96\Omega R),\qquad |W-1|<11/(5905\cdot10^{420})
+\]
+on analytic order four by F30. At cumulative squarefree products $M$ starting at 1021 let $S$ multiply the primes in the support of $\Sha(E/\Q)$, $G=M/S$. Define $r$ to be zero modulo $S$ and one modulo $G$. Using F35 tensors to compute these indicators requires its scalar comparison (T). The abstract arguments need neither (T) nor finiteness. Given the earlier exclusions the marked target is $W=1$ and $S=1$ at every stage.
+% pass 2
+\step{Integer coordinates}
+Use $H=10KM$, $K\ge1$. With $u=x-1$, let $A$ contain the indices $0\le i<H$ admitting $a_i\equiv ir\pmod M$ and $|a_i-ix|<M/6$. Write $a_i=i+Gz_i$. For $i,j$ in any one block of $S$ consecutive positions, $z_i=z_j$ implies $S\mid i-j$, hence $i=j$. Indeed $S\mid a_i,a_j$. This argument works without invertibility of the indices.
+% pass 3
+\step{Width in a block}
+More generally suppose $|Gz_i-iu-c|\le T$. In one block the largest and smallest integer labels differ by at most $(2T+S|u|)/G$. Thus the block count $n$ satisfies $nG\le2T+S|u|+G$. For $B$ full blocks,
+\[
+                    |A|G\le B(2T+S|u|+G).
+\]
+The bound includes empty blocks. Allowing $c$ is useful for translated arcs.
+% pass 4
+\step{The obstruction at a finite prime}
+Suppose $|u|\le10^{-6}$ and $T=M/6$. By F35, $S>1$ implies $S\ge1193$, $S\equiv\pm1\pmod6$, $S\ne1195$. If $S<10000$ then $3n<S+4$, hence $3n\le S+2$ by the residues. The largest allowed $n/S$ is $401/1201$. Above this range $1/3+10^{-6}+1/S$ is smaller. Summation over all $B=10KG$ blocks preserves this bound. At $x=1$, $S=1201$ gives equality in the abstract model.
+% pass 5
+\step{The real obstruction}
+If $S=1$ and $\delta=|u|>0$, there are at most $(2T+H\delta)/G+1$ distinct labels, each occurring at most $2T/\delta+1$ times. For $H\delta\ge1000G$, their product divided by $H$ is at most $(1/3+10^{-6})(1+4/3000)<401/1201$. Therefore
+\[
+ \boxed{\quad |A|/H>401/1201\quad\Longrightarrow\quad S=1,\quad K|x-1|<100.\quad}
+\]
+On a cofinal sequence with $x\to W$, $K\to\infty$, even a strictly positive excess tending to zero over this threshold suffices. A prime in support cannot disappear. This bypasses the F34 Step 29 requirement that every nonzero scalar equal four.
+% pass 6
+\clearpage
+\head{II. A lower bound from two harmonics}
+\step{A weighting with a fixed sign}
+Put $\alpha=(r-x)/M$, $e(y)=\exp(2\pi i y)$. The index $d$ succeeds exactly when $\|d\alpha\|_{\mathbf R/\Z}<1/6$, equivalently $t=\cos(2\pi d\alpha)>1/2$. Use
+\[
+ f=(t-1/2)(1+t),\quad P=\max(f,0),\qquad D=P+2\max(-f,0).
+\]
+The mass $D$ is nonnegative, and its successful part is exactly $P$. Both vanish at the two endpoints and at $t=-1$. We have
+\[
+ 3P-D=2f=t+(2t^2-1),\qquad 6D\ge1+4t^3-3t.
+\]
+Indeed the right side of the inequality is $2(2t-1)f$. These weights depend on the phase. They are different from counting every successful index once.
+% pass 7
+\step{The square identity}
+Take two independent copies $U,V$ of an integer chosen from a finite nonempty list with equal probabilities, counting multiplicities. Use $d=|U-V|$ and $Q=\mathbf E P/\mathbf E D$. Setting $Z_h=\mathbf E e(h\alpha U)$ gives
+\[
+  3\mathbf E P-\mathbf E D=|Z_1|^2+|Z_2|^2,\quad
+  6\mathbf E D\ge1+|Z_3|^2,\quad
+  \boxed{\ 1/3\le Q\le1/3+2(|Z_1|^2+|Z_2|^2).\ }
+\]
+To see this, sum the dot products of all pairs of unit vectors at harmonic $h$. The sum is the squared norm of their sum. This is the formal argument, with real polynomial formulas for the second and third harmonics. There is no division by a possibly vanishing average.
+% pass 8
+\step{An exact finite law}
+Choose $U$ to be the sum of $10K$ independent uniforms on $\{0,\ldots,M-1\}$. All observed $d$ are below $H$. For $h=1,2$,
+\[
+ |Z_h|=\left|M^{-1}\sum_{j=0}^{M-1}e(jh\alpha)\right|^{10K}
+       =g_h^{10K}.
+\]
+For $h\alpha\notin\Z$, $g_h=|\sin(\pi M h\alpha)|/(M|\sin(\pi h\alpha)|)$ by telescoping. At resonance $g_h=1$. The exponent in the squared expression is $20K$.
+% pass 9
+\step{Eliminating either failure}
+Suppose $|x-1|\le10^{-6}$. When $S>1$, $h(r-1)$ is nonzero modulo the odd $M$ for both harmonics. Thus $M\|h\alpha\|\ge1-2\cdot10^{-6}$, so $g_h\le1/(2-4\cdot10^{-6})<0.51$. If instead $S=1$ and $x\to W\ne1$, then
+\[
+             g_h\longrightarrow |\sin(\pi h(W-1))/(\pi h(W-1))|<1 .
+\]
+In either failure case $0\le Q-1/3\le4\rho^{20K}$ eventually for some fixed $\rho<1$. In the second case the rate depends on $W$. A small upper bound on $|W-1|$ gives no uniform separation from one.
+% pass 10
+\step{A sufficient decaying margin}
+Along cofinal $M,K\to\infty$ with $x\to W$ it suffices to prove
+\[
+                  Q>1/3+\exp(-\sqrt K)\quad\text{infinitely often}.
+\]
+Indeed this contradicts Step 9 in either failure case. Conversely, if $W=1$, $S=1$ and $K|x-W|\to0$, every denominator eventually succeeds, so $Q=1$. At $x=1$ with $S>1$ both sums are exactly zero and $Q=1/3$. The new lower bound is sharp for the abstract model. Its strict improvement for the curve is open.
+% pass 11
+\clearpage
+\head{III. A second lower bound with phase-independent weights}
+\step{Separating the two demands}
+One can set $K=1$ to isolate support. For $|x-1|\le10^{-6}$ a weighted fraction $Q>0.334$ already implies $S=1$ since $1/3+4(0.51)^{20}<0.334$. Conversely $S=1$ gives every success using $a_i=i$. This test still requires the weights on the true projected data. In particular, performing it at $r=1$ by hand would be circular.
+% pass 12
+\step{Removing the residue bias}
+For a version using only membership, take $K=M$. Write $\chi(b)=1$ or $-1$ according as $b\equiv1$ or $-1\pmod6$. Define
+\[
+ w(d)=\prod_{p\mid(M,d)}(1-\chi(p)),\quad
+ \Pi_M=\prod_{p\mid M}(1-\chi(p)/p),\qquad
+ P_M=\frac1{H\Pi_M}\sum_{d\in A}w(d).
+\]
+Each weight is nonnegative and independent of the curve. For $L\mid M$ let $U_L$ be the unweighted proportion at modulus $L$ with the same $K,r,x$. Dividing a successful index and numerator by each common divisor gives
+\[
+             \Pi_M P_M=\sum_{q\mid M}\mu(q)\chi(q)U_{M/q}/q.
+\]
+Expanding on all indices gives total mass $H\Pi_M$. At $x=1$, writing $b=L/\gcd(L,r-1)$ gives $U_L=1/3+2\chi(b)/(3b)$ by counting $1+2\lfloor b/6\rfloor$ points.
+% pass 13
+\step{Exact cancellation}
+Write $q=gt$ with $g\mid S,t\mid G$. Then $b=S/g$ at level $L=M/q$. The total excess times $\Pi_M$ equals
+\[
+        \frac{2\chi(S)}{3S}\Pi_G \sum_{g\mid S}\mu(g).
+\]
+Thus $P_M=1$ at $S=1$ and $P_M=1/3$ at every $S>1$. This persists for $60KM|x-1|\le1$. Each unperturbed phase is at least $1/(6M)$ from an endpoint, while $d<H$ makes the displacement strictly smaller.
+% pass 14
+\step{Real displacement}
+Suppose $1/2<x<3/2$ and $|x-1|\ge\sqrt M/(10K)$. Put $N=10KL$, $J=\lfloor N/\sqrt L\rfloor$. A circular gap among $J+1$ multiples of $(r-x)/L$ gives a reduced $c/q$ with $q\le J$, $|q(r-x)/L-c|\le1/(J+1)$. If $q\le\sqrt L/2$, put $a=qr-cL$. Then $|a-qx|<\sqrt L/(10K)$, $0<a<0.85\sqrt L$ and $|a-q|<0.35\sqrt L$. But $L\mid r(r-1)$ gives $L\mid a(a-q)$, so $a=q$, impossible. For larger $q$ compare each complete block with its translated $q$-grid, charging the incomplete block in full. Thus
+\[
+ |U_L-1/3|\le1/q+2/(J+1)+q/N\le4/\sqrt L .
+\]
+Summing over divisors costs at most $\prod_{p\mid M}(1-p^{-1/2})^{-1}\le M^{1/200}$ by $31^{200}<1021\cdot30^{200}$.
+% pass 15
+\step{What is independent of the unknown answer}
+At $x=W$ or $|x-W|=o(M^{-2})$, regardless of the arithmetic outcome,
+$P_M\ge1/3-4M^{-99/200}$ eventually. An excess above $1/3+4M^{-99/200}$ infinitely often would settle the marked target on the stated inputs. The conclusion follows by separating $W=1$ from $W\ne1$. See \texttt{records/local.md} and its review for the finite inverse bound, averaging over shifts and smoother variants.
+% pass 16
+\clearpage
+\head{IV. Twelve further prime exclusions}
+\step{Reconstruction from the marked points}
+For each new $p$ use the smallest prime $q\equiv1\pmod p$ and the logarithm sending 2 to 1. Recompute the centered binomial moments of F31. With $a_q$ the trace of Frobenius and $n=q+1-a_q$, form the F34 half-polarized matrix $H_q$ from $n^{-2}$ times the logarithm of each reduced abscissa numerator at $nP$. The four points and their six pairwise sums give ten inputs. The F32 enclosure calculation bounds the maximum error including rounding by $1.083\cdot10^{-6}$ grid units. It checks 1,016,695 weights. The interpretation of the integer grid is inherited.
+% pass 17
+\step{New rows}
+The first four moments vanish modulo $p$ in every row. The table reports the next moment and determinant.
+\begin{center}\small
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+1193&7159&0&958&775&1231&19697&$-232$&676&478\\
+1201&7207&0&1186&152&1237&19793&$-274$&759&1159\\
+1213&14557&132&998&921&1249&12491&0&510&873\\
+1217&29209&144&51&765&1259&17627&0&882&834\\
+1223&2447&0&325&418&1277&25541&$-130$&934&1193\\
+1229&2459&0&604&539&1279&12791&0&222&292\\
+\bottomrule
+\end{tabular}
+\end{center}
+Individually $m_4=4(a_q-2)\det H_q\ne0\pmod p$. Lean recomputes the moments and expanded determinants from supplied arrays. A separate Wolfram calculation gives the same twelve determinant and residue pairs.
+% pass 18
+\step{What follows arithmetically}
+The F31 single-prime criterion and prior exclusions leave 1283 as the first unexcluded prime. If finite and nontrivial, the group has order at least $1283^2=1\,646\,089$ by the perfect alternating pairing. The value of the normalized ratio in the tested directions does not by itself establish (T). With that comparison and the real window, the unit pairs of F35 Step 14 extend through 36 primes in all.
+% pass 19
+\step{Updated endpoints}
+For $S>1$ the same calculation now gives $|A|/H\le431/1291$. Among admissible $S\equiv5\pmod6$ the first is 1283, while for $S\equiv1\pmod6$ it is 1291 since $1285=5\cdot257$. For $S\ge10000$ use the unsimplified width bound. The real-drift bound is smaller too. Equality occurs in the abstract one-prime example $S=1291,x=1$.
+% pass 20
+\step{An eventual lower bound on the original fraction}
+With $K=M$, $|x-W|=o(M^{-2})$, we obtain eventually
+\[
+              \frac{|A|}{H}\ge\frac{427}{1283}.
+\]
+Indeed if $W=1$, Step 13 stabilizes the entire success set at $x=1$, where Step 12 gives this minimum. Otherwise Step 14 gives $1/3-4/\sqrt M$, eventually larger. The same alternatives show that $|A|/H>431/1291$ infinitely often suffices and is necessary on these inputs. This last equivalence does not supply that lower bound. The gap is small numerically but allows either a fixed prime or a nonzero real discrepancy.
+% pass 21
+\clearpage
+\head{V. Distinguishing extra Selmer classes}
+\step{The relevant dimension}
+Here $p\ge103$ is good. Write $s=\dim_{\F_p}\Sel_p(E/\Q)=4+d$, where $d=\dim\Sha(E/\Q)[p]$. A regular auxiliary prime $q$ is good, congruent to one modulo $p$, with $p\nmid\#E(\F_q)$. The proof note \texttt{records/tame.md} assumes the valuation and two-step Galois image results specified in its first section. The following reductions are conditional on those inputs. No bound $s<p$ will be imposed.
+% pass 22
+\step{Why higher degrees require integral information}
+In $\Z_p[(C_p)^n]$ use $T_i=\gamma_i-1$ and augmentation ideal $I$. Expanding $(1+T_i)^p$ gives $pT_i=-T_i^p$ times a unit. For an element of augmentation zero use exponents $0\le e_i<p$ in the integral basis. The weight of $c_e T^e$ is $|e|+(p-1)v_p(c_e)$. Its least weight is its filtration degree. Indeed the relation puts each term in the predicted power of $I$. Evaluate on all characters and divide by the corresponding power of $\zeta_p-1$. Reduction of the terms of least weight yields a nonzero polynomial function, since every exponent is less than $p$. This prevents a higher filtration degree. Reducing the original coefficients modulo $p$ too early could lose the first term.
+% pass 23
+\step{Squarefree moments}
+At degree $s$ singular matrices force vanishing. Restrict to diagonal forms in each basis and retain any variables in the kernel of the parameter map. Each diagonal coordinate must divide the reduced polynomial. Total degree at most $s$ forces their product times a constant. Common invertible diagonals under two-column changes identify the constants as in the proof note. It follows there that for $m=\prod q_i$ with distinct regular primes, the least number of slots giving a nonzero
+\[
+       \sum_{a\bmod m}^{\times}\frac{\Re I(a/m)}{\Omega}
+                        \prod_i\lambda_i(a)\pmod p
+\]
+is $s$. Here $I(a/m)$ is the modular integral of F31 and $\lambda_i$ is a nonzero logarithm to $\F_p$. A squarefree monomial needs no division by a factorial.
+% pass 24
+\step{The field controlling the minimum}
+For the true minimum of $v_p(P_q)$ of the F31 primitive norm, the relative degree exponent of the proposed smallest field over $\Q(E[p])$ is
+\[
+      2s+s(s+1)/2=18+d(d+13)/2.
+\]
+It is at least 33 if $d\ge2$. Write $D_j=\prod_{i=1}^{\lceil j/2\rceil}(1-p^{1-2i})$. The cross-review derives the optimal error $D_{s-1}/p$ among rules on fields omitting this field by testing translations of a symmetric matrix. See \texttt{referee/check-tame.md}. The event concerns attainment of the actual minimum. It cannot be replaced by the event of valuation four.
+% pass 25
+\step{A criterion avoiding the value of the minimum}
+Condition on the four-point block being invertible. On the image hypotheses the Schur complement is uniform symmetric of size $d$. The limiting frequency at valuation $s$ is $D_d>1/2$, so it is eventually the largest atom. A limiting largest frequency strictly above $1-1/p$ would exclude support. At $d=2$ one has equality. Proving the strict inequality uniformly still requires information beyond the four-point block.
+% pass 26
+\clearpage
+\head{VI. The absolute coefficient from finite counts}
+\step{An absolute statistic}
+For integers $y$ let $J$ multiply the good primes through $y$ and $X=J^8$. Average over squarefree $d\in[X,4X]$ congruent to one modulo the conductor, with each prime in $J$ split. In \texttt{records/general.md}, $A_y,C_y$ are two sums of normalized Selmer sizes of $E/\Q(\sqrt d)$ divided by $\sqrt X$ times the full sample count. The first uses the minus eigenspaces at odd primes, the second the whole groups. A common dyadic cutoff retains the nonvanishing twists on the cited CM results. At the cofinal levels $m_y$ given there one obtains eventually
+\[
+ C_y=s_y A_y,\qquad s_y=\#\Sha(E/\Q)[m_y].
+\]
+This step uses the relative quadratic formula for the auxiliary factors. It does not use the leading formula for the base.
+% pass 27
+\step{Normalization}
+Let $Q_y$ count rational points other than $O$ of abscissa height at most $y$ in multiplicative units. Let $B_y$ count integer vectors in dimension four of squared length at most $\sum_{j\le y}1/j$, and $M_y=\prod_{p\le y}(1-1/p)^{-1}$. The proposed statistic is
+\[
+ Z_y=\frac{49}{2592}\left(\frac{B_y}{Q_y}\right)^4
+          \frac{C_y^2}{M_y^8 A_y^4}.
+\]
+The fourth power of the lattice ratio tends to $R^2/16$. We obtain $A_y\sim 7\prod_{p\le y}L_p(E,1)/(576\Omega)$ as detailed in the note. We use $2\cdot144^2=16\cdot2592$.
+% pass 28
+\step{What the averages would recover}
+For analytic order $r_0$ put $W^*=L^{(r_0)}(E,1)/(4r_0!\Omega R)$. On the zero-line hypothesis for $E$, the note derives
+\[
+ \log Z_y=2\log s_y-2\log W^*+2(r_0-4)\log M_y+o_{L^2}(1)
+\]
+on $Y\le y<2Y$, with normalized counting measure. Replacing $C_y$ by $A_y$ removes $s_y$. This retains the absolute scale. The proof uses a local mean-square estimate for the zero sum. See the companion proof and \texttt{referee/check-general.md} for the separate converse and growth bounds.
+% pass 29
+\step{An alternative target}
+With the rank and zero-line inputs and base finiteness, the mean of $|\log Z_y|$ tends to $2|\log(\#\Sha/W)|$. It would suffice to show this mean tends to zero. More weakly, a positive proportion in every large block satisfying $|\log Z_y|\le\epsilon$ for each fixed $\epsilon>0$ suffices. Indeed mean-square convergence to a nonzero constant would make this proportion tend to zero for sufficiently small $\epsilon$. This is a proposed route. No such estimate is established.
+% pass 30
+\step{Verification and next step}
+Lean on Sprites checked 617 declarations including 55 new ones. Coverage includes the projected counting implication, finite vector identities, selected algebra and twelve supplied arrays. The trigonometric specialization, arithmetic interpretations, field and mean-square arguments are outside full formal coverage. The immediate task is an independent lower bound for the Step 10 margin or Step 29 concentration. Neither full marked BSD nor the general formula over $\Q$ follows here.
+
+\smallskip
+{\small See \texttt{records/claims.tsv} and \texttt{records/sources.md} for scope, proof notes and sources.}
+\end{document}
