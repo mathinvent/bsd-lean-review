@@ -1,0 +1,195 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F46}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F37}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 23 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F37. Finite lifting and an absolute Selmer average},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH SUPPLEMENT \quad / \quad 23 DECEMBER 2026}\par
+{\LARGE\bfseries Finite lifting and an absolute Selmer average\par}
+\medskip
+\textbf{Status.} We prove the strict lifting inequality on an explicit finite range and positivity of all higher even Taylor coefficients for the marked completion. A new count criterion removes the global zero-line hypothesis for this curve. Its arithmetic limit and full BSD remain open.
+% pass 1
+\smallskip
+\head{I. A finite theorem for the actual weighted fraction}
+\step{Marked data}
+Use $E:y^2=x^3-7585x$, its rank-four basis from F18, full real period $\Omega$ and full abscissa regulator $R$. Only on analytic order four do we invoke F30 for
+\[
+ x=W=\frac{L^{(4)}(E,1)}{96\Omega R},\qquad
+ \delta=|x-1|<\eta=\frac{11}{5905\cdot10^{420}} .
+\]
+The finite theorem itself allows any real $x$ in the closed window.
+% pass 2
+\step{Which lifts count}
+Let $m$ be a cumulative product of primes starting at 1021. Take $r$ zero modulo primes supporting $\Sha(E/\Q)$ and one at the rest. For $K\ge1$, take independent uniform $a,b\in\{0,\ldots,m-1\}^{10K}$, and $d=|\sum a_i-\sum b_i|$. An integer congruent to $dr$ modulo $m$ lies strictly within $m/6$ of $dx$ exactly when $t=\cos(2\pi d(r-x)/m)>1/2$. This follows by taking the nearest multiple of $m$.
+% pass 3
+\step{Expected mass}
+Put $f=(t-1/2)(1+t)$, $P=f_+$, $D=P+2(-f)_+$, $Q=\mathbb E P/\mathbb E D$. Then $P=D\,{\bf1}_{t>1/2}$. For the angle $\theta$ of Step 2,
+\[
+ 3P-D=t+\cos(2\theta),\quad 1+\cos(3\theta)\le6D,\quad D\le9/8 .
+\]
+The inequalities follow by expanding on the two sides of $1/2$ in $[-1,1]$.
+% pass 4
+\step{Exact law}
+Write $z=\exp(2\pi i(r-x)/m)$ and $g_h=m^{-1}|\sum_{j=0}^{m-1}z^{hj}|$. Factoring over each coordinate and conjugating the second sum gives $\mathbb E\cos(h\theta)=g_h^{20K}$, even at $d=0$. Consequently
+\[
+ 1/6\le\mathbb E D\le9/8,\qquad
+ 3\mathbb E D\,(Q-1/3)=g_1^{20K}+g_2^{20K}.
+\]
+% pass 5
+\step{Central case}
+If $r=1\bmod m$, changing the sign of the angle preserves both weights. For $h=1,2$ and $\delta\le1/2000$ the geometric sum and $|e^{2iu}-1|=2|\sin u|$ give
+$g_h=g(h\delta)$ with $g(v)=\sin(\pi v)/(m\sin(\pi v/m))$ and $g(0)=1$.
+% pass 6
+\clearpage
+\head{II. How far the window suffices}
+\step{Two estimates for one chord}
+For $m\ge1021$ and $0\le v\le10^{-3}$,
+\[
+ 1-(\pi v)^2/6\le g(v)\le1-1.64v^2.
+\]
+Indeed for $0<u\le1/100$ use $1-u^2/6\le\sin(u)/u\le1-0.16666u^2$ by Taylor bounds. Apply these also at $u/m$, taking $u=\pi v$. Set $B=10^{844}$. The window implies $(\pi\delta)^2/6\le0.057081327077150968/B$.
+% pass 7
+\step{Exponential lower bounds}
+If $g\ge1-u/B$ and $u(1+a/10^{18})\le a$, $u,a\ge0$, then $(1-u/B)(1+a/B)\ge1$. Hence $g^{20K}\ge e^{-20aK/B}$. For $g_1,g_2$ use the last numerator in Step 6 and four times that numerator, respectively. Taking $a=0.05708132707715097$ and $1/4$ gives exponents $-1.1416265415430194K/B$ and $-5K/B$.
+% pass 8
+\step{Strict finite inequality}
+For the central case with $\delta\le\eta$, Lean proves
+\[
+ \boxed{1\le K\le7.6727648041259\cdot10^{1687}
+ \quad\Longrightarrow\quad Q>1/3+\exp(-\sqrt K).}
+\]
+For $s=\sqrt K\ge2$, the concave function $s-1.1416265415430194s^2/B$ is at least $1.5$ at both endpoints. Since $e^{1.5}>27/8$, the first harmonic suffices. For $K\le3$ each harmonic contributes at least $0.99$, together exceeding $(27/8)e^{-1}$. Apply Step 4.
+% pass 9
+\step{Inverse estimate and failure}
+Conversely $Q-1/3\le4e^{-32.8\delta^2 K}$ by Steps 4 and 6. Thus strict success implies $32.8\delta^2 K<\sqrt K+2$, forcing any limiting displacement to vanish as $K\to\infty$. At $\delta=1.862\cdot10^{-423}<\eta$, $K=8\cdot10^{1687}$ this necessary inequality fails. The companion local review tightens the failure point to $7.6727648041260\cdot10^{1687}$ for a different admissible input and large $m$. Neither example is a calculation of $W$.
+% pass 10
+\step{Support obstruction}
+With support present, for $h=1,2$ the distance $v$ of $h(r-x)$ to $m\Z$ is at least $1-2\eta>0.999$, because $h(r-1)$ is nonzero modulo a supported prime. Thus $g_h\le1/(2v)<0.51$ by the sine chord. Step 4 rules out strict success even for $K=1$ and for all larger $K$. A cofinal proof must therefore address both support and exact equality.
+% pass 11
+\clearpage
+\head{III. Finite support and a restriction on uniform comparison}
+\step{Next twenty directions}
+For each $p$ take the first prime $q\equiv1\bmod p$, using the logarithm with $2\mapsto1$. Form the F31 centered binomial moments and F34 matrix $H_q$ from ten reduced abscissa numerators at multiples $n=q+1-a_q$. Here $a_q$ is the trace. With F32's grid convention the computation encloses 1,504,621 weights with maximum error below $8.04\cdot10^{-7}$ grid units.
+% pass 12
+\step{Residues}
+The first four moments are zero modulo $p$. Each row satisfies $m_4=4(a_q-2)\det H_q\ne0$ in $\F_p$.
+\begin{center}\small
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+$1283$&$7699$&$0$&$1164$&$496$&$1361$&$8167$&$0$&$118$&$1006$\\
+$1289$&$2579$&$0$&$1181$&$658$&$1367$&$10937$&$-22$&$1008$&$673$\\
+$1291$&$12911$&$0$&$758$&$228$&$1373$&$16477$&$228$&$896$&$244$\\
+$1297$&$5189$&$-34$&$754$&$301$&$1381$&$8287$&$0$&$545$&$795$\\
+$1301$&$26021$&$-20$&$184$&$471$&$1399$&$25183$&$0$&$30$&$346$\\
+$1303$&$20849$&$40$&$314$&$705$&$1409$&$2819$&$0$&$1050$&$221$\\
+$1307$&$10457$&$-202$&$6$&$567$&$1423$&$5693$&$124$&$35$&$662$\\
+$1319$&$23743$&$0$&$505$&$1091$&$1427$&$8563$&$0$&$211$&$152$\\
+$1321$&$7927$&$0$&$103$&$1143$&$1429$&$5717$&$-142$&$237$&$141$\\
+$1327$&$5309$&$100$&$1249$&$1144$&$1433$&$8599$&$0$&$1422$&$897$\\
+\bottomrule
+\end{tabular}\end{center}
+% pass 13
+\step{First remaining prime}
+With prior exclusions and F31's criterion this gives 56 consecutive primes from 1021 through 1433 and leaves 1439 first unexcluded. A finite nontrivial group would have order at least $1439^2=2\,070\,721$ by the alternating pairing. These comparisons give no bound at every prime.
+% pass 14
+\step{Height outside the sampled range}
+For an F33 point $P$, write $a(n)$ for the reduced numerator of $x(nP)$, $n$ even. F18 gives $\log a(n)=n^2h(P)+O(1)$. A prime $\ell\mid a(n)$ first occurs at $j$ with $jP=(0,0)$ modulo $\ell$, so $n/j$ is odd. Its valuation increases by $2v_\ell(n/j)$ by the formal logarithm. Inverting over odd divisors gives first-occurrence mass at $n$ at least $(8/\pi^2-o(1))n^2 h(P)$. For $n=\#E(\F_q)$ these primes satisfy $(\sqrt\ell+1)^2\ge2n$, hence $\ell>q$ for $q\ge49$. See the local note, sections 1--2.
+% pass 15
+\step{A specific obstruction}
+Let $A,B$ be the total and $>q$ log-height matrices at this level. Eventually $A>0$ and the largest generalized eigenvalue $\lambda$ of $B$ against $A$ exceeds $4/5$ by a diagonal test. Replacing $\log$ by $\log-\lambda^{-1}\log_{>q}$ preserves the numerator supported below $q$, respects the absolute log bounds and kills the determinant. Thus a uniform norm estimate cannot give vanishing error when the limiting numerator is nonzero. Cancellation at the true logarithm is still possible.
+% pass 16
+\clearpage
+\head{IV. An analytic estimate independent of the rank identity}
+\step{Completion and primitive}
+Let $A=\sqrt{32}\,7585/(2\pi)\in(6800,7000)$ and write $a_n$ for Euler coefficients. Set $H(t)=\sum_{n\ge1}(a_n/n)\exp(-ne^t/A)$. Modularity with the marked conductor and sign $+1$ gives
+\[
+ F(z)=A^z\Gamma(1+z)L(E,1+z)
+ =2H(0)+2z\int_0^\infty H(t)\sinh(zt)\,dt .
+\]
+Indeed $-H'(t)$ is even by Fricke. Take its bilateral Mellin integral in the variable $e^t$, then integrate by parts on the positive half-line. Rapid decay permits every derivative. The usual completion at $1+z$ is $AF(z)$.
+% pass 17
+\step{Interval certificate}
+On bins $[i/8,(i+1)/8]$, $0\le i<80$, the file \texttt{mellin.py} bounds $1000H$ below by integers $v_i$. Use the degree-80 exponential series with tail at most one sixth of its last term for arguments in $[0,10]$. Enclose $q=\exp(-e^t/A)$ and its powers outwards on the $10^{-25}$ grid. Floor signed contributions through 60000 and subtract $2q^{60001}/(1-q)$ at the upper endpoint, since $|a_n|\le2n$. A Gaussian integer computation checks the direct Euler list. For $t\ge10$ the first term dominates this same geometric majorant starting at 2. With $H_\pm=(\pm H)_+$, $D_0=16\,384\,000$, the bin sums give $H\ge0$ from 6 on and
+\[
+ N=\int_0^6 t^3H_-\,dt\le3088101335/D_0,\qquad
+ P=\int_6^{10} t^3H\,dt\ge13352096991/D_0 .
+\]
+% pass 18
+\step{All higher even coefficients}
+For every even $k\ge4$ the coefficient in $F$ is $2\int_0^\infty t^{k-1}H(t)\,dt/(k-1)!$. The integral is at least $6^{k-4}(P-N)>0$ by splitting at 6. In particular $[z^4]AF>1\,419\,000$. This bounds the analytic order above by four. The vanishing of lower derivatives is a separate issue.
+% pass 19
+\step{A complex estimate}
+Remove the terms of degrees zero and two from $F$ and divide by $z^4$, writing the entire result as $D(z)=\int_0^\infty H(t)t^3 I(zt)\,dt$ with $I(u)=2(\sinh u-u)/u^3=\int_0^1(1-v)^2\cosh(vu)\,dv$. For $0\le a\le6$, $I''(a)/I(a)$ increases to $1/3+(1-e^{-6})/(\sinh6-6)<7/20$. Its derivative is the covariance of $v^2$ and $v\tanh(av)$ under the normalized integrand. Both increase. For $z=\sigma+i\tau$, $0\le\sigma\le1/2$, $|\tau|\le1/5$, the cosine bound therefore gives
+$(1-7t^2/1000)I(\sigma t)\le\Re I(zt)\le I(\sigma t)$ through $t=11$.
+% pass 20
+\step{Positive rectangle}
+Through 11 the integral contributes at least $I(6\sigma)(0.3P-N)$, where $I(6\sigma)\ge1/3$. Beyond 11 use $|H|\le3e^{-8-8(t-11)}$ and $t^3|I(zt)|\le16e^{t/2}$, costing less than $0.54$. Thus $\Re D>18$. If the analytic order is four, $F=z^4D$ throughout this rectangle and there is no other zero there.
+% pass 21
+\clearpage
+\head{V. Recovering the absolute constant with a positive average}
+\step{Finite arithmetic input}
+Use the exact F36 count definitions in the accompanying notes. Put $y=\lfloor e^u\rfloor$, $M_y=\prod_{\ell\le y}(1-1/\ell)^{-1}$, $s_y=\#\Sha(E/\Q)[m_y]$ at the nested cofinal levels. Write
+\[
+ Z_y=\frac{49}{2592}(B_y/Q_y)^4 C_y^2/(M_y^8 A_y^4),\qquad
+ Z_y^0=Z_y\big|_{C_y=A_y}.
+\]
+Here $Q_y$ counts points, $B_y$ lattice vectors and $A_y,C_y$ normalized finite Selmer counts, with empty initial statistics set to one. We use $C_y=s_y A_y$ eventually, $(B_y/Q_y)^4\to R^2/16$ and $A_y\sim7\prod_{\ell\le y}U_\ell/(576\Omega)$, with $U_\ell$ the Euler factor at 1. These use low-rank twist inputs.
+% pass 22
+\step{Correcting the square terms}
+Let $B_*=1/(4\Omega R)$ and let $S(u)$ truncate the log Euler series at prime powers $\le e^u$. By the prime-square correction (Sheth, equation 4.1), $\sum_{\ell\le y}\log U_\ell=S(u)-(\log2)/2+o(1)$. Mertens now gives
+\[
+ f_0(u)=\log Z_y^0=-2S(u)-8(\log u+\gamma)-2\log B_*+o(1).
+\]
+In particular $f_0=o(\sqrt y)$ by Hasse and partial summation. The displayed main term has Laplace transform $G(s)=(-2\log L(E,1+s)+8\log s-2\log B_*)/s$ for $\Re s>1/2$.
+% pass 23
+\step{Choice of positive measure}
+Set $s(w)=\log(64-63w)/8$, $\kappa=63/8$, $b=63/64$, and $(x)_j=x(x+1)\cdots(x+j-1)$. Define
+\[
+ d\mu_j=\kappa e^{-s(0)u}b^j\frac{(u/8)_j}{j!}\,du,\quad
+ T_j=\int_0^{j^2}\min(\log Z_y,\sqrt y)\,d\mu_j .
+\]
+Let $T_j^0$ integrate $f_0$ instead. The generating density is $\kappa e^{-s(w)u}$. Total mass tends to one by the sole pole of $\kappa/s(w)$ at 1 inside $|w|<1/b$. On compact $u$ intervals the densities decay geometrically. Since $s(0)>1/2$, evaluating at small positive $w$ bounds both discarded tails by $o(1)$. Hence $T_j^0=\kappa[w^j]G(s(w))+o(1)$.
+% pass 24
+\step{Removing the global zero hypothesis}
+Suppose the analytic order is four. For $|w|\le1$, $\Re s(w)\ge0$ and $|\Im s(w)|<\pi/16<1/5$. Step 20 and Euler convergence past real part $1/2$ give a holomorphic logarithm of $L(E,1+s(w))/s(w)^4$ on a slightly larger disk. Its value at 1 is $\log(L^{(4)}(E,1)/24)$. Removing the pole $-2\log W/(1-w)$ leaves exponentially decaying coefficients in $\kappa G(s(w))$. Thus $T_j^0\to-2\log W$.
+% pass 25
+\step{A subsequence suffices on rank four}
+The excess integrand eventually equals $\min(2\log s_y,\sqrt y-f_0)$. It tends to $2\log\#\Sha$ in the finite case and to infinity otherwise. Escaping mass gives $T_j\to2\log(\#\Sha/W)$ or $+\infty$, respectively. Consequently one subsequence tending to zero suffices for the full marked formula under the stated rank hypothesis. We have no proof of such a subsequence.
+% pass 26
+\clearpage
+\head{VI. What would settle the marked curve}
+\step{Converse from a one-sided bound}
+Suppose only that $T_j$ is bounded above. Write $a_j=\kappa[w^j]G(s(w))$. By Step 23, $T_j=a_j+d_j+o(1)$, where $d_j$ integrates the positive part of the excess over the full half-line. Pick $M$ with $M-a_j\ge d_j$. Then
+\[
+ \kappa G(s(w))=M/(1-w)-\sum_{j\ge0}(M-a_j)w^j .
+\]
+A first real zero at or before a radius below one would force the left side to positive infinity on approach from below. If the radius is below one with no such zero, the nonnegative series continues through its positive endpoint, contradicting Pringsheim's theorem. The same sign excludes a real zero strictly before one when the radius is at least one. Exponentiating the continued log gives nonvanishing throughout the open disk.
+% pass 27
+\step{Finiteness from growth}
+Write $r_0=\ord_1 L(E,s)$ and $L^*=L^{(r_0)}(E,1)/r_0!$. Factoring central and boundary zeros gives
+\[
+ a_j=-2\log(B_*L^*)+2(r_0-4)\Big(\sum_{k=1}^j k^{-1}-\log\kappa\Big)+o(1).
+\]
+For a boundary zero $\xi\ne1$ the series $\sum\xi^{-k}/k$ converges, so after removing the pole contribution the coefficients tend to zero. Hence $d_j=O(1+\log j)$. The transforms $\kappa/s(w)^2,2\kappa/s(w)^3$ give mean $j/\kappa+O(1)$ and variance $O(j)$ after normalization. Taking $j=\lceil2\kappa\log y\rceil$ bounds $\log s_y$ by $O(\log\log y)$ by monotonicity and the Step 25 minimum. An infinite primary part or a new prime at first inclusion forces $\log s_y\gg y$ along a subsequence since $\log X_y\sim8y$ and levels include prime powers up to $X_y^3$ for primes up to $X_y^2$. Thus $\Sha$ is finite.
+% pass 28
+\step{Criterion without assuming the analytic order}
+Now $d_j\to2\log\#\Sha$. Thus $\limsup T_j=0$ forces $r_0=4$ by Step 27 and then $W=\#\Sha$. Conversely full marked BSD gives $T_j\to0$ by Step 25. The analytic review supplies details. The independent centered concentration theorem in the general note assumes the zero-line hypothesis and cannot supply this uncentered limit.
+% pass 29
+\step{A separate uniform target}
+For a regular two-direction extension with group $C_{p^a}\times C_{p^b}$, $a\ge b$, $p\ge103$, the tame note proves $\dim\Sel_p(E/K)\ge p^b s$ with even base dimension $s\ge4$. A single upper bound below $6p^b$ forces $s=4$. This route is independent of the zero-line assumption. The two-direction lower bound alone gives no such field.
+% pass 30
+\step{Priorities and verification}
+First prove the uncentered limit superior in Step 28 from arithmetic counts. In parallel seek the upper bound in Step 29 uniformly, and extend the analytic comparison beyond this curve. Lean checks 79 new statements, including the finite window, but leaves the analytic transform, arithmetic identifications and general BSD open.
+\end{document}
