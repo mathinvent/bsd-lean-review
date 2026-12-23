@@ -1,0 +1,3 @@
+ccff928e3e8eb60f6f6d3fcf8aff9583596dabd622a5f5d7ea34231220edb0cf  BSD-F26-Checkpoint.zip
+32fd9d9350c425d354e96dcad66fc23782757ab93a84a88698a4508b72de9d05  BSD-F26-Overleaf.zip
+388730fc18f955e6af59a16adef199aa1d4e74fc2c6b6f453bc655af18acf772  BSD-F26-Validation.pdf
