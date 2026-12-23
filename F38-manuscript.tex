@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F46}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F38}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 23 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F38. Arithmetic bounds for the uncentered average},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH SUPPLEMENT \quad / \quad 23 DECEMBER 2026}\par
+{\LARGE\bfseries Arithmetic bounds for the uncentered average\par}
+\medskip
+\textbf{Status.} For the marked curve we bound the original F37 average from below and compute its largest possible growth from the jumps in the finite groups. We also give a different test for all rational elliptic curves. The arithmetic limit needed for full BSD remains open.
+% pass 1
+\smallskip
+\head{I. A lower bound without assuming the analytic order}
+\step{Target and normalization}
+Fix $E:y^2=x^3-7585x$ of algebraic rank four. Put $B=1/(4\Omega R)$ for the full real period and abscissa regulator. Write $r_0=\ord_1L(E,s)$, $L^*=L^{(r_0)}(E,1)/r_0!$. At $r_0=4$ write $W=BL^*$. Our target is $\limsup T_j=0$ for the original F37 statistic. By F37 this would give rank equality, finite $\Sha$ and $W=\#\Sha$.
+% pass 2
+\step{The part that can grow}
+Let $y=\lfloor e^u\rfloor$, $f_0=\log Z_y^0$ and $s_y=\#\Sha[m_y]$ at F36's levels. Write $f=\min(\log Z_y,\sqrt y)$. The raw count gives $\log Z_y=f_0+2\log s_y$ eventually. Hasse and partial summation give $f_0=O_E(\sqrt y/\log y)$. For large $y$, $|f|\le\sqrt y$ and $d=(f-f_0)_+=\min(2\log s_y,\sqrt y-f_0)$. Initial values use F37's conventions.
+% pass 3
+\step{The original positive weights}
+Set $z(w)=\log(64-63w)/8$, $\kappa=63/8$ and $d\mu_j=\kappa[w^j]e^{-z(w)u}\,du$. Then
+\[
+ T_j=\int_0^{j^2} f\,d\mu_j=a_j+\int_0^\infty d\,d\mu_j+o(1),\qquad
+ a_j=\kappa[w^j]\frac{-2\log(BL(E,1+z)/z^4)}{z}.
+\]
+The log germ is fixed on the positive Euler ray. This is F37's Laplace calculation, using only the raw asymptotic. The excess is nonnegative.
+% pass 4
+\step{Excluding nonreal zeros in the strip}
+Let $F(z)=A^z\Gamma(1+z)L(E,1+z)$, $A=\sqrt{32}\,7585/(2\pi)$, $g=F/z^2$. Central vanishing and evenness make $g$ entire. For $0<\sigma\le1/2$, $0<|\tau|\le1/5$, the F37 signed moments give $\Im g(\sigma+i\tau)/(2\sigma\tau)>11$. Indeed insert the factors $\sinh(v\sigma t)/(v\sigma t)$ and $\sin(v\tau t)/(v\tau t)$ against $v^2t^3 H(t)$, $0<v<1$. Through $t=11$ the contribution exceeds 27 and the tail costs less than 16. See the general note, section 2.
+% pass 5
+\step{All large indices}
+Hence $g'(\sigma)\ge22\sigma$. If $g(0)<0$, the sole positive zero produces a positive exponentially growing term in $a_j$. Otherwise $a_j=-2\log(BL^*)+2(r_0-4)(H_j-\log\kappa)+o(1)$ with $H_j=\sum_{n=1}^j1/n$, and $r_0=2$ or 4. Thus $\boxed{T_j\ge-4\log j-O_E(1)}$ independently of base finiteness.
+% pass 6
+\clearpage
+\head{II. Exact growth at the square-root cap}
+\step{A large jump saturates the cap}
+At a sufficiently late strict increase $s_Y>s_{Y-1}$ one has $\log s_Y\ge Y$. Indeed F36 uses $X_y=(\prod_{\ell\le y,\ \ell\nmid 2N}\ell)^8$, $\log X_y\sim8y$, primes up to $X_y^2$, and prime powers up to $X_y^3$. A new prime exceeds $X_{Y-1}^2$. An old primary part that grows contains an element of order above the previous cutoff, itself at least $X_{Y-1}$. Consequently $f=\sqrt y$ throughout $Y\le y\le Y^2$, since $2\log s_y\ge2Y$.
+% pass 7
+\step{Changing the measure}
+Put $q=(64-e^4)/63$, $v=8e^4/(64-e^4)$ and $M=\kappa v$. Then $6<1/q<7$. Let $d\rho_j=q^je^{u/2}d\mu_j$. The generating function of the masses is $\kappa/(z(qw)-1/2)$, with principal part $M/(1-w)$. The first and second moment series replace the reciprocal by its square and twice its cube. Thus mass tends to $M$, normalized mean is $vj+O(1)$ and variance is $O(j)$. The singularity at $1$ is isolated in a larger disk since the logarithm stays analytic there and $z(qw)=1/2$ only at 1.
+% pass 8
+\step{Transferring concentration}
+We have $q^jT_j=\int_0^{j^2}e^{-u/2} f\,d\rho_j$. The integrand is bounded and eventually at most one. Outside $|u-vj|<c j$ the mass is $O_c(1/j)$ by the second moment, for any fixed $c>0$. This includes the discarded upper tail eventually. The Lean sum version groups the original measure into the finitely many $y$ cells and uses weights $q^j\sqrt y\,\mu_j(\text{cell})$. The distinction between $\sqrt y$ and $e^{u/2}$ costs $o(1)$ by escape from bounded sets.
+% pass 9
+\step{Sharp dichotomy}
+If $\Sha$ is finite then $f=O_E(e^{u/2}/u)$ eventually, hence $q^jT_j=O_E(1/j)$. Otherwise there are infinitely many jumps by cofinality. For $t=\log Y$ take every integer $j$ with $7t/6\le vj\le11t/6$. The band $|u-vj|<t/6$ lies in $[t,2t]$. There the normalized integrand tends uniformly to one by Step 6. Thus, uniformly over these indices, $q^jT_j=M+o(1)$. In particular
+\[
+ \boxed{\limsup q^j T_j=0\ \text{for finite }\Sha,\qquad
+ \limsup q^j T_j=M\ \text{for infinite }\Sha.}
+\]
+% pass 10
+\step{Consequences for sparse bounds}
+An increasing unbounded index sequence with consecutive ratios at most $3/2$ meets every late band by taking the first index above its lower end. Also $\sum_{j\ge1}q^j|T_j|/j$ converges exactly for finite $\Sha$. In the infinite case select disjoint bands, each costing a positive constant. Neither test yet gives the required unscaled limit.
+% pass 11
+\clearpage
+\head{III. A shorter test on the original, unscaled averages}
+\step{A test on three original observations}
+Suppose for unbounded $j$ that
+\[
+ |T_j|\le1,\qquad |T_{2j}|\le1,\qquad T_{2j+1}\le10 .
+\]
+Write $k=2j+1$, $d_i=\int d\,d\mu_i$. Step 5 implies $d_k=O_E(\log k)$. The untilted mean and variance are $k/\kappa+O(1)$ and $O(k)$. Thus most mass lies above $u_*=k/(2\kappa)$ and Step 2 forces $\log s_{\lfloor e^{u_*}\rfloor}=O_E(\log k)$. No jump is possible between $k$ and $e^{u_*}$ by Step 6.
+% pass 12
+\step{Ruling out intermediate jumps}
+Nor can $u_*<\log Y\le128k$ contain a jump. On the next unit interval it gives $d(u)\gg e^{u/2}$. At $v'=u/(8k)$ the logarithm of the tilted density $e^{u/2}\mu_k'(u)$ divided by $k$ is
+\[
+ (1+v')\log(1+v')-v'\log v'+\log(63/64)-(\log64-4)v'+o(1).
+\]
+This follows uniformly by Stirling for $1/126\le v'\le16+1/(8k)$. The main function is concave and exceeds $0.02$ at $1/126$ and 16. See also the elementary estimates in the general review. The resulting exponential lower bound contradicts Step 11.
+% pass 13
+\step{Charging the far tail}
+On $\log k\le u\le128k$ the excess is constant $L_k=O_E(\log k)$. The cap is inactive there for large $k$ by Step 2. For $i=j,k-1,k$, write $d_i=L_k+R_i+o(1)$, where $R_i$ is the integral over $u>128k$. Below $\log k$ the contribution decays geometrically by the density series on a larger disk. Above $128k$ the mass is $O(1/k)$ and
+$\mu'_{i+1}/\mu'_i=(63/64)(i+u/8)/(i+1)>16$ for $j\le i<k$. Hence $R_j=o(1)$ and $R_k\ge16R_{k-1}$.
+% pass 14
+\step{Forcing the rank}
+Negative $g(0)$ is excluded by Step 5. If $g(0)>0$, then $a_{k-1}-a_j\to-4\log2$ and $a_k-a_{k-1}\to0$. Therefore $R_{k-1}\ge4\log2-2+o(1)$ and $T_k\ge-1+15(4\log2-2)+o(1)>10$, impossible. So $g(0)=0$, and F37's positive fourth term gives analytic order four.
+% pass 15
+\step{What remains of the limit}
+Now $d_j$ is bounded on this subsequence. An infinite group would make $d(u)\to\infty$, contradicting escape of mass. Thus $T_i\to2\log(\#\Sha/W)$ by F37, and $|T_j|\le1$ forces $\#\Sha=1$ by the real window. Requiring also $T_j\to0$ on those triples gives full marked BSD. The existence of these triples has not been derived.
+% pass 16
+\clearpage
+\head{IV. A narrower bound for the possible constant}
+\step{Regulator and real period}
+Write $D=7585$, $b=2^{4096}$, $D_4=96\Omega R$. For each F18 point or pair sum put $x=x(2P)$, $v_0=D/x^2$, $v_{i+1}=16v_i(1-v_i)^2/(1+v_i)^4$. The recurrence preserves $[0,1]$ with derivative bounded by 16. Use
+\[
+ h(P)=\tfrac12\Big(\log\sqrt{\operatorname{num}(x)}+\sum_{i\ge0}4^{-i-1}\log(1+v_i)\Big),
+ \quad \Omega=\frac{2\pi}{D^{1/4}\operatorname{AGM}(\sqrt2,1)}.
+\]
+Use 2048 iterates at 13000 bits before rounding to the $b$ grid. A backward fourth-root recursion evaluates the series before taking logs. The resulting integer $L_b$ satisfies $|L_b/b-D_4|<4\cdot10^{12}/b$, with $D_4>5905$. See the precision review, section 4.
+% pass 17
+\step{Two independent mesh sizes}
+For $k=0,2,4$, $C_k=F^{(k)}(0)$ is the integral on the line of $t^k\Phi(t)$ where $x=e^t/A$ and $\Phi=x\sum a_n e^{-nx}$. Modularity and sign give evenness. Sum on $t=i/h$, $|i|\le17h$, cutting the series at $\lfloor3000/\tilde x\rfloor$ using the grid approximation. The two runs give these signed integer residuals:
+\begin{center}
+\begin{tabular}{rrrr}\toprule
+$h$ & $b\widetilde C_0$ & $b\widetilde C_2$ & $b\widetilde C_4-L_b$\\\midrule
+300 & 1506451 & $-17056358$ & 1579275150\\
+311 & 1404138 & $-20316000$ & 1611197077\\\bottomrule
+\end{tabular}
+\end{center}
+The Gaussian coefficient list goes through 21000000. An Euler recurrence tests the first 60000 coefficients. The meshes share the coefficient generator.
+% pass 18
+\step{Analytic error}
+On $|\Im t|\le1.5$ use $|a_n|\le2n$ and evenness to bound $|\Phi|\le3\cdot10^6e^{-|\Re t|}$. Shifting the Fourier integrals bounds mesh error by $4\cdot10^9/(e^{3\pi h}-1)$. The outer and inner tails cost $10^{-1460}$ and $10^{-1280}$, respectively. Rounding costs at most $(6\cdot10^{29}+1)/b$ by the precision review, sections 2--3. Thus
+$\max(|C_0|,|C_2|,|C_4-D_4|)<10^{-1203}$. This uses no order-four assumption.
+% pass 19
+\step{Finite strict lifting}
+If $r_0=4$, then $W=C_4/D_4$ and $\delta=|W-1|<1.7\cdot10^{-1207}$. For the central residue take the F37 weighted fraction $Q$ of successful lifts with $10K$ pairs. For every $m\ge1021$ and $1\le K\le7.6727648041259\cdot10^{4823}$ we get $Q>1/3+e^{-\sqrt K}$. The Lean theorem allows any displacement in this closed window. The residue condition and finite endpoint matter.
+% pass 20
+\step{Gap for the original average}
+Suppose $r_0=4$ and every support prime is at least 1601 (Step 22 below). Infinite $\Sha$ gives $T_j\to+\infty$ by Step 2 and escape of mass. Otherwise $T_j\to2\log(\#\Sha/W)$. For nontrivial finite $\Sha$ the alternating perfect pairing gives $\#\Sha\ge1601^2=2563201$, so the limit exceeds 29. For trivial $\Sha$ its magnitude is at most $5.1\cdot10^{-1207}$. Even in this last case the equality to zero remains open.
+% pass 21
+\clearpage
+\head{V. Primary support and the arithmetic of the lifts}
+\step{New rows}
+Use the F37 auxiliary prime $q$, trace $a_q$, ten point numerators and half-polarization $H_q$. The F31 moments of degrees zero through three vanish modulo $p$. The fourth satisfies $m_4=4(a_q-2)\det H_q\ne0$.
+\begin{center}\small
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+$1439$&$2879$&$0$&$649$&$1178$&$1511$&$3023$&$0$&$1495$&$2$\\
+$1447$&$34729$&$280$&$1339$&$307$&$1523$&$21323$&$0$&$574$&$309$\\
+$1451$&$2903$&$0$&$636$&$646$&$1531$&$9187$&$0$&$908$&$652$\\
+$1453$&$5813$&$-44$&$596$&$1355$&$1543$&$6173$&$-106$&$1531$&$1243$\\
+$1459$&$14591$&$0$&$76$&$720$&$1549$&$6197$&$68$&$102$&$106$\\
+$1471$&$23537$&$-272$&$1174$&$517$&$1553$&$9319$&$0$&$1287$&$1198$\\
+$1481$&$2963$&$0$&$1263$&$1138$&$1559$&$3119$&$0$&$743$&$102$\\
+$1483$&$14831$&$0$&$169$&$535$&$1567$&$6269$&$-74$&$1398$&$1449$\\
+$1487$&$8923$&$0$&$908$&$630$&$1571$&$12569$&$10$&$611$&$1541$\\
+$1489$&$14891$&$0$&$913$&$72$&$1579$&$6317$&$-58$&$1149$&$1515$\\
+$1493$&$20903$&$0$&$473$&$874$&$1583$&$3167$&$0$&$656$&$1501$\\
+$1499$&$2999$&$0$&$272$&$1465$&$1597$&$6389$&$116$&$61$&$585$\\
+\bottomrule\end{tabular}
+\end{center}
+% pass 22
+\step{Support through 1597}
+The enclosure covers 1683705 weights, with maximum error below $1.288\cdot10^{-6}$ in grid units. The 24 rows extend the F31 exclusion test to 80 consecutive primes from 1021, using the inherited smaller-prime work. This yields the Step 20 premise under those inputs. It gives no upper cutoff.
+% pass 23
+\step{A single cyclic direction}
+Under the tame note's descent hypotheses let $L_i$ be the degree $p^i$ layers and take a disjoint abelian extension with group $H$ of exponent $p^b$. If the first line has $p$-Selmer dimension $\lambda\le p-2$, then above $b$ the dimension is $\lambda|H|$. Indeed the reduced presentation over $\F_p[H][[t]]$ has cokernel free of rank $\lambda$ over $\F_p[H]$ by its augmentation filtration. The determinant and Frobenius kill it by $t^{\lambda p^b}$. The norm calculation in section 1 gives $\log_p\#\Sel_{p^2}(E/L_1)=\lambda+s$ for base dimension $s$. A strict bound below $\lambda+6$ would force $s=4$. It remains to prove this bound uniformly.
+% pass 24
+\step{Two field calculations}
+At $p=109$ pair conductor 71287 with 1091 or 3271. The first pencil has the single root 102 of matrix rank three, the second none. Both endpoints are invertible. Using inherited triviality and point comparison at 109, both composita with long layer two have Selmer dimension 436. See the tame and field reviews for the square layer.
+% pass 25
+\step{Height representatives}
+For doubled points with reduced abscissas $a_X/b_X$, primitivity in the addition law gives $a_{X+Y}a_{X-Y}=(a_Xa_Y+7585b_Xb_Y)^2$. The local note replaces the numerators using only primes below $q$, preserving residues and achieving arbitrary fixed powers of log-height accuracy. The same construction works with arbitrary unit residues. Thus the real accuracy alone cannot identify the required lift.
+% pass 26
+\clearpage
+\head{VI. An alternative for every rational elliptic curve}
+\step{A slow sequence of levels}
+For any rational elliptic curve put $r=\operatorname{rank} E(\Q)$, $t=\# E(\Q)_{\rm tors}$, $C=\prod c_p$, $B=t^2/(\Omega C R)$. For $j\ge1$ choose the largest factorial $m=m(j)$ with $m^2,S_m^2\le j$, where $S_m=\#\Sel_m(E/\Q)$, $S_1=1$. This gives a divisibility chain cofinal by finite-level finiteness. Kummer gives
+\[
+ 1\le s(j)=\frac{S_m}{m^r\#E(\Q)[m]}=\#\Sha[m]\le\sqrt j .
+\]
+Thus $s$ increases weakly and stabilizes exactly for finite $\Sha$. This replaces the levels in the original average.
+% pass 27
+\step{A direct input}
+Take $S(u)$ to be the sum over $p^\ell\le y=\lfloor e^u\rfloor$ of the local reciprocal-root power sums divided by $\ell p^\ell$. Use F37's point and ball counts with $(Q_y/B_y)^2\to t^2/R$ and positive period approximations $\Omega_y\to\Omega$. Set
+\[
+ f_{\rm dir}(u)=-2S(u)-2rH_{\lfloor\log y\rfloor}
+ -2\log\big((Q_y/B_y)^2/(\Omega_y C)\big).
+\]
+This gives the Laplace input of Step 3 with $4$ replaced by $r$, up to an ordinary error tending to zero, by $H_{\lfloor\log y\rfloor}=\log u+\gamma+o(1)$ and the Euler logarithm. See the general review, section 4.
+% pass 28
+\step{Avoiding noncentral zeros}
+Choose the largest $k\ge2$ with $2^{100k^2}\le j$, initially 2. Write $N=2^{k^2}$, $\kappa_j=(N-1)/k^2$, $z=k^{-2}\log(N-(N-1)w)$, $p=z+iz^{16}/k$ and $\nu_j(u)=\kappa_j[w^j]e^{-pu}$. On $|w|\le1+1/(2N)$ a noncentral zero within $o(1/k)$ of the image along a subsequence would have to be positive real, say $\beta$. But then $k\Im p\to\beta^{16}>0$. The uniform coefficient estimates in the general note, section 5, now give
+\[
+ P_j=\Re\exp\!\left(-\tfrac12\int_0^{j^2} f_{\rm dir}(u)\nu_j(u)\,du\right)
+ =BL^*\exp((r-r_0)(H_j-\log\kappa_j))(1+o(1)).
+\]
+Continuation of the logarithm and exponentiation retain the sign of $L^*$.
+% pass 29
+\step{A subsequence criterion}
+We obtain $\boxed{\liminf |P_j/s(j)-1|=0\iff\text{full BSD for }E}$. If $r_0<r$, $|P_j|$ grows at least as a positive multiple of $j^{99/100}$. If $r_0>r$ it tends to zero. At equality $P_j\to BL^*\ne0$, so a subsequence approaching ratio one forces the increasing integer orders to stabilize at $BL^*$. Conversely full BSD gives convergence of the ratio to one.
+% pass 30
+\step{Unresolved arithmetic step}
+First prove recurrence of Step 11 with $T_j\to0$, or the sparse estimate in Step 29. A support bound from Step 23 would remove one obstruction. It would still leave exact real equality. The 90 new Lean statements cover selected implications and computations. The arithmetic limit, full BSD and whole-paper formalization remain open.
+\end{document}
