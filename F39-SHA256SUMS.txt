@@ -1,0 +1,3 @@
+3aca1a9d7e2efff2c0f9caac786bf97d98f4e12db362fff8cdb23bc7bbce55c7  BSD-F39-Checkpoint.zip
+15b655beb22851a87a574d084ac0079e1a667453c7ce444f6eced7b6c3ab6c7b  BSD-F39-Overleaf.zip
+6286fa00fe1a98e6583d9380be5a2b25b47269a07fd0aa3a190be5082536f6a2  BSD-F39-Validation.pdf

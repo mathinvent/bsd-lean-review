@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F46}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F39}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 23 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F39. Sparse estimates for the uncentered average},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH SUPPLEMENT \quad / \quad 23 DECEMBER 2026}\par
+{\LARGE\bfseries Sparse estimates for the uncentered average\par}
+\medskip
+\textbf{Status.} For the marked curve we compute a positive correction of order $1/j$ with an absolutely summable error. The constant term still requires an arithmetic proof. We obtain a stopping rule at each prime and give a separate example of exact descent. Full BSD remains open.
+% pass 1
+\smallskip
+\head{I. Keeping the arithmetic observations fixed}
+\step{Original target}
+For $E:y^2=x^3-7585x$ retain F18's algebraic rank four and full abscissa regulator $R$. Put $B=1/(4\Omega R)$, $r_0=\ord_1 L(E,s)$ and, only at order four, $W=BL^{(4)}(E,1)/24$. F38 asks for unbounded $j$ with
+\[
+ |T_j|\le1,\qquad |T_{2j}|\le1,\qquad T_{2j+1}\le10,\qquad T_j\to0.
+\]
+We separate the first three tests from the last. This matters even when $\Sha$ is trivial.
+% pass 2
+\step{The two terms to retain}
+Write $y=\lfloor e^u\rfloor$, $f_0=\log Z_y^0$, $s_y=\#\Sha[m_y]$ and $f=\min(\log Z_y,\sqrt y)$ as in F37. Eventually $\log Z_y=f_0+2\log s_y$. Put $\kappa=63/8$, $z=\log(64-63w)/8$, $\mu_j(u)=\kappa[w^j]e^{-zu}$. Use the Euler germ and set
+\[
+ T_j=\int_0^{j^2}f\mu_j\,du,\quad
+ d_j=\int_0^\infty(f-f_0)_+\mu_j\,du,\quad
+ a_j=\kappa[w^j]\frac{-2\log(BL(E,1+z)/z^4)}z .
+\]
+Only the excess integral extends to infinity. The finite initial conventions are unchanged.
+% pass 3
+\step{Sharp twist interval}
+Use the auxiliary rank-zero formula and converse of the general note, section 1. For the prime product $J_0$ of F36, set $X=J_0^8$. After insertion the normalized smooth moment error is $O(J_0^{-1/8+o(1)})$ for each fixed test. Perturbations on rescaled transition intervals extend this to smooth tests supported in $[1/2,5]$. Uniform boundedness gives control by one derivative seminorm of order $k$. Positive smoothing on scale $J_0^{-1/(16(k+1))}$ then gives a power saving for the sharp cut. The order $k$ is unspecified.
+% pass 4
+\step{Removing the regular terms}
+Write $B_y,Q_y$ for the harmonic ball and naive point counts of F37, $c_B=\pi^2/2$, $c_Q=2c_B/\sqrt R$. Retain the local product tail in the sharp formula. The prime-square correction contributes $-\log(2)/2$ in the prime product. Regularize the other two tails using $\zeta$ and the Rankin--Selberg pole. Their regular transforms extend past the closed coefficient disk since only $w=1$ touches $\Re z=0$. Hence, for some $c>0$,
+\[
+ G_j:=T_j-a_j-d_j
+ =4\int_1^\infty\left(\log\frac{B_y}{c_Bu^2}-\log\frac{Q_y}{c_Qu^2}\right)\mu_j\,du+O_E(e^{-cj}).
+\]
+Undefined initial logarithms may be set to zero. See the general note and its review.
+% pass 5
+\step{The shell calculation}
+Let $U=\sqrt j$. Near $u=j/\kappa$ the density has width $O(U)$ in squared radius. Smooth the unshifted ball at radial scale $U^{-3/5}$. Both boundary and dual errors are $O_E(U^{12/5})$, so the quadratic log error is $O_E(U^{-16/5})$. The integrated unshifted discrepancy costs $O_E(U^{-5/2})$ by Poisson summation. Linearizing bounded squared-radius shifts costs $O_E(U^{-3})$ in remainder. The surviving shifts are Euler's constant $\gamma$ and the canonical minus naive abscissa height $d_x$.
+% pass 6
+\clearpage
+\head{II. The first correction and a power saving}
+\step{Real and finite averages}
+Put $D=7585$ and $v=\sqrt D/x$ on the identity component. Its density is proportional to $v^{-1/2}(1-v^2)^{-1/2}$. Translation by $(0,0)$ gives abscissa $-\sqrt D v$. Let $J=\mathbf E(-\log v-\tfrac12\log D)_+$. The beta integral gives $\mathbf E(-\log v)=\pi/2$. Doubling preserves the law and sends $v$ to $4v(1-v^2)/(1+v^2)^2$, so $\mathbf E\log(1+v^2)=\tfrac32\log2-\pi/4$. F18's finite terms contribute $-(\log2+\log D)/4$ by the index-two reduction subgroup and the squareclasses. Averaging the duplication series therefore gives
+\[
+ \bar d_x=\tfrac34\log2+\pi/12-\tfrac14\log D-J/2,\qquad
+ \Lambda=63(\gamma-\bar d_x).
+\]
+Here $63=4\cdot2\kappa$ includes the radial density. No product independence is required.
+% pass 7
+\step{Numerical enclosure}
+For $I=\pi/\operatorname{AGM}(\sqrt2,1)$ termwise positive integration yields
+\[
+ J=\frac{4D^{-1/4}}{I}\sum_{k\ge0}\frac{\binom{2k}k}{(4D)^k(4k+1)^2}.
+\]
+Bound the terms in the sum by $D^{-k}$. The interval program and a second calculation by the binomial series for $I$ give
+\[
+ 132.9785951131002608641939<\Lambda<132.9785951131002608641940.
+\]
+Lean checks a wider interval from separate rational input boxes.
+% pass 8
+\step{Separation of real frequencies}
+Translate a free generator into the identity component by rational torsion. Write its angle as $\alpha=z_P/\omega$ for real period $\omega$. Apply Gaudron, Theorem 2, to $(z_P,\omega)$ on $E^2$ and $nX+mY=0$ with $m$ nearest to $-n\alpha$. The exponential is algebraic and infinite order excludes equality. The height is at most $\log n+O_E(1)$, giving $\|n\alpha\|\gg_E n^{-A}$ for some $A\ge4$. Hence indices with $\|n\alpha\|\le\delta$ have spacing $\gg_E\delta^{-1/A}$, including distance from zero.
+% pass 9
+\step{Summing shifted shells}
+The real Fourier coefficients cost $O_E((1+|n|)^{-2})$ by the piecewise smooth term and duplication series. Nonzero modes within $\delta$ have total absolute weight $O_E(\delta^{2/A})$. The shell transform costs $O_E(U^{-2}(1+U\|n\alpha\|)^{-3/2}+U^{-7/2})$. Sum in dyadic bands from $1/U$. The finite terms have fixed frequencies. The zero mode uses $\int_{\rm bulk}\mu_j(u)/u\,du=\kappa/j+O_E(j^{-2})$. Thus for $\eta=1/A>0$,
+\[
+ \boxed{T_j=a_j+d_j+\Lambda/j+O_E(j^{-1-\eta}).}
+\]
+The slope note, sections 1 and 4, gives the estimates including a separate proof of summability.
+% pass 10
+\step{What the original triples now satisfy}
+At order four $a_j=-2\log W+O_E(e^{-cj})$. For finite $s=\#\Sha$, $d_j=2\log s+O_E(e^{-cj})$. Then $C=2\log(s/W)$ satisfies $132<j(T_j-C)<133$ eventually. For $s=1$ all three bounded tests in Step 1 follow since $|C|<5.1\cdot10^{-1207}$ by F38. The remaining limit requires $C=0$. The onset is unspecified.
+% pass 11
+\clearpage
+\head{III. Sparse arithmetic estimates}
+\step{Long intervals without jumps}
+If $d_k=O_E(\log k)$, there is no jump of $s_y$ for $4\log\log k\le u\le128k$. Indeed mass above $k/(2\kappa)$ bounds the log order there by $O_E(\log k)$. A jump at $Y$ gives $\log s_Y\ge Y$ by F38. Farther out it would force exponential growth by F38 Step 12. Thus for $500\log\log k\le i\le k$,
+\[
+ d_i=L_k+R_i+O_E(e^{-ci}),\quad R_i=\int_{128k}^\infty(f-f_0)_+\mu_i\,du,\quad R_{i+1}\ge16R_i.
+\]
+For the lower tail bound use $\mu_i\le\kappa(1.01)^{-i}e^{u/8}$. On the upper tail use $\mu_{i+1}/\mu_i=(63/64)(i+u/8)/(i+1)$. The plateau value $L_k$ is constant across the indicated range.
+% pass 12
+\step{The order-two obstruction}
+Call $h$ a hit if $132<hT_h<133$. F38 Step 5 excludes large hits on the positive exponential branch. On the remaining order-two branch $a_{i+1}-a_i=-4/(i+1)+O_E(i^{-2})$. A hit at $k$ gives $d_k=O_E(\log k)$. For three hits $i<j<k$ in Step 11, put $A_{ij}=\sum_{l=i+1}^j1/l$. Subtraction gives
+\[
+ R_j-R_i\ge(4-o(1))A_{ij}-(1+o(1))/j>2/j,\quad
+ j(R_k-R_j)\le5(k-j)+2.
+\]
+Use $1/i-1/j\le A_{ij}/i$ to absorb the unequal denominators. But $R_k\ge16^{k-j}R_j$ contradicts the second inequality.
+% pass 13
+\step{Sparse or eventual}
+At order four, infinite $\Sha$ forces $d_j\to\infty$ by escape of mass. In the finite case Step 10 gives eventual hits exactly for $C=0$ and only finitely many otherwise. On the residual order-two branch consecutive hits in the ordered list obey $h_l<500\log\log h_{l+2}$ eventually. Thus $h_{l+2}/1000>\exp(\exp(h_l/1000))$ eventually. Iterating separately on each parity gives
+\[
+ \text{off full marked BSD},\qquad \#\{h\le X:h\text{ hits}\}\le\log^* X+O_E(1),
+\]
+where logarithms are iterated down to one. See the slope review, section 4.
+% pass 14
+\step{An absolute sum over primes or other sets}
+Fix any $S\subset\Z_{>0}$ with $\sum_{j\in S}1/j=\infty$, for example the primes. Then
+\[
+ \boxed{\ \text{full marked BSD}\iff\sum_{j\in S}|T_j-\Lambda/j|<\infty.\ }
+\]
+Full BSD gives summability by Step 9. Otherwise the hits have finite reciprocal sum by dyadic subdivision, and every miss costs at least $0.02/j$. Even little-oh growth relative to the reciprocal sum would suffice.
+% pass 15
+\step{One statistic on three adjacent indices}
+Put $D_n=n(T_{n+2}-3T_{n+1}+2T_n)$ and $Q_n=T_{n+1}^2+D_n^2$. At finite order-four data $Q_n\to C^2$. On the order-two drift branch a bounded subsequence gives $d_{n+1}=O_E(\log n)$. The same plateau works through $n+2$ since the ratio still exceeds 16 and the cutoff errors stay exponential. Hence $D_n\ge4-o(1)$ there. In the two divergent cases $T_{n+1}^2\to\infty$. Thus $\liminf Q_n=0$ is equivalent to full marked BSD. The review also treats the signed version $T_{n+1}^2+D_n$.
+% pass 16
+\clearpage
+\head{IV. A Selmer bound without a small first layer}
+\step{Regular descent}
+Let $p\ge103$. Take a Galois $p$-extension $K/\Q$ of degree $p^a$, ramified only at good $q\ne p$ with $p\nmid\#E(\F_q)$. Let $G=\operatorname{Gal}(K/\Q)$, $S_h=\Sel_{p^h}(E/K)$, $V_h=S_h^G$, $M_h=(\sum_{g\in G}g)S_h$ and $\ell=\log_p\#$. Local control identifies $V_h$ with the base Selmer group. Write $x_h=\ell\Sha(\Q,E)[p^h]$, $x_0=0$. Then
+\[
+ 4h+x_h=\ell((p^b S_{h+b})^G)+\ell M_b-\ell(M_b\cap p^h V_{h+b})\quad(b\ge1).
+\]
+The finite pairing has left and right kernels $p^bV_{h+b}$ and $p^hV_{h+b}$. Restriction is adjoint to corestriction, so the first term counts the left annihilator of $M_b$. See the field review for the local argument and pairing references.
+% pass 17
+\step{Two bounds from norms}
+Set $Z=(p^h S_{2h})^G$, $M=M_h$, $C_h=(p^h M_{2h+a})[p^h]$ and let $P$ be the rational point classes. Put $u_h=\ell(Z+M)-4h$ and $w_h=\ell Z+\ell M-\ell(M\cap C_h)-4h$. Replacing $C_h$ by $P$ gives $v_h$. Then
+\[
+ x_h/2\le u_h\le x_h\le w_h\le v_h\le x_{2h}.
+\]
+Indeed $P\subset C_h\subset p^hV_{2h}\subset Z$. The lower error embeds in $Z/p^hV_{2h}$ and the larger upper error in $p^hV_{2h}/P$. At level one $w_1<2$ would exclude support on the inherited parity input.
+% pass 18
+\step{Two successive levels on any line}
+For $a=1$ replace $p^hV_{h+1}$ in Step 16 with $b=1$ by $C'_h=(p^{h-1}M_{h+1})[p]$. Call the right side less $4h$ after replacement $b_h$. Since $pV_{h+1}\subset M_{h+1}$,
+\[
+ p^hV_{h+1}\subset C'_h\subset p^{h-1}V_h,\quad
+ x_{h-1}+(x_{h+1}-x_h)\le b_h\le x_h.
+\]
+The outer lengths differ by $(x_h-x_{h-1})-(x_{h+1}-x_h)$, bounding the excess intersection. No bound on $\lambda=\ell S_1$ enters.
+% pass 19
+\step{A stopping rule}
+Even with varying lines $b_h\le x_h\le b_{h+1}$. Multiplication by $p$ injects each successive torsion quotient into the preceding one. Thus increments of $x$ decrease weakly. If $b_h=b_{h+2}$, then $x_h=x_{h+1}$ and the entire base primary order is $p^{b_h}$. Even $b_h=b_{h+1}$ forces $x_{h+2}=x_{h+1}$ by Step 18, giving order $p^{b_{h+2}}$. Finiteness forces eventual equality.
+% pass 20
+\step{Transferring the bounds}
+For $p^h\Vert m_y$ substitute $p^{b_h}$ and $p^{b_{h+1}}$ for $p^{x_h}$, retaining exact factors outside the descent range. The products bound $s_y$ by divisibility. The clamp and positive weights preserve the inequalities. Under finiteness the two integrands agree eventually. Determining their common limit still requires absolute information.
+% pass 21
+\clearpage
+\head{V. Uniformity and the exact coefficient}
+\step{What a uniform estimate would require}
+On a cyclic line write $s_p=4+x_1$, $\lambda=\ell S_1$, $\mu=\ell S_2-\lambda$. The tame note gives $s_p\le\mu+\lfloor\lambda/p\rfloor$. On F38's short lines $\mu=s_p$, so the strict bound $\ell S_2<\lambda+6$ is precisely the missing exclusion, given parity. Over regular prime conductors for a fixed $p$, the line note gives, on its reciprocity and distribution inputs,
+\[
+ \limsup\mathbf E(\lambda-s_p)\le1-p^{-s_p},\quad
+ \limsup\mathbf E\sum_{h\ge1}(x_h-b_h)\le(1-p^{-s_p})/(p-1).
+\]
+The intersection errors telescope inside $M_1$. The bounds control differences and leave $s_p$ itself undetermined.
+% pass 22
+\step{A relative calculation at conductor 31}
+Let $L_m$ be the degree $m$ subfield of $\Q(\zeta_{31})^+$ and use generator 3. The centered period polynomial $P$ in the local note has coefficient vector
+\[
+ (0,-9,0,-12,-16,-8,-16,-13,-13,-13,-13,-16,-8,-16,-12).
+\]
+At exact order 15 set $Y=X+X^{-1}$. Modulo $Y^4-Y^3-4Y^2+4Y+1$, $P(X)/X$ reduces to $2Y^3+Y^2+2Y+10$ with norm $-27329$. The order-three and order-five products are $324$ and $160000$.
+% pass 23
+\step{An exact auxiliary summand}
+For the connected trace kernel use the rank-zero CM formula after isogeny decomposition, duality and restriction of scalars as detailed in the local note. The local indices cancel. The product over all nontrivial characters divided by $m^4 2^{\sum g_v-4}$ gives the relative order, with $g_v$ the number of primes over $v=2,5,37,41$. It is $1,1,27329^2$ for $m=3,5,15$. Thus the smaller fields preserve the base group, while $L_{15}$ adds a direct summand $(\Z/27329)^2$. This calculation leaves base support at 27329 undecided.
+% pass 24
+\step{Which quadratic factor}
+Modulo $\ell=27329\equiv-1\bmod15$ the four quadratic factors have form $X^2+tX+1$ with $t=-8007,1787,2093,4126$. Only the last divides $P$. On the equivariant comparison of the field review, section 4, the new summand is $\F_\ell[X]/(X^2+4126X+1)$ with the chosen generator acting by $X$. The order alone does not specify this action.
+% pass 25
+\step{An absolute input that would suffice}
+At order four with finite $s=m^2$, put $\xi=\sqrt W/m$. All the relative comparisons preserve $\xi$. If $\xi$ satisfies an irreducible integer polynomial $\sum_{i=0}^d a_iX^i$ with $(a_d,m)=1$ and $\max(2,\sum_{i>0}|a_i|)^d\le10^{1207}$, then $m=\xi=1$ by the integer argument in the slope note. We have no such polynomial.
+% pass 26
+\clearpage
+\head{VI. Finite checks and remaining targets}
+\step{New rows}
+Use the F37 auxiliary prime $q$, trace $a_q$, ten point numerators and half-polarization $H_q$. The F31 moments of degrees zero through three vanish modulo $p$. The fourth satisfies $m_4=4(a_q-2)\det H_q\ne0$.
+\begin{center}\small
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+$1601$&$3203$&$0$&$839$&$1296$&$1693$&$10159$&$0$&$295$&$598$\\
+$1607$&$9643$&$0$&$1114$&$1066$&$1697$&$13577$&$232$&$176$&$133$\\
+$1609$&$16091$&$0$&$1404$&$629$&$1699$&$20389$&$30$&$628$&$309$\\
+$1613$&$9679$&$0$&$728$&$1522$&$1709$&$20509$&$-150$&$1043$&$805$\\
+$1619$&$12953$&$-134$&$812$&$1058$&$1721$&$34421$&$28$&$1004$&$473$\\
+$1621$&$29179$&$0$&$1002$&$280$&$1723$&$17231$&$0$&$876$&$752$\\
+$1627$&$29287$&$0$&$1022$&$279$&$1733$&$3467$&$0$&$1423$&$472$\\
+$1637$&$62207$&$0$&$1125$&$64$&$1741$&$38303$&$0$&$365$&$172$\\
+$1657$&$26513$&$274$&$856$&$744$&$1747$&$17471$&$0$&$1064$&$1614$\\
+$1663$&$6653$&$106$&$712$&$1185$&$1753$&$7013$&$34$&$381$&$811$\\
+$1667$&$13337$&$-112$&$257$&$1034$&$1759$&$31663$&$0$&$1328$&$1593$\\
+$1669$&$16691$&$0$&$1530$&$226$&$1777$&$7109$&$140$&$1696$&$1265$\\
+\bottomrule\end{tabular}
+\end{center}
+% pass 27
+\step{Support through 1777}
+The new runs enclose 2340185 weights and check 24 rows, extending the consecutive set from 1021 to 104 primes. With the inherited exclusions every support prime is at least 1783. A nontrivial finite group therefore has order at least $1783^2=3179089$. At order four this forces $C>29.9$. Thus on order four and finiteness, the first three bounded conditions of Step 1 occur for unbounded $j$ exactly when the group is trivial.
+% pass 28
+\step{Two auxiliary conductors}
+Fix finitely many $p\ge103$. Draw two independent primes up to $X$ regular and $1\bmod p$ for every chosen $p$. At each level take the larger $b_h$. On the line note's inputs, the limiting lower probability of recovering every $x_h$ at once exceeds $1-1/101$, by the nullity bound and $\sum_{n\ge102}n^{-2}<1/101$. Thus for any fixed $j$ the median reconstructed $T_j$ equals $T_j$ for sufficiently large $X$. Include every prime needed through $u=j^2$, retaining exact small factors. This gives no simultaneous effective cutoff as $j$ increases.
+% pass 29
+\step{Beyond the marked curve}
+For rational curves of algebraic rank at least two, use the general note's original positive observations. Take any integers $h\to\infty$ with $h=o(j)$. On the auxiliary inputs, unbounded occurrence of
+\[
+ |T_j|\le j^{-1/3},\quad \max_{0\le i\le2h}T_{j+i}\le1,\quad
+ j|T_{j+h}-T_j|\le h,\quad j(T_{j+2h}-T_{j+h})\le2h
+\]
+is equivalent to full BSD together with no zeros of $L(E,1+z(w))$ for $|w|<1$. The general review, section 6, separates returns of the interior zero phases from the drift. F38's different statistic avoids that extra condition.
+% pass 30
+\step{Priority for F40}
+First bound the uncentered absolute sum of Step 14 independently, even along the primes. In parallel seek an absolute bound on $s_p$ for $p\ge1783$ and an arithmetic source for the relation of Step 25. The 98 new Lean declarations cover selected computations and implications. The transfer, arithmetic estimates and full paper have not been formally verified. Full BSD remains open.
+\end{document}
