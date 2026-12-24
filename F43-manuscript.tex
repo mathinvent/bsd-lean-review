@@ -1,0 +1,215 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F46}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F43}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 24 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F43. A minimum formula for the Selmer dimension},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH SUPPLEMENT \quad / \quad 24 DECEMBER 2026}\par
+{\LARGE\bfseries A minimum formula for the Selmer dimension\par}
+\medskip
+\textbf{Partial result.} On the stated arithmetic inputs the minimum valuation across auxiliary twists equals the Selmer dimension of the marked curve. Proving the minimum equals four uniformly and proving the absolute leading formula remain open.
+
+\smallskip
+\head{I. A trace kernel over the Gaussian field}
+% pass 1
+\step{One rational row per prime}
+For $E:y^2=x^3-7585x$, $K=\Q(i)$ and prime $p\ge2347$, put $s=\dim_{\F_p}\Sel_p(E/\Q)=4+\dim\Sha(E/\Q)[p]$. Take $m\ge1$ distinct good inert rational primes $\ell_j$ away from $102p$ with $v_p(\ell_j+1)=1$. Each contributes one ordinary rational line since $a_{\ell_j}=0$. Let $t$ be the joint localization rank on this Selmer group and $r$ its rank on the point subspace.
+% pass 2
+\step{A family of products}
+With $\mathcal O=\Z[i]$, choose order-$p$ characters on $(\mathcal O/\ell_j)^\times$. Their product $\chi$ on principal ideals kills rational units and defines a cyclic degree-$p$ extension $T/K$. Write $\psi$ for the CM character and $\Omega_0$ for the primitive real period. Set
+\[
+ P=\prod_{a=1}^{p-1}\frac{L(1,\bar\psi\chi^a)}{\Omega_0},\qquad v=v_p(P),\qquad v_p(0)=+\infty.
+\]
+% pass 3
+\step{A formula only on nonvanishing}
+Let $A$ be the trace kernel of restriction of scalars from $T$ to $K$. When $P\ne0$, CM rank-zero BSD for $A/K$ gives
+\[
+ 2v=2m+h=8+v_p(\#J),\qquad h=v_p\#\Sha(A/K).
+\]
+The augmentation lattice gives a period ratio prime to $p$, and each ramified component contributes $p^2$. The second equality uses the norm sequence with $J$ the kernel of corestriction on $p$-primary obstruction groups. See the CM review, Sections 2--4.
+% pass 4
+\step{Before imposing nonvanishing}
+For $\eta=\sigma-1$ with $\sigma$ a generator, $A[\eta]=E[p]$. Write $d=\dim_{\F_p}\Sel_\eta(A/K)$. The local conditions coincide off the chosen primes and intersect trivially there. Strict classes give $d\ge2(s-t)$. When $t=m$, global reciprocity against the ordinary classes forces every new class to be strict, giving $d=2(s-m)$.
+% pass 5
+\step{The lower bound}
+For finite $v$, the new Selmer group is the $\eta$-kernel in the auxiliary obstruction group. Thus $h\ge d$, and the strict point classes also give $h\ge2(4-r)$. Hence
+\[
+ v\ge m+\max\{s-t,4-r\}\ge s .
+\]
+The inequality includes zero products by convention.
+
+\clearpage
+\head{II. Attainment and a finite character sum}
+% pass 6
+\step{Reaching the unknown dimension}
+To add a row, take a nonzero Selmer class killed by the previous rows. Over $K(E[p])$ its image is all of $E[p]$ by irreducibility and restriction. The resulting extension is disjoint from the next torsion layer over this field, since $-1$ acts oppositely on the two groups. Prescribe conjugation times $1+p$ on $E[p^2]$ and a nonzero coinvariant of the class. The determinant is $-1-2p$ modulo $p^2$. Chebotarev supplies the next inert prime. Repeat to $m=t=s$.
+% pass 7
+\step{Both minima}
+At $m=t=s$, $d=0$. The rational Selmer spaces of the constituent CM newforms vanish by restriction. The CM converse gives $P\ne0$, whence $h=0$ since $\eta^{p-1}$ is associated to $p$. Therefore
+\[
+ \boxed{\min_{S,\chi}v=\min\{m:\exists S,\chi,\ v=m\}=s.}
+\]
+At $m=4$, $v=4$ holds exactly when $r=4$ and $\Sha(E/\Q)[p]=0$.
+% pass 8
+\step{A common integral sum}
+Use $f=(1+i)^3\,7585$, $H$ of F42 Step 2, $U_j$ standard primitive $\ell_j$-torsion and $u_x=H(\sum_j[x_j]U_j)$ for unit tuples $x$. Write $\chi_j=\zeta^{\lambda_j}$, $\varpi=\zeta-1$. The lattice sum in the units review gives
+\[
+ B=\sum_x u_x\prod_j\chi_j(x_j)=\epsilon(\textstyle\prod\ell_j) f
+ (\textstyle\prod\ell_j)L(1,\bar\psi\chi)/\Omega_0 .
+\]
+The $u_x$ are unramified integral at $p$. All conjugate sums therefore have the same order and $v=v_\varpi(B)$, since $v_\varpi(p)=p-1$.
+% pass 9
+\step{The shortest mixed moment}
+Expand each character as $1+(\chi_j-1)$. Summing an omitted variable costs $-(\ell_j+1)$ by the trace identity. Keeping $j$ differences costs at least $j+(p-1)(m-j)$. Thus
+\[
+ \varpi^{-m}B\bmod\varpi=c_S=\sum_x \bar u_x\prod_j\lambda_j(x_j).
+\]
+The shortest length giving $c_S\ne0$ is $s$. The elliptic-unit calculation gives this last minimum separately under F40--F42.
+% pass 10
+\step{A separate cyclic calculation}
+A split extra ideal supplies a shift when the four inert shifts vanish. Its trace constant is zero by the lattice identity. The cyclic fourth difference then needs only one good nonzero slope. The normalizing trace alone does not decide $c_S$ (local note, Sections 4--7).
+
+\clearpage
+\head{III. How short can a successful list be?}
+% pass 11
+\step{A fourth-order term at every short length}
+For $1\le m\le4$, put $X_j=\lambda_j(x_j)$, vary all characters by $z_j\in\F_p^\times$ and call the sum $B_z$. Use exponents $[z\cdot X]$ from 0 to $p-1$. Since $v_\varpi B_z\ge4$, the coefficients below degree four in the binomial expansion vanish modulo $p$. Indeed the first unit coefficient there could not cancel, as earlier multiples of $p$ cost $p-1>4$. The triangular change of powers now gives
+\[
+ F_S(z)=\sum_x\bar u_x(z\cdot X)^4=24(\varpi^{-4} B_z\bmod\varpi).
+\]
+All lower moments vanish, without assuming $s=4$.
+% pass 12
+\step{One and two primes}
+Write $M_a=\sum_x\bar u_x\prod X_j^{a_j}$. The trace identity kills each coordinate line sum modulo $p$, so only monomials involving every variable survive. With $z_1=1$ the single-prime test is $M_4$. At two primes, putting $z_2=y$ gives
+\[
+ F_S(1,y)=yQ(y),\qquad Q(y)=4M_{31}+6yM_{22}+4y^2 M_{13}.
+\]
+No full point matrix is required to use a nonzero test.
+% pass 13
+\step{Descent to the prime field}
+The conductor kernel is stable under conjugation, which multiplies the primitive conductor point by $f/\bar f$. The numerator $xy$ in $H$ thus scales by $\bar f/f$, so $H/f$ is rational over $\Q$. Frobenius reindexes all torsion coordinates and sends the exponent to $\pm z\cdot X+b$, with one common sign. Lower moments vanish. Hence $F_S/f$ is fixed, including its individual coefficients by interpolation.
+% pass 14
+\step{Three evaluations suffice}
+A nonzero $Q$ misses at most two slopes. Test $1,-1,2$. A nonsquare discriminant of $Q/f$ excludes all roots. For three primes, divide by $z_2z_3$ to get $12(M_{211}+z_2M_{121}+z_3M_{112})$. Use $(1,1),(2,1),(1,2)$ and subtract. Four primes leave only $24 M_{1111}$ after division.
+% pass 15
+\step{What success proves}
+One nonzero evaluation forces $v=s=4$, $t=m$ and $h=2(4-m)$. When $t=m<s$, attaining $v=s$ requires and suffices that $P\ne0$ and the auxiliary $p$-group be killed by $\eta$. Vanishing on a shorter list is inconclusive.
+
+\clearpage
+\head{IV. A separate finite test and its limits}
+% pass 16
+\step{The alternatives at four}
+On the even Selmer dimension input, $s>4$ implies $v\ge6$ on every list. At a four-row list of point rank four, either the mixed moment survives or every character product has order at least six. This dichotomy gives no selection of the first case.
+% pass 17
+\step{A conditional analytic shortcut}
+Write $a$ for the analytic order. The single external inequality $\operatorname{rank}E(\Q)\le a+1$ would suffice here. Evenness, four points and a strictly positive fourth coefficient then give $a=4$. The external proof is outside this Lean build.
+% pass 18
+\step{Two distinct families}
+The following $q$ satisfy $q\equiv1\bmod p$, whereas Step 1 requires $\ell\equiv-1\bmod p$. The earlier comparison transfers the finite computations separately. Neither distribution may be inferred from the other.
+% pass 19
+\step{New finite exclusions}
+With F37 notation the first four moments vanish and $m_4=4(a_q-2)\det H_q\ne0$ modulo $p$. These $q$ are for the finite test.
+\begin{center}\small
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+$2347$&$14083$&$0$&$252$&$1142$&$2423$&$29077$&$-78$&$1186$&$2283$\\
+$2351$&$4703$&$0$&$1894$&$351$&$2437$&$9749$&$164$&$716$&$1009$\\
+$2357$&$14143$&$0$&$1563$&$1867$&$2441$&$48821$&$428$&$2411$&$318$\\
+$2371$&$52163$&$0$&$1683$&$86$&$2447$&$14683$&$0$&$387$&$1481$\\
+$2377$&$42787$&$0$&$192$&$2353$&$2459$&$4919$&$0$&$1455$&$1355$\\
+$2381$&$28573$&$-244$&$1577$&$146$&$2467$&$24671$&$0$&$140$&$1216$\\
+$2383$&$9533$&$-106$&$32$&$706$&$2473$&$39569$&$130$&$2367$&$1671$\\
+$2389$&$28669$&$76$&$1586$&$1216$&$2477$&$34679$&$0$&$1059$&$2035$\\
+$2393$&$4787$&$0$&$68$&$1188$&$2503$&$25031$&$0$&$1906$&$1639$\\
+$2399$&$4799$&$0$&$2210$&$1523$&$2521$&$30253$&$-346$&$1113$&$1276$\\
+$2411$&$19289$&$80$&$1007$&$1201$&$2531$&$15187$&$0$&$1862$&$400$\\
+$2417$&$14503$&$0$&$90$&$593$&$2539$&$25391$&$0$&$445$&$2166$\\
+\bottomrule\end{tabular}
+\end{center}
+% pass 20
+\step{New threshold}
+The cumulative range from 1021 through 2539 contains 200 primes. On the earlier transfers, a finite nontrivial group has order $n\ge2543^2=6466849$. At order four $0<W\le1.0001$ gives $(W/n)^2<2.4\cdot10^{-14}$. Thus F41 Step 20 yields $\liminf J>2.4\cdot10^{-14}\iff\limsup J>0.30$. Both remain open.
+
+\clearpage
+\head{V. Recovering derivatives from auxiliary twists}
+% pass 21
+\step{Finite arithmetic weights}
+Let $N=32\cdot7585^2$, $A_0=\sqrt N/(2\pi)$ and $\Omega=2\Omega_0$. For positive squarefree $d\equiv1\bmod N$ with $X/2\le d\le5X/2$, use the quadratic twist $E_d$ and its finite Tamagawa product $C_d$. Take $b=\lceil X^{13/44}\rceil$, $M=\mathrm{lcm}(1,\ldots,b)$ and
+\[
+ Z_d=\frac{\#\Sel_M(E_d/\Q)}{\#E_d(\Q)[M]},\qquad
+ W_d=\Phi(d/X)\frac{C_d Z_d}{4\sqrt d}\,{\bf1}_{Z_d<b^2}.
+\]
+Here $\Phi$ is a smooth nonnegative cutoff supported in the indicated range, one on $[1,2]$. Positive rank forces $Z_d\ge M>b^2$ eventually. The auxiliary rank-zero formula and moment bounds handle the remaining weights.
+% pass 22
+\step{A ratio recovers the trace}
+Set $T_X(u)=X^{-1}\sum_d W_d\chi_d(u)$, with $\chi_d$ quadratic. For good primes $\ell$ the two main terms at $\ell,\ell^2$ are respectively $B_0\beta_\ell a_\ell/(\ell+1)$ and $B_0\beta_\ell$, with $B_0>0$ and
+\[
+ \beta_\ell=\frac{\ell^2(\ell+1)}{\ell^2(\ell+1)+(\ell+1)^2-a_\ell^2}\ge1/2 .
+\]
+Their ratio eliminates the global constant. The auxiliary orders can be nonnegative even though the character sum is signed.
+% pass 23
+\step{A shorter cutoff}
+For $Y=\lfloor X^{1/11-\delta}\rfloor$, $0<\delta<1/11$, keep clipping and moment errors separate. In $(\ell+1)T_X(\ell)/T_X(\ell^2)$ they cost at most a constant times
+\[
+ X^{1/2+\epsilon}b^{-2}Y+X^{-1/8+\epsilon}Y^{11/8}
+ \ll X^{-\delta+\epsilon}+X^{-11\delta/8+\epsilon}.
+\]
+Thus rounding simultaneously recovers every good $a_\ell$ through $Y$ for all sufficiently large $X$.
+% pass 24
+\step{Absolute derivatives}
+Put $F(z)=A_0^z\Gamma(1+z)L(E,1+z)$ and $c_j=[z^j]F$. Complete the list $b_n(X)$ by Euler recursion. For fixed even $j$,
+\[
+ j!c_j=\frac2{A_0}\sum_{n\le Y} b_n(X)\int_1^\infty(\log v)^j e^{-nv/A_0}\,dv+O_{E,j}(e^{-Y/(2A_0)}).
+\]
+This recovers the coefficient before knowing the rank.
+% pass 25
+\step{The remaining comparison}
+With full regulator $R$ set $\Lambda=4\Omega R$. The marked target is $c_2=0$ and $c_4=\Lambda\#\Sha$ with finite group. The factor in the fourth derivative is $96\Omega R$.
+
+\clearpage
+\head{VI. Strict interpolation bounds and the open comparison}
+% pass 26
+\step{A positive integrated kernel}
+Use the F37 primitive $H_0(t)=\sum (a_n/n)e^{-ne^t/A_0}$ and $P(v)=\int_v^\infty(t-v)^2 H_0(t)\,dt$. The lower bins change sign at $11/2$ and their second moment is $80138291/1536000>52$. Compare the increasing weight $(1-v/t)_+^2$ with its value there on both sign ranges. The strictly positive tail beyond 10 then gives
+\[
+ P(v)>52(1-2v/11)_+^2,\qquad
+ (F(z)-c_2z^2)/z^4=\int_0^\infty P(v)\cosh(vz)\,dv .
+\]
+This positivity leaves $c_2$ undetermined.
+% pass 27
+\step{Interpolation away from the center}
+Interpolate $G(w)=F(\sqrt w)/w$ on $m\ge2$ distinct nodes in $[9/25,4/9]$ by $P_m$ of degree below $m$. Positivity of higher coefficients, the monomial remainder and the circle estimate give
+\[
+ 0<(-1)^{m-1}(P_m(0)-c_2)<10^{37}/143^m,\qquad
+ 0<(-1)^m(P_m'(0)-c_4)<3m\,10^{37}/143^m .
+\]
+Every sample uses the absolutely convergent region.
+% pass 28
+\step{Preserving both signs}
+Take the prescribed equispaced nodes, $X=m^{12}$ and $\delta=1/253$. Replacing the samples by reconstructed truncated integrals costs $O_E(m32^m e^{-Y/(2A_0)})$. The first omitted monomial gives an error larger than
+\[
+ (9/25)^m\,1250\,6^{2m-2}/(2m+1)!.
+\]
+Since $Y\asymp m^{24/23}$, the perturbation is eventually less than half this amount. Call the resulting approximants $A_m,B_m$.
+% pass 29
+\step{An arithmetic implication}
+Let $s_m=\prod_{p\le m}\#\Sha[p]$. Given $c_4<2\Lambda$, unbounded successes of each parity in
+\[
+ (-1)^{m-1}A_m>0,\qquad (-1)^m(B_m-\Lambda s_m)>0
+\]
+would force $s_m=1$ always, $c_2=0$ and $c_4=\Lambda$. These inequalities remain open.
+% pass 30
+\step{General curves}
+The general note gives alternating bounds in every candidate degree. For arbitrary rational curves the corresponding arithmetic inequalities, including the leading degree, remain unproved. Full BSD remains open here.
+\end{document}
