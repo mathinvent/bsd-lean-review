@@ -1,0 +1,195 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F46}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F42}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 23 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F42. A cyclic basis for the local coefficient},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH SUPPLEMENT \quad / \quad 23 DECEMBER 2026}\par
+{\LARGE\bfseries A cyclic basis for the local coefficient\par}
+\medskip
+\textbf{Partial result.} We construct a normal basis from a higher coefficient and prove four forced vanishings in its difference coordinates. Whether the next coordinate survives is open. Full BSD remains unresolved.
+
+\smallskip
+\head{I. Reduction to a fixed quadratic test}
+% pass 1
+\step{The value required}
+Let $E:y^2=x^3-Dx$, $D=7585$, over $\Q$. Use $\mathcal O=\Z[i]$, $p\ge2143$ prime, $\mathfrak p=(\pi)\mid p$, $k=\mathcal O/\mathfrak p$, $N=|k|$. Let $S$ be the four ideals above two admissible rational primes split in $\Q(E[p])$. F41 Step 9 asks for a nonzero first local coefficient at a pair whose stacked point matrix has rank four. On its inputs, at such a pair this is equivalent to $\Sha(E/\Q)[p]=0$.
+% pass 2
+\step{A fixed function}
+Write $\psi((a))=\epsilon(a)a$ for the CM character. For $R$ primitive of conductor $(1+i)^3D$ put $Q_b=[b]R$ and
+\[
+ H(P)=-\sum_{b\in\ker\epsilon}\frac{x(Q_b)y(Q_b)}{x(P)^2-x(Q_b)^2}.
+\]
+Use the reduction of $H$. For $G=\prod_{q\in S}(\mathcal O/q)^\times$ put $U(x)=\sum_q[x_q]U_q$ with primitive $q$-points $U_q$. Use the additive characters $\lambda_q$ of the cyclic factors into $\F_p$ fixed by the tame generators. Write $W(x)=\prod_q\lambda_q(x_q)$.
+% pass 3
+\step{First local coefficient}
+Set $H_S(P)=\sum_{x\in G}W(x)H(P+U(x))$, $c=H_S(O)$. In the compatible parameter F41's coefficient is $-(21+i)c$. Indeed the logarithmic derivative of the smoothed unit has residue divisor $17[O]-\sum_{T\in E[4+i]}[T]$. The trace removes the smoothing with factor $17-\psi((4+i))$. Its norm is 442. Details and the parameter choice are in tame42, Sections 2--4.
+% pass 4
+\step{The degree test}
+Distinct pole locations show $H_S\ne0$. With $z=x(P)^2$, $w=z+D^2/z$, translation by $(0,0)$ changes sign. Hence $H_S=(z-D^2/z)A(w)/B(w)$ in reduced form with $B$ monic. The traces above 5 give
+\[
+ c=[w^{\deg B-1}]A,\qquad c=0\iff (5w^2-12Dw+20D^2)\mid A.
+\]
+% pass 5
+\step{Nondegenerate moments}
+At roots $w_j$ of $B$, put $b_j=A(w_j)/B'(w_j)$, $v_j=w_j-2D$. Then $b_j^4=W_j^4v_j\ne0$ for corresponding pole weights. For $M_a=\sum b_jv_j^a$, the Hankel determinant of size $\deg B$ is $\prod b_j\prod_{j<l}(v_j-v_l)^2\ne0$. Its entry $M_0=c$ can still vanish.
+
+\clearpage
+\head{II. A coefficient that cannot vanish}
+% pass 6
+\step{The fixed coefficients}
+Use the period generator $\Omega_0$ for $dx/(2y)$ with positive real value and $R=\xi(\Omega_0/((1+i)^3D))$ under complex uniformization. Before reduction the coefficients of $H(\xi(z))$ at degrees four and eight are $(1-i)J_5$ and $(-1+i)J_9$. The integer enclosures in the units review give
+\[
+\begin{aligned}
+ J_5&=1825854608343056384000000,\\
+ J_9&=62387415843962045647764281516991184896000000,\\
+ \gcd(J_5,J_9)&=2^{20}5^6 37^2 41^2.
+\end{aligned}
+\]
+Thus in $t=-x/y$, $h=\ord_O H$ equals four except at $p=48425609$, where it equals eight. Write $C_h=[t^h]H\ne0$ after reduction.
+% pass 7
+\step{The unweighted trace}
+Put $a_q=\psi(q)$, $d_q=N^{v_\pi(a_q-1)}-1$. The formal group gives $[a_q]t=t+\beta_q t^{1+d_q}+\cdots$, $\beta_q\ne0$. Summing all translates without weights gives $H_\varnothing^S=\prod_q([a_q]^*-1)H$ by the distribution law. Since $d_q\equiv-1\bmod p$, its first term occurs at $L_0=h+\sum_qd_q$ with coefficient
+\[
+ h(h-1)(h-2)(h-3)C_h\prod_q\beta_q\ne0.
+\]
+% pass 8
+\step{Fourth Frobenius difference}
+Let $\sigma$ act on coefficients by $N$th power and put $\ell_q=\lambda_q(\psi(\mathfrak p))$. Frobenius shifts each weight by $-\ell_q$ after reindexing. Consequently
+\[
+ (\sigma-1)^4 H_S=24(\prod_q\ell_q) H_\varnothing^S,\qquad
+ (\sigma-1)^5H_S=0.
+\]
+% pass 9
+\step{Independent auxiliary choices}
+Over $K(E[p])$, $K=\Q(i)$, the point, radical and next division extensions have disjoint constituent types. The units review, Section 5, gives pairs with point rank four, every $\ell_q\ne0$ and all $d_q=N-1$. The same two local requirements allow point rank zero.
+% pass 10
+\step{Where nonvanishing holds}
+In $H_S\,dx/(2y\,dt)$ the coefficients at $t^{4a}$ are $M_a$. Thus $M_N\ne0$ for $h=4$, and $M_{N+1}\ne0$ for $h=8$. But $M_{Na+(N-1)/4}=M_a^N$ by the residue formula. The forced indices miss the sequence starting at zero.
+
+\clearpage
+\head{III. The first four degrees and one cyclic extension}
+% pass 11
+\step{Polynomial weights}
+For $T\subseteq S$ let $L_T(f)=\sum_{x\in G_T}f(\lambda(x))H(U_T(x))$ with products and sums restricted to $T$. If $f$ omits coordinate $q\in T$, sum that coordinate first. Removing the identity in the trace and changing variables gives, with $\ell_{qb}=\lambda_b(a_q)$ for remaining $b$,
+\[
+ L_T(f)=L_{T-q}\big(f(X-\ell_q)-f(X)\big).
+\]
+The right polynomial has smaller degree. Since $H(O)=0$, induction kills all degrees below $|T|$.
+% pass 12
+\step{The only possible term}
+For $|T|\le3$ the squarefree product also has zero value. Indeed the F41 class dimension $d$ is at least three. Shorter derivatives vanish, and when $d=3$ the three-factor derivatives belong to the ordinary space, with zero singular coefficient. Step 11 now kills all other monomials of degree $|T|$ up through size four. With $L=\sum t_jX_j$,
+\[
+ L_S(L^a)=0\ (0\le a<4),\qquad L_S(L^4)=24(\prod t_j)c.
+\]
+% pass 13
+\step{One cyclic extension}
+Take $t_j=(4\ell_j)^{-1}$. Group the translates with $L(\lambda(x))=i$ into the unweighted sum $R_i(P)$. Then $\sigma R_i=R_{i+1}$ and $r=R_0(O)\in\F_{N^p}$. Put $\delta=\sigma-1$. Since $(-1)^i\binom{p-5}i=\binom{i+4}4$ in $\F_p$ for $0\le i<p$, Step 12 gives
+\[
+ \delta^{p-5}r=(\prod t_j)c,\qquad \delta^{p-4}r=0.
+\]
+% pass 14
+\step{A normal basis}
+Write $u=[t^{L_0}]R_0$. Its trace is the nonzero coefficient in Step 7, since $\sum_iR_i=H_\varnothing^S$. As $\delta^{p-1}$ is trace, $u,\delta u,\ldots,\delta^{p-1}u$ are independent. The conjugates of $u$ form a basis. No earlier coefficient has this property.
+% pass 15
+\step{The fourth coordinate}
+Write $r=D_*(\delta)u$ uniquely with $\deg D_*<p$. Then
+\[
+ X^4\mid D_*,\qquad [X^4]D_*=\frac{(\prod t_j)c}{\operatorname{Tr}(u)}.
+\]
+The conjugates of $r$ span at most $p-4$ dimensions. Equality, equivalently $X^5\nmid D_*$, is the open assertion for full pairs.
+
+\clearpage
+\head{IV. Cubic comparison and 24 more coefficient primes}
+% pass 16
+\step{Cubic comparison}
+For rational CM curves $B$ of conductor $32D^2$ the local classification in local42 reduces the comparison to 216 quartic twists, allowing both signs in the test. With $F$ the real cyclic cubic field of conductor $l=7$ or 13, set $P_l=lL(A_F(B),1)/\Omega_B^2$ for the trace kernel. On the auxiliary rank-zero and descent inputs, positive $P_l$ is divisible by $3^{\dim\Sel_3(B)}$.
+% pass 17
+\step{Two exceptional negative rows}
+At 7 the intervals for $P_7/81$ avoid integers except at two rows per sign. The negative exceptions have $10^6 P_{13}/81$ in $[181481048,181481915]$ and $[725924192,725927660]$. Neither contains a multiple of $10^6$.
+% pass 18
+\step{Which curves can compare}
+Only the two positive rows with parameters $7585,-30340$ can have $\dim\Sel_3\ge4$. Both are in the marked isogeny class, with dimension four on the earlier inputs. Even $P_7=324$ forces this class after accounting for the change in real period. This gives no independent absolute derivative.
+% pass 19
+\step{New finite exclusions}
+With F37 notation the first four moments vanish and $m_4=4(a_q-2)\det H_q\ne0$ modulo $p$. These $q$ are for the finite test.
+\begin{center}\small
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+$2143$&$8573$&$164$&$996$&$1708$&$2267$&$45341$&$310$&$1546$&$476$\\
+$2153$&$12919$&$0$&$842$&$433$&$2269$&$22691$&$0$&$1876$&$900$\\
+$2161$&$12967$&$0$&$1315$&$646$&$2273$&$4547$&$0$&$1824$&$2045$\\
+$2179$&$47939$&$0$&$938$&$1517$&$2281$&$13687$&$0$&$677$&$1341$\\
+$2203$&$13219$&$0$&$863$&$1269$&$2287$&$13723$&$0$&$865$&$1893$\\
+$2207$&$17657$&$152$&$1990$&$1585$&$2293$&$9173$&$146$&$1682$&$1237$\\
+$2213$&$26557$&$-298$&$216$&$1903$&$2297$&$32159$&$0$&$106$&$561$\\
+$2221$&$13327$&$0$&$184$&$2198$&$2309$&$32327$&$0$&$1773$&$67$\\
+$2237$&$31319$&$0$&$1169$&$1252$&$2311$&$27733$&$-284$&$892$&$379$\\
+$2239$&$22391$&$0$&$174$&$538$&$2333$&$13999$&$0$&$611$&$1965$\\
+$2243$&$71777$&$158$&$2117$&$1186$&$2339$&$4679$&$0$&$1704$&$2126$\\
+$2251$&$22511$&$0$&$1898$&$1451$&$2341$&$42139$&$0$&$1023$&$750$\\
+\bottomrule\end{tabular}
+\end{center}
+% pass 20
+\step{Updated threshold}
+For a finite nontrivial group, $s=\#\Sha\ge2347^2=5508409$ on the exclusion inputs. At order four $0<W\le1.0001$ in F41 notation then gives $(W/s)^2<3.3\cdot10^{-14}$. F41 Step 20 now yields $\liminf J>3.3\cdot10^{-14}\iff\limsup J>0.30$. Both remain open.
+
+\clearpage
+\head{V. Localization of the central zeros}
+% pass 21
+\step{A coefficient bound}
+For any rational elliptic curve of conductor $N_E$ put $A=\sqrt{N_E}/(2\pi)$ and $F(z)=A^z\Gamma(1+z)L(E,1+z)$. Write $c_j=[z^j]F$. In the split Mellin integral with $x=e^u/A$, $u\ge0$, one has
+\[
+ \left|x\sum_{n\ge1}a_ne^{-nx}\right|\le2x\sum_{n\ge1}ne^{-nx}\le 2/x .
+\]
+Integrating $u^j/j!$ against the resulting exponential and allowing both signs gives $|c_j|\le4A$.
+% pass 22
+\step{Two nested discs}
+For the marked curve $F(z)=z^2G(z^2)$ by central vanishing and evenness. The earlier bounds give $|c_2|<5\cdot10^{-1204}$, $c_4>246$ and
+\[
+ |G(w)-c_4w|\le5\cdot10^{-1204}+28200|w|^2\qquad(|w|\le1/200).
+\]
+On radii $1/200$ and $(9/4)10^{-1206}$ this is strictly less than $246|w|$. Rouch\'e gives exactly one simple root $\alpha$ in each disc, necessarily the same real root.
+% pass 23
+\step{Away from the axes}
+For $z=\sigma+i\tau$, $0<\sigma\le1/2$, $0<|\tau|\le3/10$, the signed moments of the general review give
+\[
+ \frac{\Im G(z^2)}{2\sigma\tau}>0.
+\]
+Indeed the first four integrated sine lower bounds exceed $30,1,-5,-7$. The remaining negative series costs less than one. The tail in the integration variable is controlled separately.
+% pass 24
+\step{The remaining alternatives}
+Strict increase of $G$ on $[-9/100,1/4]$, symmetry and the zero-free exterior leave exactly four zeros counted with multiplicity in $|\Im z|\le3/10$. All lie in $|z|<1.5\cdot10^{-603}$. Either $c_2=0$ and all four are central, or two central zeros accompany a simple real pair for $c_2<0$ or a simple imaginary pair for $c_2>0$.
+% pass 25
+\step{The absolute comparison}
+At order four we still need $24c_4=96\Omega R\,s$, with full real period and regulator. Under this equality and the earlier $96\Omega R>5905$, Step 21 gives $s<114$. This necessary bound cannot be used to prove the equality.
+
+\clearpage
+\head{VI. A finite initial test for arbitrary rational curves}
+% pass 26
+\step{A lattice bound}
+For any rational curve write $t$ for torsion order, $C$ for the Tamagawa product and $d=\dim\Sel_2-\dim E(\Q)[2]$. Choose $U>1+4At^2/(\Omega C)$. Let $\delta_0>0$ bound the nonzero squared lengths below in the free lattice for $2\widehat h$. Projecting off a shortest vector retains at least $3/4$ of the minimum squared length. Put $\eta=\min(1,\delta_0(3/4)^d)^d$. Every independent tuple has Gram determinant at least $\eta$.
+% pass 27
+\step{One prime fixes the candidate}
+Choose an integer $B>U/\eta$ and a prime $q_0>\sqrt B$. Full BSD would force $R\#\Sha<U-1$ and square order below $B$. Thus $j=\dim\Sel_{q_0}-\dim E(\Q)[q_0]$ would be the rank. Reject $j>d$. Otherwise seek $j$ points of squared lengths at most $(1+d/4)U/\eta$, allowing the height margin of general42.
+% pass 28
+\step{A passing tuple certifies a basis}
+Test independence in the free quotient modulo $q_0$ and all primes at most $\sqrt B$. Require an upper regulator enclosure at most $U$, with excess below $1/2$. A pass gives rank $j$ by Kummer. The index satisfies $I^2\eta\le U<\eta B$, hence $I=1$ by the small-prime tests. Under full BSD reduced lifts give a passing tuple. Failure would refute the proposed formula.
+% pass 29
+\step{Finite higher levels}
+At each $p\le\sqrt B$, compare the counts of $\Sha[p^a]$ at $a=k-1,k$ for the first $k$ with $p^{2k}\ge B$. Under full BSD the pairing forces agreement. Conversely agreement gives the full primary order by nesting. Multiply to get $S$ and reject $S\ge B$.
+% pass 30
+\step{Remaining proof obligations}
+After success one must still prove zero first-layer excess at every larger prime and $c_i=0$ for $i<j$, $t^2c_j=\Omega C R S$. For the marked curve target $[X^4]D_*\ne0$ for full pairs independently of $\alpha=0$ and the absolute comparison. Lean checks selected statements only.
+\end{document}

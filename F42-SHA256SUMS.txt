@@ -1,0 +1,3 @@
+508b721a664d27c1e37feab01a11cce349db33623b8953fdfc53bfde243bdb02  BSD-F42-Checkpoint.zip
+a5c69af4dce5327b8baf5b1b1a55d4e321638e74d4b653fc171b42cda9e5924f  BSD-F42-Overleaf.zip
+6f1be2989986f53fea5110bd9b61ccfc5049d33a34ad7bea0bc7955f1df61004  BSD-F42-Validation.pdf

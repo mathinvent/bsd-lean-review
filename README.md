@@ -1,44 +1,32 @@
-# Birch and Swinnerton-Dyer research · F41
+# Birch and Swinnerton-Dyer research through F42
 
-Andrew S. Rice · 23 December 2026
+Andrew S. Rice · 23 December 2026 · Private research record
 
-**Partial formal verification.** The current build checks 1087 named statements, including 99 new in F41. The strict lower bound for the prime average in F40 Step 20, full BSD for the marked curve and the general leading-coefficient formula remain open in this project.
+**Partial results. Full BSD has not been proved in this project.** The 1,187 Lean reports verify selected formal statements. Many require explicit hypotheses. There is no end-to-end Lean proof of the paper.
 
-[Six-page supplement](BSD-F41-Validation.pdf) · [Step-by-step Lean coverage](F41-claims.md) · [Research and open questions](F41.md) · [Corrections and internal reviews](F41-review.md) · [F41 release](https://github.com/mathinvent/bsd-lean-review/releases/tag/F41)
+## What changed in F42
 
-## Reproduce the formal checks
+The [six-page supplement](BSD-F42-Validation.pdf) gives a cyclic basis for the local coefficient of the marked curve. For suitable auxiliary pairs, the trace first becomes nonzero at degree 4N, with one exceptional prime requiring 4N+4. The arithmetic value at the origin can have smaller orbit dimension. Proving dimension exactly p−4 for each remaining prime at full point rank is open. The 24 new finite tests extend through 2341. The possible displaced zeros and the absolute leading coefficient remain unresolved.
 
-Use Git, elan and Python 3 with a network connection for the pinned Lean and mathlib v4.37.1 dependencies. Repository access is required. Run these commands in a fresh directory.
+- [Step-by-step claim ledger and Lean links](F42-claims.md) · [Reading guide and cyclic argument](F42.md) · [Scope and corrections](F42-review.md)
+- [Local proof](F42-tame.md) · [Coefficient review](F42-check-units.md) · [Cubic comparison](F42-local.md) · [CM review](F42-check-cm.md)
+- [Analytic and general arguments](F42-general.md) · [Zero and basis review](F42-check-general.md)
+- [Runnable project](F42/) · [Theorem reports](F42/total.log) · [100 separate checks](F42/separate.jsonl)
+- [Research LaTeX and evidence](BSD-F42-Overleaf.zip) · [Checksums](F42-SHA256SUMS.txt) · [F42 release and checkpoint](https://github.com/mathinvent/bsd-lean-review/releases/tag/F42)
+- [Earlier F41 record](F41.md) · [Earlier F40 record](F40.md)
 
-```bash
+## Rebuild from the pinned tag
+
+Use a GitHub account with access to this repository, elan, Git and Python 3. The tag pins the exact revision. The working branch is main.
+
+~~~bash
 set -e
-git clone --branch F41 --single-branch https://github.com/mathinvent/bsd-lean-review.git
-cd bsd-lean-review/F41
+git clone --branch F42 --single-branch https://github.com/mathinvent/bsd-lean-review.git
+cd bsd-lean-review/F42
 lake exe cache get
 lake build +PaperAudit
-lake env lean -j2 -DwarningAsError=true Combined.lean > fresh.log 2>&1
+lake env lean -j2 -DwarningAsError=true Combined.lean >fresh.log 2>&1
 python3 -B check-report.py fresh.log
-```
+~~~
 
-Compare [the 139 modules](F41/PaperAudit), [expected statements](F41/Combined.lean), [recorded Lean log](F41/total.log), [99 individual checks](F41/separate.jsonl) and [source hashes](F41/source-sha256.txt). The recorded run on Sprites reports 502 declarations with no axioms. All other reports reference only subsets of propext, Classical.choice and Quot.sound. The individual tests reuse types extracted from source. Review each statement against its mathematical use.
-
-## What changed
-
-* [Steps 1–5 and 20](F41/PaperAudit/Threshold41.lean) give an equivalence on the stated transfer and gap hypotheses. A lower limit above 4.8 × 10⁻¹⁴ would suffice for the requested upper limit above 0.30. Both remain open. See also [drift estimates](F41/PaperAudit/Drift41.lean).
-* Steps 6–18 reduce the remaining support question to first-order local tests and give a sampling law for unknown even dimension. [Unit calculations](F41/PaperAudit/Unit41.lean) and [sampling calculations](F41/PaperAudit/Sampling41.lean) cover parts of the argument. The high probability concerns accurate classification of an unknown answer.
-* Step 19 adds 24 finite rows through 2141. The next untreated prime is 2143. The [claim ledger](F41-claims.md) identifies all 48 new finite Lean checks and their scope.
-* Steps 21–29 use one specified signed orbit and a separate real recurrence for arbitrary curves. See [orbit checks](F41/PaperAudit/Orbit41.lean) and [limit checks](F41/PaperAudit/Series41.lean). The equality to one remains unproved.
-
-| Proof note | Cross-review |
-|---|---|
-| [Drift and general curves](F41-general.md) | [Euler input and computational cost](F41-check-general.md) |
-| [Local elliptic-unit test](F41-tame.md) | [Paired determinants and dimension](F41-check-units.md) |
-| [Wild orbit and recovery](F41-local.md) | [Rigidity under a size condition](F41-check-orbit.md) |
-
-[Sampling proof and transition to the original average](F41.md#common-auxiliary-primes-the-dimension-and-the-lower-bound)
-
-[Manuscript source](F41-manuscript.tex) · [Research archive with numerical replay](BSD-F41-Overleaf.zip) · [Checksums](F41-SHA256SUMS.txt) · [Release history](https://github.com/mathinvent/bsd-lean-review/releases)
-
-## Earlier guides
-
-[F40](F40.md) · [F39](F39.md) · [F38](F38.md) · [F37](F37.md) · [F36](F36.md) · [F35](F35.md) · [F34](F34.md) · [F33](F33.md) · [F32](F32.md) · [F31](F31.md) · [F30](F30.md) · [F29](F29.md) · [F28](F28.md) · [F27](F27.md) · [F26](F26.md) · [F25](F25.md) · [F24](F24.md) · [Original F23 guide](https://github.com/mathinvent/bsd-lean-review/blob/F31/README.md)
+Read the theorem statements as well as the reports. Start with [fourthCoordinate](F42/PaperAudit/Cyclic42.lean) and [Combined.lean](F42/Combined.lean). The former checks the linear argument under the indicated nilpotence and vanishing hypotheses. The passage from the arithmetic data to those hypotheses is a paper argument. The input intervals and curve classifications are also separate from the corresponding formal consequences.
