@@ -1,0 +1,188 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F46}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F41}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 23 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F41. Local tests for the bounded prime average},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH SUPPLEMENT \quad / \quad 23 DECEMBER 2026}\par
+{\LARGE\bfseries Local tests for the bounded prime average\par}
+\medskip
+\textbf{Status.} We give an exact obstruction to the proposed lower bound, a local calculation at each prime and a common sampling law. The uniform nonvanishing and absolute leading coefficient remain unresolved. Full BSD remains open.
+% pass 1
+\smallskip
+\head{I. When the prime average can return}
+\step{The proposed inequality}
+For $E:y^2=x^3-7585x$ keep F39's $e_j=T_j-\Lambda/j$. Write $r_0=\ord_{s=1}L(E,s)$ and $s=\#\Sha(E/\Q)$. With algebraic rank four and the F38--F40 transfers, on the branch $r_0=4$, $s<\infty$, put $W=L^{(4)}(E,1)/(96\Omega R)$ and $C=2\log(s/W)$. Then $K=\sum_p|e_p-C|<\infty$. Hence
+\[
+ J(X)=\frac{\sum_{p\le X} e^{-|e_p|}}{\pi(X)}
+ \ \ge\ 1-|C|-\frac{K}{\pi(X)},\qquad J(X)\longrightarrow e^{-|C|}.
+\]
+% pass 2
+\step{The drifting case}
+On the remaining branches $|e_j|\to\infty$ or $e_j=b-4\log j+d_j+O_E(1/j)$. For the latter let $s_y=\#\Sha[m_y]$ at the nested F36 levels. Take $y=\lfloor10\log X\rfloor$, $A=e^{b/4}\sqrt{s_y}$ and $t$ the log of the next jump index, possibly infinite. The tilted kernel $e^{u/2}\mu_j(u)$ changes from exponential growth to decay at $u=v_+j$ (general note, section 2). More precisely $v_+$ is the larger positive zero of
+\[
+ (1+z)\log(1+z)-z\log z+\log(63/64)-z(\log64-4),\quad z=v/8.
+\]
+Strict concavity and the signs at $0$, $4/63$ and infinity give the two roots in $v$.
+% pass 3
+\step{A moving cutoff}
+For $U=\min(X,t/v_+)$ the transition costs $O(\log X)$ indices. Before it the score follows $\min((p/A)^4,(A/p)^4)$ up to a vanishing mean error. Beyond it the score is negligible. Bounded variation and the prime number theorem give
+\[
+ J(X)=(U/X)I(U/A)+o(1),\quad
+ I(c)=\begin{cases}c^4/5&c\le1,\\8/(15c)-1/(3c^4)&c>1.\end{cases}
+\]
+% pass 4
+\step{Exact return size}
+With infinitely many jumps $Y_i$, let $\rho=\limsup_i\log Y_{i+1}/(v_+ e^{b/4}\sqrt{s_{Y_i}})$. Taking $X=e^{Y_i/5}$ forces $\liminf J=0$. Taking $X=c e^{b/4}\sqrt{s_{Y_i}}$ inside long gaps gives $\limsup J=I(\min(\rho,(5/2)^{1/3}))\le(2/5)^{4/3}<0.30$. With finitely many jumps the drift gives limit zero.
+% pass 5
+\step{What the target requires}
+By F40 Step 20, $s=1$ gives $|C|<5.1\cdot10^{-1207}$ at order four, while $1<s<\infty$ gives $C>29.9$. Thus $\limsup J>0.30$ is equivalent to $r_0=4$ and $\Sha=0$. Even success would leave $W=1$ to prove.
+% pass 6
+\clearpage
+\head{II. The first coefficient of an elliptic unit}
+\step{Two auxiliary primes}
+Take $p\ge1987$, $K=\Q(i)$, $\mathfrak p=(\pi)\mid p$, $k=\Z[i]/\mathfrak p$, $N=\#k$, $F=K(E[\pi])$. Choose distinct good rational primes $\ell_1,\ell_2$ away from $6\cdot17p$ splitting completely in $\Q(E[p])$. Write $S$ for the four ideals over them in $K$. Reduction of four basis points gives a $4\times4$ matrix $L$ in Kummer coordinates. F32 gives invertible pairs independently of the support of $\Sha$.
+% pass 7
+\step{Alternation}
+Let $d$ be the dimension of the torsion-character component of $\mathrm{Cl}(F)/p$ and $s_p=\dim_{\F_p}\Sel_p(E/\Q)$. The inherited descent gives even $s_p$ and $d\in\{s_p-1,s_p\}$. Below $d$ factors every derivative vanishes modulo $p$. At length $d$, divisors and the norm relation make the derivative alternating in the class columns. The finite elliptic-unit index gives attainment. See the tame note, sections 2--5.
+% pass 8
+\step{The paired determinant}
+At $s_p$ factors the singular localization is proportional to a product of two determinants. For $d=s_p-1$ use reciprocity and expand along the missing column. With conjugate representatives and normalized tame generators the product is $(-1)^{s_p/2}\det(L_{\Sel})^2$ by the units review, formula (B). Here $L_{\Sel}$ uses a basis of the full Selmer space. At four factors we obtain a nonzero singular class exactly when $s_p=4$ and $\det L\ne0$.
+% pass 9
+\step{A local congruence}
+Use the F40 Robert unit $u=\alpha_S^{D_S}$ at precision one. In one completion over $\mathfrak p$ with residue size $Q$ and torsion uniformizer $t$, the test is
+\[
+                      u^{Q-1}\not\equiv1\pmod{t^2}.
+\]
+The first coordinate kills powers of units of exponent $p$. On the base completion the map $x\mapsto(x^{N-1}-1)/t\bmod t$ transforms by the torsion character. Extending by residue degree $f$ multiplies that coordinate by $1+N+\cdots+N^{f-1}\equiv1\bmod p$. Thus a projection or a division by the residue degree in the test is unnecessary. At inert primes a nonzero ordinary coordinate would force the different exponent $2(p^2-1)$ to be at least $p^2(p^2-1)$, impossible. At split primes the relevant ordinary condition is zero. The different comparison uses a formal division parameter $b$ of normalized valuation $p^2-1$ in the division extension, where $t$ has valuation $p^2$. The uniformizer $t/b$ has conjugate differences of valuation two. A nonzero first coordinate would instead yield a degree-$p$ Eisenstein subextension with different exponent $p(p^2-1)$. See the tame note, section 9.
+% pass 10
+\step{Unknown dimension}
+For an arbitrary number of paired primes the first possible success is exactly at $s_p/2$ rational primes. Shorter lists have length below $d$ after doubling. At the minimum, Chebotarev realizes an invertible matrix. This proves existence at some length. Uniform success at length two remains open.
+% pass 11
+\clearpage
+\head{III. A dimension estimate with one extra prime}
+\step{A common sample}
+Fix finitely many $p\ge2143$. Sample ordered distinct rational primes split in all the division fields with a common cutoff tending to infinity. At a fixed $p$ a draw gives a uniform $2\times s_p$ block for invariant rank tests. Indeed the full joint Kummer image survives restriction to the compositum. An intersection would give a quotient with trivial action over $K$, impossible for the torsion characters. See the extension, section 1.
+% pass 12
+\step{Omitting one block}
+Write $s_p=2m$, $x=1/p$, $t=(1-x)(1-x^2)$ and $R_s=\prod_{i=3}^{s_p}(1-x^i)$. From $m+1$ draws, omit one. The intersection of any $h\ge1$ specified success events has probability $R_s t^h$. The first basis costs $R_s t$. In its coordinates each new requirement is invertibility of a separate two-column block of the omitted draw. Thus the chance of at least one success is exactly
+\[
+                     P_{s_p}=R_s\big[1-(1-t)^{m+1}\big].
+\]
+% pass 13
+\step{Estimating an unknown dimension}
+Try all single deletions from the first $j+1$ draws for $j=2,3,\dots$ and return twice the first successful $j$. A reported value is an upper bound. At the true minimum the probability of failure is at most $x^3/(1-x)+(x+x^2)^3<2.01x^3$. The search may be capped using the F40 class bound, recording a miss if necessary.
+% pass 14
+\step{Simultaneous guarantee}
+Since $4/p^3\le(p-2)^{-2}-p^{-2}$, failure at any prime in the fixed set costs at most $2.01/(4\cdot2141^2)<1.1\cdot10^{-7}$ in the limit. This bounds classification error. It does not establish $s_p=4$.
+% pass 15
+\step{Any number of draws}
+For the four point columns, any number of draws fails to provide a basis pair exactly when all rank-two row planes intersect pairwise. They all contain a common line or lie in a common hyperplane, unless there are none. The extension, section 3, counts both families, subtracts flags and corrects the single-plane multiplicity $1-p^2$. This gives an exact law even with repeated or deficient blocks.
+For $k$ draws put $g=(p^2-1)(p^2-p)$, $D=p^5+p^4-p$, $c=p^2+p+1$, $G=(p^2+1)c$, $H=(p+1)(p^2+1)$ and $T(z)=(D+gz)^k-D^k$. The number of failing ordered lists among the $p^{8k}$ matrices is
+\[
+               D^k+2H T(c)-Hc\,T(p+1)+p^2G T(1).
+\]
+Indeed two distinct intersecting planes determine a line and a hyperplane. Every further plane contains that line or lies inside that hyperplane. Two exclusive choices of opposite types would have zero intersection. There are $H$ choices of either center and $Hc$ incident flags. A repeated plane belongs to $p+1$ families of either type. For $k=3$ the resulting failure fraction is $1-P_4$.
+% pass 16
+\clearpage
+\head{IV. A quantitative reduction for the original average}
+\step{Finite selection}
+For $Y\ge2143$ take every coefficient prime from 2143 through $Y$. Stop at the first cutoff with at least three admissible primes and a fraction $b_Y>0.99999989$ of ordered distinct triples providing a basis pair at every $p$. The pair may vary with $p$. The four-column estimate ensures termination.
+% pass 17
+\step{Arithmetic success}
+Let $a_Y$ count the fraction providing a successful local pair at every $p$. Then $a_Y=b_Y$ if the entire interval is free of support and $a_Y=0$ otherwise. This exact dichotomy uses Step 9 even for a single exceptional prime.
+% pass 18
+\step{Hold the analytic input separate}
+Put $B_Y=\mathbf1_{k_Y=4}\,a_Y/b_Y$ using the analytic index defined and justified independently in Steps 26--27. The arithmetic ratio decreases and the index stabilizes. No single choice of auxiliary primes is assumed to work for every $Y$. A positive value along an unbounded sequence would suffice. Write $B=\lim B_Y$. The remaining smaller primes are covered as follows.
+% pass 19
+\step{Additional finite rows}
+With the F37 notation, the first four moments vanish and $m_4=4(a_q-2)\det H_q\ne0$ modulo $p$.
+\begin{center}\small
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+$1987$&$7949$&$-164$&$687$&$780$&$2069$&$4139$&$0$&$1524$&$844$\\
+$1993$&$11959$&$0$&$1193$&$100$&$2081$&$12487$&$0$&$1087$&$1685$\\
+$1997$&$87869$&$374$&$1211$&$1924$&$2083$&$33329$&$104$&$1728$&$1107$\\
+$1999$&$19991$&$0$&$554$&$1430$&$2087$&$37567$&$0$&$214$&$495$\\
+$2003$&$4007$&$0$&$898$&$1390$&$2089$&$45959$&$0$&$967$&$1707$\\
+$2011$&$24133$&$284$&$545$&$1564$&$2099$&$25189$&$30$&$527$&$2010$\\
+$2017$&$8069$&$130$&$1045$&$1306$&$2111$&$16889$&$-166$&$41$&$1379$\\
+$2027$&$12163$&$0$&$1811$&$27$&$2113$&$25357$&$282$&$1371$&$554$\\
+$2029$&$8117$&$178$&$528$&$508$&$2129$&$4259$&$0$&$1578$&$335$\\
+$2039$&$4079$&$0$&$509$&$701$&$2131$&$59669$&$-476$&$525$&$703$\\
+$2053$&$94439$&$0$&$1226$&$360$&$2137$&$12823$&$0$&$148$&$1050$\\
+$2063$&$4127$&$0$&$1420$&$854$&$2141$&$4283$&$0$&$1946$&$292$\\
+\bottomrule\end{tabular}
+\end{center}
+% pass 20
+\step{The smaller threshold}
+The 152 rows from 1021 through 2141, earlier exclusions and pairing give $s\ge2143^2=4592449$ for a finite nontrivial group. At order four then $(W/s)^2<4.8\cdot10^{-14}$ by $0<W\le1.0001$. Hence
+\[
+ (1-5.1\cdot10^{-1207})B\le\liminf J\le B+4.8\cdot10^{-14}.
+\]
+Thus $\liminf J>4.8\cdot10^{-14}\iff\limsup J>0.30\iff B=1$. No positive value for $B$ has been proved.
+% pass 21
+\clearpage
+\head{V. Signed recovery and the absolute coefficient}
+\step{The wild orbit}
+Let $q=7^r$, $h=7^{r-2}$ and $\zeta$ be primitive of order $7h$, assigned to $3$. Use the centered F40 symbol $D_r$ and its fixed grid denominator $P_0$. One specified residue
+\[
+ P_0 D_r(\zeta)\pmod{7^{\lceil(1+\epsilon)\log_7 r\rceil}},
+ \qquad \epsilon>0,
+\]
+determines the full orbit for all large $r$. Indeed after summing the three tame lifts to give coefficients $A_j$, the power basis has $6h$ coefficients $A_{j+ih}-A_{j+6h}$ for $j<h$, $i<6$. Each is $O_E(r)$ by the Farey bound, so centered lifting is unique. The data size grows with $q$.
+% pass 22
+\step{Removing the tame rotations}
+Normalize the primitive sum over characters trivial on the order-three subgroup by $7h$ as in the local note, section 3. For $7\nmid m$ and $m\le q^{1/4}$,
+\[
+ S_q^0(m)=6a_m/(7m\Omega)+O_{E,\nu}(q^{-1/4+\nu}).
+\]
+Nontrivial rotations require $q/7\mid n^2\pm nm+m^2$, excluding $n\le\sqrt{q/7}/2$ for large $q$. Round $m S_q^0(m)/S_q^0(1)$ for $m\le X=\lfloor q^{1/4-\delta}\rfloor$, $0<\nu<\delta<1/4$.
+% pass 23
+\step{The completed derivative}
+The relation $a_{7n}=-7a_{n/7}$, with zero at nonintegral indices on the right, completes the list. F40 Step 28 gives $C_4=\sum_{n\le X}a_nH_n+O_E(e^{-c_E X})$. At analytic order four the completed derivative equals $L^{(4)}(E,1)$. The missing comparison is $C_4=96\Omega R s$ for finite $s$.
+% pass 24
+\step{Rigidity of a ratio}
+For another fixed curve of the same conductor and sign let $U=D'_r(\zeta)/D_r(\zeta)\in\Z[\zeta]$. The orbit review proves that if the mean square of its conjugates is $O(q^{1/8-\delta})$ then $U$ is a positive integer at sufficiently large such levels. Equal ideals then give $U=1$. The growth condition is unproved for a prospective comparison.
+% pass 25
+\step{A limit of relative data}
+The local note uses $X^{-2}\Phi_{10}(X)$ and $X^{-12}\Phi_{70}(X)$ to move a formal limiting sum in either direction while preserving Galois-stable products. The changes violate the Hecke law at two. They supply no elliptic-curve counterexample.
+The identity $\Phi_{10}(X)\Phi_{70}(X)=\Phi_{10}(X^7)$ makes the second multiplier a ratio of the first evaluated at $X^7$ and $X$. For roots of order dividing $3\cdot7^j$, the first has norm one by $X^{-2}(1+X^5)/(1+X)$ and Galois conjugacy. Thus ideal and norm data may both miss changes in a signed sum. Any use of Step 24 must control actual conjugate sizes or their coefficient support.
+% pass 26
+\clearpage
+\head{VI. Independent tests for arbitrary rank}
+\step{Euler data for any rational curve}
+Let $S(u)$ be the sum for $\log L(E,1)$ restricted to prime powers through $e^u$ including bad factors. Put $T_j^0=\int_0^{6j} S(u)e^{-u}u^j\,du/j!$. As germs,
+\[
+ \sum_{j\ge0}g_jw^j=\exp\Big((1-w)\sum_{j\ge0}T_j^0w^j\Big)
+       = L(E,2-w)\exp((1-w)A(w)).
+\]
+The discarded integral for $j\ge1$ is $O((6/e^2)^j)$ by the Hasse bound and exponential decay. Thus $A$ is regular through $|w|\le6/5$ and the last factor is one at $w=1$. Explicitly $S(u)=\sum_{p^a\le e^u}\sum_i\alpha_{p,i}^a/(a p^a)$ for the local reciprocal roots. Coefficients require just $g_0=1$ and $jg_j=\sum_{i=1}^j i(T_i^0-T_{i-1}^0)g_{j-i}$.
+% pass 27
+\step{Finding the analytic order}
+Set $D_{n,k}=(-1)^k\sum_{j=k}^n\binom jk g_j$. Let $k_n$ be the first $0\le k\le n$ with $|D_{n,k}|>(9/10)^n$, default zero. For fixed $k$ the error is $O_{E,k}((n+1)^k(5/6)^n)$. Thus $k_n=r_0$ eventually and $D_{n,k_n}\to L^{(r_0)}(E,1)/r_0!$. A rescaling in the general review, section 4, reduces Euler input to $O(n^9)$ indices.
+% pass 28
+\step{Rational rank and regulator}
+Count rational points including the origin of abscissa height at most $V$ by $Q(V)$, using multiplicative height. Lattice volume makes the nearest integer $r_n$ to $\log_2(Q(n^4)/Q(n))$ eventually the rank $r$. Among $r_n$-tuples through $n$, the minimum approximate Gram determinant above $2^{-n}$ tends to $R$ (default one). See the general note, section 5.2, for the uniform error and the rank-zero convention. In fact $4^{-n}h_x^{\rm naive}([2^n]P)$ approximates the logarithmic canonical abscissa height to $O_E(4^{-n})$. For fixed positive rank the determinant error is $O_E((1+\log n)^{r-1}4^{-n})$. Each positive true determinant is an integer square times $R$, and a basis eventually occurs.
+% pass 29
+\step{One Selmer order}
+For the largest factorial $m\le n$, put $s'_n=\#\Sel_m/(m^{r_n}\#E(\Q)[m])$. With torsion order $t$, full period $\Omega$, Tamagawa product $C_{\rm fin}$ and approximant $R_n$ from Step 28, form
+\[
+ Z_n=\mathbf1_{r_n=k_n}\frac{t^2 D_{n,k_n}}{\Omega C_{\rm fin} R_n s'_n}.
+\]
+Eventually $s'_n=\#\Sha[m]$. The limit is zero for unequal ranks or infinite group, and the full BSD ratio otherwise. Proving $Z_n\to1$ remains open.
+% pass 30
+\step{Priorities}
+Prove nonvanishing in Step 9 at every remaining prime with an invertible pair. Independently force order four in Step 27 and compare the signed sum in Step 23 with the regulator. Lean checks 99 new statements, including conditional implications. The arithmetic and analytic proofs require further verification.
+\end{document}
