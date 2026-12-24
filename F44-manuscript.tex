@@ -1,0 +1,207 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F46}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F44}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 24 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F44. A two-prime minimum and an interpolation bound},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH SUPPLEMENT \quad / \quad 24 DECEMBER 2026}\par
+{\LARGE\bfseries A two-prime minimum and an interpolation bound\par}
+\medskip
+\textbf{Partial result.} On the marked inputs two inert primes suffice to attain the minimum valuation. Its equality with four and the absolute leading formula remain open. Odd lists cannot work.
+
+\smallskip
+\head{I. A sign correction and a second lift}
+% pass 1
+\step{The marked input}
+Let $E:y^2=x^3-7585x$, $K=\Q(i)$ and $p\ge2543$ prime. Write $D=\Sel_p(E/\Q)$ and $s=\dim D=4+\dim\Sha(E/\Q)[p]$. At $m$ distinct good inert rational primes $\ell_j$ away from $102p$ with $v_p(\ell_j+1)=1$, choose nontrivial order-$p$ residue characters. Write $\chi$ for their product on principal ideals and
+\[
+ v=v_p\left(\prod_{a=1}^{p-1}\frac{L(1,\bar\psi\chi^a)}{\Omega_0}\right),\qquad v_p(0)=+\infty ,
+\]
+with the CM character and primitive period of F43. Every such $v$ is at least $s$.
+% pass 2
+\step{Correction to F43 Steps 12--15}
+At an inert prime the additive Gauss sum is $\ell$. The imaginary line contributes $\ell-1$, the remaining lines together contribute one. The conductor factor at $\ell$ is $-1$. Poisson summation therefore gives sign $(-1)^m$ for every factor (two-prime note, Section 2). One and three primes force zero, including the full character sum. The F43 minimum implies that $s$ is even.
+% pass 3
+\step{A common strict space}
+Write $t$ for the row rank on $D$. Suppose $t=m$. With rational strict kernel $U$, the strict space over $K$ is $W=U\oplus iU$. For $V=E[p]$ and an additive character $\lambda$, use the extension
+\[
+ g(u,v)=(gu+\lambda(g)gv,gv)\quad\text{on }V\oplus V.
+\]
+For full character support this is the second kernel on the trace variety for $\eta=\sigma-1$.
+% pass 4
+\step{Correcting local lifts}
+Use the kernel of projection at the selected places and the ordinary unramified or flat conditions elsewhere. Subtract one global ordinary class to remove the ordinary parts of all unwanted lifts. This works since $t=m$ and the two Kummer conditions are complementary.
+% pass 5
+\step{An alternating form}
+The finite-module Cassels--Tate pairing gives a symmetric form $H_\lambda$ on $W$, linear in $\lambda$ and negated by conjugation. Hence $b_\lambda(x,y)=H_\lambda(x,iy)$ on $U$ is alternating. Its nullity $\nu$ gives $\dim\ker H_\lambda=2\nu$.
+
+\clearpage
+\head{II. Prescribing the obstruction}
+% pass 6
+\step{The valuation detects the radical}
+For $t=m$ and full support,
+\[
+ v\ge s+\nu,\qquad v=s\ \Longleftrightarrow\ \nu=0 .
+\]
+Indeed the second obstruction kernel has order $p^{2(s-m)+2\nu}$ on nonvanishing. Conversely zero radical kills the image of second lifts, including all rational Kummer classes. The auxiliary primary group is then killed by $\eta$, and rational Selmer vanishes. Apply the auxiliary CM converse before using the rank-zero formula.
+% pass 7
+\step{A commutator with one prescribed entry}
+Choose normalized rational Selmer cocycles $x_j$ for a basis. Write $e$ for the Weil pairing. Over $K$ the products $e(x_j\cup i x_k)$ are locally zero in cohomology and hence have primitives $r_{jk}$. On the kernel of the residual representation,
+\[
+ r_{jk}([u,v])=e(x_j(v),i x_k(u))-e(x_j(u),i x_k(v)).
+\]
+The joint cocycle image is $V^s$ by irreducibility, scalar endomorphisms and restriction. Support the two vectors at $j,k$ alone to vary one entry freely.
+% pass 8
+\step{Independent control of the rows and forms}
+Prescribe the ordinary rows by lifting conjugation. On multiplying this lift by a commutator the square acquires twice its primitive value, with the row and the fixed abelian data unchanged. The added term survives since $p$ is odd. Local duality then gives arbitrary alternating forms in each character direction on the strict kernel. This construction uses the whole Selmer group.
+% pass 9
+\step{The minimum at two primes}
+For each even $2\le m\le s$, prescribe full row rank, a nonsingular alternating form in one direction and zero forms in the others. Every full-support character now succeeds at the true minimum. In particular
+\[
+ \boxed{\min_{|S|=2}\ \max_{\chi}v(S,\chi)
+       =\min_{|S|=2,\chi}v(S,\chi)=s.}
+\]
+This does not put an upper bound of four on $s$.
+% pass 10
+\step{Two slopes replace three}
+When $s=4$ and $t=2$ the form has one entry $a+by$. Unless it is identically zero at most one slope fails. Thus $y=1,-1$ suffice for detecting any fourth-order success at a fixed pair. All slopes fail for $s>4$ or $t<2$.
+
+\clearpage
+\head{III. Unequal orders and the two missing directions}
+% pass 11
+\step{Primitive layers}
+Allow $a_j\ge1$ with $p^{a_j}\mid\ell_j+1$, and take characters of those exact orders. Write $n=\max a_j$, $w=\sum_j p^{n-a_j}$. Use only the unit powers modulo $p^n$ in the product of Step 1. The trace kernel for the top degree-$p$ step has $p^{n-a_j}$ local blocks at $\ell_j$. Each contributes $p^2$ to the component order. Thus for a nonzero product
+\[
+ 2v=2w+h,\qquad h=v_p\#\Sha(A/K),\qquad v\ge w+s-t .
+\]
+Here $A$ is the primitive trace kernel.
+% pass 12
+\step{Only the deepest directions act}
+In the last two augmentation powers the action remembers only the exponents modulo $p$. Thus when $t=m$ the equality $v=w+s-m$ is tested by the form with zero coefficients at the shallower places. They remain among the strict conditions. At equal depths, valuations agree after truncation at $p-1$ for compatible characters.
+% pass 13
+\step{An endpoint of the quadratic}
+Write $M_{ij}=\sum_x\bar u_x X_1^i X_2^j$ with the torsion values and reduced exponents of F43. For a pair of orders $p^2,p$ the two leading differences cost one and $p$. Through degree $p+3$ only the first power in the second variable contributes. The lower moments vanish and
+\[
+              v=p+3\quad\Longleftrightarrow\quad M_{31}\ne0.
+\]
+Reversing depths extracts $M_{13}$.
+% pass 14
+\step{An exact discriminant identity}
+If $p^2$ divides both successors, $Q(X,Y)=4M_{31}X^2+6M_{22}XY+4M_{13}Y^2$ shares all projective zeros with the linear obstruction at $s=4,t=2$. Both axes are now included. Otherwise $Q=0$. Descent to the prime field after common normalization and factorization give
+\[
+                     \boxed{9M_{22}^2=16M_{31}M_{13}} .
+\]
+% pass 15
+\step{One fixed auxiliary prime}
+Fix any admissible prime with a nonzero point row. Vary only the other prime with depth at least two. Its alternating form on the single strict hyperplane can have any prescribed radical line there. Restriction to the second hyperplane is nonsingular exactly when it misses that line. Hence for this fixed prime some $M_{31}\ne0$ if and only if $s=4$.
+
+\clearpage
+\head{IV. What two tests recover}
+% pass 16
+\step{Distribution at fixed p}
+Take an ordered pair of distinct inert primes as in Step 1, uniformly up to a common cutoff tending to infinity at fixed $p$. Choose independent uniform nontrivial character generators. The rows have full rank with probability $R=(1-p^{-s})(1-p^{1-s})$. Given these rows of full rank, the two obstruction forms are independently uniform. The local contributions at the finitely many exceptional places translate the uniform distribution (pairing review, Section 3).
+% pass 17
+\step{A summable error for the true minimum}
+Let $T_p$ be the smaller valuation at slopes $\pm1$. Addition and subtraction give an invertible change of the two forms. Set $A=\prod_{j=1}^{(s-2)/2}(1-p^{1-2j})$. The alternating matrix count yields
+\[
+ \Pr(T_p=s)=R\{1-(1-A)^2\}\ge1-5p^{-2}.
+\]
+Only the conditional failure is squared. The bound is for recovery of $s$, whatever its value.
+% pass 18
+\step{The actual fourth-order event}
+When $s=4$, a fourth-order success has density $(1-p^{-4})(1-p^{-3})(1-p^{-2})$. Otherwise its density is zero. In the first case the failure probability is at most $1/(p(p-1))$.
+% pass 19
+\step{Separate finite tests}
+Here $q\equiv1\bmod p$ and $m_4=4(a_q-2)\det H_q\ne0$ modulo $p$. These are the earlier tests.
+\begin{center}\small
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+$2543$&$5087$&$0$&$2477$&$644$&$2657$&$37199$&$0$&$871$&$2216$\\
+$2549$&$5099$&$0$&$506$&$574$&$2659$&$26591$&$0$&$1388$&$1156$\\
+$2551$&$15307$&$0$&$1551$&$125$&$2663$&$31957$&$348$&$1090$&$528$\\
+$2557$&$46027$&$0$&$1755$&$2018$&$2671$&$26711$&$0$&$1435$&$1490$\\
+$2579$&$30949$&$350$&$2045$&$1278$&$2677$&$10709$&$-206$&$977$&$1791$\\
+$2591$&$46639$&$0$&$1180$&$1148$&$2683$&$10733$&$124$&$1701$&$2648$\\
+$2593$&$15559$&$0$&$1044$&$1166$&$2687$&$37619$&$0$&$780$&$1246$\\
+$2609$&$20873$&$-134$&$1738$&$1426$&$2689$&$26891$&$0$&$2112$&$2425$\\
+$2617$&$26171$&$0$&$2062$&$1705$&$2693$&$5387$&$0$&$844$&$1241$\\
+$2621$&$15727$&$0$&$2065$&$1380$&$2699$&$5399$&$0$&$2609$&$686$\\
+$2633$&$94789$&$610$&$2420$&$1573$&$2707$&$43313$&$-416$&$2565$&$2121$\\
+$2647$&$10589$&$-116$&$238$&$908$&$2711$&$16267$&$0$&$1473$&$2188$\\
+\bottomrule\end{tabular}
+\end{center}
+% pass 20
+\step{Updated cutoff}
+The 224 primes from 1021 through 2711 and earlier exclusions give $n=\#\Sha\ge2713^2$ for a finite nontrivial group. At order four $(W/n)^2<1.85\cdot10^{-14}$ in F41. The smaller sufficient threshold for $\liminf J$ is still unproved.
+
+\clearpage
+\head{V. A single real inequality for all ranks}
+% pass 21
+\step{The interpolation problem}
+For a rational elliptic curve let $F(z)=A_0^z\Gamma(1+z)L(E,1+z)$, $A_0=\sqrt N/(2\pi)$, with sign $(-1)^\delta$. Assume algebraic rank $r=2k+\delta$ and a full basis. Form
+\[
+ H(w)=F(\sqrt w)/(\sqrt w)^\delta,\quad
+ \Lambda=\Omega C_{\rm fin}R/\#E(\Q)_{\rm tors}^2,\quad
+ P_m(w)=\Lambda S_m w^k,\quad S_m=\#\Sha[m!].
+\]
+Here $R$ is the regulator. Use $m\ge2$ equally spaced nodes $x_i$ from $9/25$ to $4/9$. The samples are in the absolutely convergent Euler region.
+% pass 22
+\step{Minimum squared norm}
+In the space of real power series with square summable coefficients, prescribe the coefficients through degree $k$ from $P_m$ and the sample values from $H$. Orthogonal projection onto the evaluation kernels gives the minimum
+\[
+ \mathcal E_m=(\Lambda S_m)^2+v^{\mathsf T}K^{-1}v,\qquad
+ K_{ij}=(1-x_ix_j)^{-1},\quad v_i=\frac{H(x_i)-P_m(x_i)}{x_i^{k+1}} .
+\]
+The kernels are independent by the Vandermonde determinant.
+% pass 23
+\step{Simultaneous zeros}
+Let $B_m(w)=\prod_i(x_i-w)/(1-x_i w)$, $b_m=B_m(0)$. Reflected pairs give $(2/5)^m\le b_m\le(181/450)^m$. A correction vanishing at every node is divisible by $B_m$ without change of norm. Thus $|\sqrt{\mathcal E_m}-\|[(P_m-H)/B_m]_{\le k}\||\le\|H\|$.
+% pass 24
+\step{A one-sided growth condition}
+Under full BSD the actual series is eventually admissible. Otherwise a first mismatched coefficient has magnitude bounded below by some $\eta>0$ eventually, since the arithmetic orders increase to a finite integer or diverge. All earlier discrepancies vanish. Therefore
+\[
+ \sqrt{\mathcal E_m}\ge\eta/b_m-\|H\| .
+\]
+It suffices to prove $\liminf b_m\sqrt{\mathcal E_m}=0$. This is an unproved arithmetic bound.
+% pass 25
+\step{A fixed set of twists}
+Within a finite list at fixed conductor and sign, use a distinct good prime to separate each rival by a weighted twist first moment. The limiting matrix is diagonal with nonzero entries. One sufficiently large finite scale suffices for analytic identification on the stated twist inputs. The arithmetic formula still requires Step 24.
+
+\clearpage
+\head{VI. The marked comparison and the remaining gap}
+% pass 26
+\step{Specialization to the marked curve}
+Now put $G(w)=F(\sqrt w)/w$, $c_j=[z^j]F$, $\Lambda=4\Omega R$ and prescribe $(0,\Lambda S)$ at degrees zero and one for a positive integer $S$. Write $U_m(S)=b_m\sqrt{\mathcal E_m(S)}$ and $D_m=\sum_i(1/x_i-x_i)$. Since $B_m'(0)=-b_mD_m$,
+\[
+ \left|U_m(S)-\sqrt{c_2^2+(c_4-\Lambda S+D_m c_2)^2}\right|
+ \le91000 b_m .
+\]
+The marked data give $\|G\|<91000$ and $0<D_m<3m$.
+% pass 27
+\step{What the finite precision decides}
+For every $8\le m\le3013$ the bound $\mathcal E_m(S)\le10^{10}$ holds exactly for $S=1$. At one the correction norm is at most $(2+3m)10^{-1203}(5/2)^m<1$. At any larger integer the second component exceeds 245 in magnitude, impossible under the bound since $200000(181/450)^8<244$. For $S_m=\prod_{p\le m}\#\Sha[p]$ we have actual acceptance through 2712 on the finite inputs.
+% pass 28
+\step{A weaker tolerance for rank and support}
+Let $n=\lfloor3m/2\rfloor$. Cofinal pairs with $U_m(S_m),U_n(S_n)\le245$ would force $c_2=0$. Otherwise $S_m/m$ and $S_n/n$ tend to the same nonzero limit, so the integer $S_n/S_m$ tends to $3/2$. Trivial support would follow from Step 26 and $\Lambda>246$. Exact real equality would still require a sharper estimate.
+% pass 29
+\step{Combining different primes}
+Draw pairs independently for $2713\le p\le m$, taking the auxiliary limit first. The chance of recovering all true dimensions exceeds $1-5/2712$. The probability $G_m$ of all fourth-order successes is either zero or greater than $0.99963$. A single hidden obstruction forces the zero branch.
+% pass 30
+\step{A joint target}
+The marked formula is equivalent on these inputs to
+\[
+ \limsup_m G_m\,\mathbf1_{\{U_m(1)\le1/m\}}>0 .
+\]
+The finite score equals one for $20\le m\le2712$. Proving the displayed lower bound remains open, as does the general inequality in Step 24.
+\end{document}

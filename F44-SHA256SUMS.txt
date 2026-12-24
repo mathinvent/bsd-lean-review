@@ -1,0 +1,3 @@
+cdcc88c0a8d3994f889eeeac715965ffb02f11acdc559c8af6a736ed5ec4433b  BSD-F44-Checkpoint.zip
+920466c8f0afd5e73c442acb905bfa52ed4248be3eacb23f074ab5042d33abc2  BSD-F44-Overleaf.zip
+665e7ace8514d77dfbb779c7c29b1d0a222c82c5ace0d0ae6b94a0e1d069eb4b  BSD-F44-Validation.pdf
