@@ -1,0 +1,3 @@
+'F49.blockedMass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F49.massFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F49.onePeriod' depends on axioms: [propext, Classical.choice, Quot.sound]

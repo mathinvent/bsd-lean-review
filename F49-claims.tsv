@@ -1,0 +1,23 @@
+Step	Topic	Inputs	Scope	Lean coverage within the step	Record	Remaining test or next implication
+1	The comparison	Kummer	Kummer input, exact normalization	–	records/universal49.md §1	Identify invisible growth
+2	The missing directions	1, Mordell-Weil, Cassels-Tate	Classical pairing and Kummer inputs	–	records/universal49.md §2	Read deeper layers
+3	Multiplying two observed sizes	1,2, actual pairing	Proved on classical inputs	double	checks/layers49.log	Use first count before selecting depth
+4	Rejecting impossible orders	2	Proved via first dimension	–	checks/layers49.log	Optimize worst exponent
+5	Sharp depth for the specified first layer	2,3,4	Sharp sufficiency, model necessity next	cut, sharp, depth	checks/layers49.log	Prove lower bound and adaptive test
+6	An indistinguishable pair	2,5	Proved sharpness in model	–	checks/layers49.log	Determine all intermediate increments
+7	A mixed pairing	2,3	Derived from alternating plane decomposition	mixed	records/universal49.md §2	Classify all compatible continuations
+8	All possible tails	4,7	Proved abstract adaptive stopping rule	monoCut, plateau	checks/layers49.py	Avoid using pairing values if one can descend farther
+9	Only sizes available	4,6	Proved model cost	cut reused	records/universal49.md	Globalize without assuming order
+10	From local order to the full group	1,5,9, F48 box if used	Conditional on F48 for the box only	–	history/F48.tex Steps 1–10	Remove choice of basis and the large preliminary search
+11	A scale independent of the prime cutoff	F47 Gaussian estimate	F47 comparison, fixed E	–	records/universal49.md §3	Extract rank and leading candidate separately
+12	Reading rank	11	Proved from Step 11	–	referee/mask-review.md	Avoid a growing error when n is large
+13	A single analytic value	1,11,12, modularity	Proved on analytic and height inputs	–	referee/mask-review.md	Test arithmetic independently of analytic truncation
+14	A fixed gap in the fraction passing	1,12,13	Eventual classification only	–	records/universal49.md §§4–5	Control balanced levels and exact limiting incidence
+15	A quantified alternative	13,14, balanced family	Proved criterion, open input	count (power comparison only)	referee/mask-review.md	Separate the analytic approximation from exactness
+16	Recovery from higher moments	F42 Euler and Fricke estimates	Paper result on analytic inputs	dominance (one constant)	records/analytic49.md §§1–4 and referee/analytic-review.md	Use unrounded error budget
+17	A tighter use of the numerical evidence	16, F18 rank, F46 enclosures, F48 support	Conditional on F46 budgets and the stated finite support inputs	scale, end2, end4, boundary, backward	checks/precision49.log and history/precision46.md	Force exactness by an independent small relation
+18	What a nonzero residual would require	17, extra annihilating relations or algebraicity	Proved implication only	separate (last implication)	records/analytic49.md §5 and checks/precision49.log	Separate the obstruction calculation from the real residual
+19	A conditional trace bound	F44 nonzero sectors, F48 ideals, toric inputs	Conditional on F48 and toric hypotheses	traceCost (last inequality)	referee/toric-review.md	Compute arrays by the separate tame route
+20	The next 32 primes	F38-F48 transfer only for arithmetic use	Finite data proved, application conditional	32 at and 32 ratio theorems, support	checks/finite.log, formal/total.log, records/finite49.md	Independent uniform marked bound or an actual nonzero mixed residue for every p
+VII	Capped average, deletion and order gap	1,2,20, marked rank	Written proof conditional on support for threshold	blockedMass, massFloor, onePeriod (finite inequalities only)	referee/final-reader.md	Prove the average bound independently
+Target	Full BSD	All necessary arithmetic and analytic assertions	OPEN	None	records/progress.md	Uniform arithmetic bound and exact coefficient equality

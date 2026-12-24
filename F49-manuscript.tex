@@ -1,0 +1,194 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F49}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F49}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 24 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F49. Paired descent and the full leading term},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom\pdfbookmark[0]{F49. Paired descent}{start}
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH NOTES \quad / \quad 24 DECEMBER 2026}\par
+{\LARGE\bfseries Paired descent and the full leading term\par}
+\medskip
+\textbf{Partial result.} The first Selmer dimension and a restricted pairing yield a sharp depth bound in the paired group model. A separate comparison detects even one defective prime in at least half of a balanced family. The necessary uniform estimates and the exact marked leading term remain open.
+\smallskip\head{I. What the first layer determines}
+\step{The comparison}
+For $E/\Q$ let $G=\Sha(E/\Q)$, $r=\mathrm{rank}\,E(\Q)$, $\tau=\#E(\Q)_{\rm tors}$, and $R$ the regulator for the full abscissa height. Use the full real N\'eron period $\Omega$ and finite Tamagawa product $C$. Write
+\[
+ A=\sqrt{N_E}/(2\pi),\qquad F(z)=A^z\Gamma(1+z)L(E,1+z)=\sum c_i z^i,\quad
+ \Lambda=\Omega CR/\tau^2 .
+\]
+The goal is finite $G$, all $c_i=0$ for $i<r$, and $c_r=\Lambda\#G$. Put $S_n=\#G[n]$ and $D_n=\#\Sel_n(E)/\#E(\Q)[n]$. Kummer gives $D_n=n^r S_n$ since the free part contributes $n^r$ and the torsion quotient has size $\#E(\Q)[n]$.
+\step{The missing directions}
+Fix a prime $p$ and a known subgroup rank $s\le r$. Put $B_j=v_p(D_{p^j})-sj$. Write $G_p$ for the primary group. Finite $G[p]$ implies that $G_p$ is a sum of $d$ divisible copies of $\Q_p/\Z_p$ and a finite group. Indeed unbounded orders yield a compatible chain by finite branching. Split off the resulting divisible subgroup and induct on the dimension of $G[p]$. Bounded exponent gives finiteness directly. The finite remainder has a perfect alternating Cassels--Tate pairing, so splits into planes of exponents $u_i\ge1$ by pairing a maximal order element with a dual generator. Thus
+\[
+ B_j=j(r-s+d)+2\sum_i\min(j,u_i).
+\]
+\step{Multiplying two observed sizes}
+Pull back the pairing to $\Sel_{p^t}$. Let $I_t$ be the base-$p$ logarithm of the order modulo the radical. A plane of exponent $u$ contributes $2(2\min(t,u)-\min(2t,u))$ to $I_t$. In determinant coordinates the restricted form has multiplier $p^{2\max(u-t,0)-u}$ modulo one. The free and divisible terms contribute zero. Consequently
+\[
+ B_{2t}=2B_t-I_t,\qquad
+ D_{p^{2t}}=\frac{\#\Sel_{p^t}\,\#\mathrm{rad}_t}{(\#E(\Q)[p^t])^2}.
+\]
+Both Selmer factors contain the rational Kummer kernel. The formula assumes access to the actual pairing.
+\step{Rejecting impossible orders}
+For target $r=s$ and $\#G_p=p^{2e}$, reject odd $B_1$ or $B_1>2e$. If $B_1=0$ the target holds exactly for $e=0$. Otherwise set $w=B_1/2$. Append $(r-s+d)/2$ infinite entries to the finite list $u_i$. This gives $w$ entries with $B_j/2=\sum_i\min(j,u_i)$. No parity conjecture enters.
+\step{Sharp depth for the specified first layer}
+For $1\le w\le e$ put
+\[
+ L=e-w+1,\qquad t=\lfloor L/2\rfloor+1 .
+\]
+Then the target holds exactly when $2B_t-I_t=2e$. Any entry at least $2t$ would cost $2t+w-1>e$ in the half sum. Conversely on success of the target no entry exceeds $L$.
+\newpage
+\head{II. Sharpness and earlier stopping}
+\step{An indistinguishable pair}
+At any smaller positive depth $h$, compare $w-1$ unit planes plus a last plane of exponent $L$ with the same list ending at $L+1$. Both last restrictions are zero since $2h\le L$. All lower groups, transition maps and mixed restrictions agree, as seen in compatible bases $p^{u-j}$ at depth $j$. Only the first model has the target order. This proves worst-case necessity in the abstract paired model. Realization of these examples by curves is not assumed.
+\step{A mixed pairing}
+For $j,k\le t$ let $I_{j,k}$ be the log size of the left image against the other group. One plane contributes $2\max(0,\min(j,u)+\min(k,u)-u)$. Therefore
+\[
+ B_{j+k}=B_j+B_k-I_{j,k}.
+\]
+This computes the entire sequence through $2t$, using zero for $B_0$. For $j=0$ the left image is trivial. The equal-depth relation also follows by counting the fibres of multiplication by $p^t$ on $G[p^{2t}]$, whose image is the downstairs radical.
+\step{All possible tails}
+After Step 4 let $C_j=B_j/2$, $a_j=C_j-C_{j-1}$. This counts entries at least $j$. If $a_{2t}=0$, all lengths are known and $C_{2t}$ is the final half length. If it is positive, every integral total at least $C_{2t}$ is possible in the model. End all surviving planes at $2t$ and put the entire surplus into one. An infinite tail is also possible. None of these changes alters the paired observations through $t$.
+\step{Only sizes available}
+After the first layer check use just $B_{L+1}=2e$ instead. The same lower bound, now $L+1+w-1=e+1$, eliminates an invisible tail. The two lists in Step 6 have identical sizes through $L$. For $e=5,w=4$ the sharp size depth is 3, and the sharp paired depth is 2. F48 used depth 11. When $e=0$ the required test is still $D_p=p^s$.
+\step{From local order to the full group}
+Given a certified full basis, set $s=r$. For a proposed positive square $b$ use $e=v_p(b)/2$ at each prime. Success gives $G$ finite of order $b$ by primary decomposition of a torsion group. Conversely the full order gives every local test. Without a basis one may use the F48 generator box and retain its analytic tests. Then one successful local test forces $r=s$, and the real equality bounds the subgroup regulator before concluding saturation. No trial at finitely many primes can exclude a plane at an untried prime in this model.
+\newpage
+\head{III. One height sum shared by every descent level}
+\step{A scale independent of the prime cutoff}
+For $k\ge3$ take $B=k^4$, $J=8\lceil\log_2(k+1)\rceil$. With $h$ the multiplicative naive abscissa height, $h(O)=1$, form
+\[
+ T=2^{-2J}\sum_{h(P)\le 2^{BJ}}\lfloor 2^{2J}h(P)^{-1/B}\rfloor .
+\]
+The F47 Gaussian estimate gives $T^2=\tau^2(\pi B)^r R^{-1}(1+O_E(k^{-4}))$. Indeed canonical height replacement costs $O_E(B^{-1})$, the dual lattice tail decays exponentially in $B$, the omitted weight is at most $2^{-J/2}$ times the sum at scale $2B$, and flooring costs relative $2^{-J}$. No basis enters the sum.
+\step{Reading rank}
+Choose $s_k\in\Z_{\ge0}$ by $B^{2s_k-1}\le T^4<B^{2s_k+1}$. This is unique since $T\ge1$. The quotient $T^4/B^{2r}$ tends to $(\tau^2\pi^r/R)^2>0$. Hence $s_k=r$ eventually, with no assertion of a known first index. All levels can use this same exponent.
+\step{A single analytic value}
+Choose rational $Z$ within $k^{-4}$ of $T^2 F(1/(\pi B))/(\Omega C)$. For $a=\ord_0 F$ and $W=c_a/\Lambda$,
+\[
+ Z=W(\pi B)^{r-a}(1+O_E(k^{-4}))+O(k^{-4}).
+\]
+Require an integer $1\le b\le k$ with $|Z-b|\le1/k$. If $r<a$, $Z$ tends to zero. If $r>a$, its magnitude eventually exceeds $2k$. Thus this test eventually passes exactly on the branch $r=a$ with $W$ a positive integer, then $b=W$. This is a limiting assertion. One pass cannot certify integrality.
+\step{A fixed gap in the fraction passing}
+Take a nonempty finite list of subsets of primes up to $Y$, each prime in exactly half the rows. For row $U$ put $n_U=\prod_{p\in U}p^{\lfloor\log_pY\rfloor}$. Fail every row if Step 13 fails. Otherwise test
+\[
+ D_{n_U}=n_U^{s_k}\prod_{p\in U}p^{v_p(b)} .
+\]
+Once $Y\ge b^2$ each included depth exceeds $v_p(b)$. At the correct rank the kernel has the proposed primary size only if that whole primary part has this size. Otherwise an element of order $p^{v_p(b)+1}$ would already be visible. Thus one bad prime eventually costs half the rows or more.
+\newpage
+\head{IV. How small can the descent levels be?}
+\step{A quantified alternative}
+Write $P(Y,k)$ for the passing fraction. Steps 11--14 imply, independently as both parameters tend to infinity,
+\[
+ \boxed{\quad\text{Full BSD for } E\quad\Longleftrightarrow\quad
+              \limsup P(Y,k)>1/2 .\quad}
+\]
+In the forward direction every row eventually passes. Conversely, Step 13 must eventually succeed. Every fixed defective prime would prevent the strict inequality. Hence the primary orders are exactly those of $b$ and torsion gives $\#G=b$.
+
+Let $M$ be the product of the prime powers through $Y$ used in Step 14. Give each block its logarithm as weight. The mean row weight is $\frac12\log M$. For large $Y$ use all patterns on the first $m$ primes ($m\ge1$), with total weight there at most $\frac12\log M$. For each complementary pair assign each remaining block to the lighter row. The difference changes from $d$ to $|d-x|$ at weight $x$. Thus it ends at most the largest weight, at most $\log Y$, because the remaining mass covers the initial difference. All row levels lie between $\sqrt{M/Y}$ and $\sqrt{MY}$. Let $m$ grow unboundedly, for example by taking the longest permissible prefix. Each fixed prefix costs $O(\log Y)$ while $\log M/\log Y$ tends to infinity by considering arbitrarily many fixed primes. If Step 13 succeeds eventually, the limiting passing fraction is $2^{-D}$ with $D$ the number of defective primes, zero for infinitely many. Indeed any fixed set of $j$ defects eventually eliminates all but $2^{-j}$ of the rows. For finite $D$ this becomes equality. The independent lower bound on $P$ remains open.
+\step{Recovery from higher moments}
+The analytic note gives an independent approximation. For $x=e^t/A$ put $h_N(t)=x\sum_{j\le N}a_j e^{-jx}$ with $a_j$ the Fourier coefficients. For $m\ge1$ define
+\[
+ D(u)=\frac{(2-2\cos u)^m}{\binom{2m}{m}},\quad
+ E(y)=\prod_{\ell=1}^m(1+y/\ell^2)=\sum e_i y^i .
+\]
+Writing $J_j$ for $j$ integrations of $D$ based at zero, use
+$K_d=\sum_{i\le d/2}e_i J_{d-2i}$. The Laplace transform satisfies $s\mathcal L D(s)=1/E(s^2)$. Indeed the numerator over this denominator is constant by decay at infinity, and the value at zero is one. Thus the polynomial part of $K_d$ is exactly $u^d/d!$. Its other terms are harmonics.
+
+For $n\ge256$, $A\le7000$, $N=6\lceil A\rceil n$ and $L=48mn\lceil\log_2(mn)\rceil+(m\bmod 2)$ replace $D$ by its Taylor polynomial through degree $2L$ to get $P_d$ in place of $K_d$. For $d<2m$ of the root-number parity,
+\[
+ \left|2\int_0^\infty h_N(t)P_d(nt)\,dt-n^d c_d\right|
+ <4^{-n}\max(1,n^{d-4})/32 .
+\]
+The polynomial is nonnegative on $[0,\infty)$ with no terms below degree $2m$. The proof in \texttt{analytic49.md} bounds the shifted Fourier integral, Euler tail and both parts of the polynomial remainder. Positivity of the polynomial alone gives no sign for the integral.
+\newpage
+\head{V. Exactness on the marked curve}
+\step{A tighter use of the numerical evidence}
+On $y^2=x^3-7585x$ use the inherited basis of rank four, $\Lambda=4\Omega R>246$, even sign and $c_0=0$. Set $Q=2^{6400}$ and $H=10^{32}+10^{28}$. F46's individual error bounds give
+\[
+ \max(|2c_2|,|24(c_4-\Lambda)|)
+ < (10^{32}+10^{15}+10^{12})/Q+3\cdot10^{-1900}
+ < H/Q<10^{-1894}.
+\]
+The three integer terms cover rounding, period and heights, and observed residuals. The last allowance covers discretization and both tails. This tightens the reported decimal bound without new quadrature. Fix $m\ge3$. For $d=2,4$ test the absolute residuals of Step 16 against $4^{-n}$ after subtracting zero and $n^4\Lambda S_{n!}$ respectively, with additional absolute rounding at most $4^{-n}/32$. The combined allowance is $4^{-n}/16$. For $S_{n!}=1$ a sufficient condition is
+\[
+ 16\cdot4^n n^d H < 15\,d!\,Q .
+\]
+This holds for both degrees through $n=3125$ starting at 256, and fails as a sufficient bound at 3126 for degree four. No actual failure there follows. A pass forces $S_{n!}=1$ and every earlier pass since the scaled true errors contract backwards by at least four. The endpoints use the F48 arithmetic inputs.
+\step{What a nonzero residual would require}
+Let $u=c_2/\Lambda$, $v=(c_4-\Lambda)/\Lambda$ and $\rho=\max(|u|,|v|)<10^{-1894}/492$. Suppose two nonzero integer polynomials vanish at $(u,v)$, with product of coefficient heights at most $10^{1895}$ and nonsingular Jacobian at the origin. Their constant terms vanish since the nonconstant parts have magnitude at most $3H_i\rho<1$ for each height $H_i$. The tails from degree two are at most $4H_i\rho^2$ by geometric summation. Cramer's rule gives $\rho\le8H_1H_2\rho^2$, hence $\rho=0$.
+
+Also $u^2+v^2<10^{-3793}$. If nonzero algebraic, its multiplicative Mahler measure exceeds $10^{3793}$ by the nonzero constant term of the primitive minimal polynomial. No such algebraicity, height bound or pair of relations is known here.
+\newpage
+\head{VI. Two distinct arithmetic calculations}
+\step{A conditional trace bound}
+Under the F48 ideal and nonzero-sector hypotheses and the extra toric identifications in \texttt{arithmetic49.md}, the auxiliary value $Y$ is $Z^2$ in the real cyclotomic integers. This uses a common period scalar in two disjoint cyclotomic fields, then the parity of every ideal valuation. For $0\ne W=Zf$ integral with $f$ integral over $p$, set $d=v_{1-\zeta_p}(W)$. Then
+\[
+ \operatorname{Tr}_{\Q(\zeta_p)/\Q}(W\overline W)\ge\max(p-1,2pd).
+\]
+For $0<d<p-1$, take a zero-sum integral representative. The positive and negative multisets of its indices agree in power sums through degree $d-1$ modulo $p$. Newton's identities force each to have size at least $d$, since their supports are disjoint. The trace is $p$ times the squared coefficient norm. Larger $d$ reduce by dividing out powers of $p$ as in the note. This supplies no uniform small filter.
+\step{The next 32 primes}
+For each listed $p$ the F48 tame computation at $q\equiv1\bmod p$ gives $m_0=\cdots=m_3=0$ and $m_4=4(a_q-2)\det H_q\ne0\bmod p$.
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr@{\quad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+3833&229981&132&1353&2354&3947&55259&0&2065&1222\\
+3847&61553&496&1612&507&3967&39671&0&97&3459\\
+3851&7703&0&1091&345&3989&47869&100&828&3869\\
+3853&15413&46&1986&1894&4001&24007&0&1113&361\\
+3863&7727&0&2219&2137&4003&24019&0&1607&2301\\
+3877&108557&602&2957&3812&4007&24043&0&1465&3323\\
+3881&46573&294&2123&364&4013&48157&438&2060&489\\
+3889&38891&0&661&2348&4019&8039&0&3793&1033\\
+3907&15629&-4&1171&114&4021&72379&0&3767&1037\\
+3911&7823&0&1479&304&4027&64433&206&1582&1137\\
+3917&31337&352&1846&3812&4049&48589&-420&2983&1531\\
+3919&39191&0&87&479&4051&64817&-448&3244&3248\\
+3923&23539&0&2934&614&4057&16229&-254&2668&2327\\
+3929&47149&314&470&3709&4073&8147&0&3598&2605\\
+3931&62897&-478&243&2770&4079&32633&-346&972&1652\\
+3943&15773&-86&3023&3856&4091&24547&0&2723&171\\
+\bottomrule\end{tabular}
+\end{center}
+\textbf{Scope.} Lean checks the supplied rows. On the inherited exclusion and transfer hypotheses this brings the consecutive range from 1021 to 4091. The next prime is 4093. Nontrivial finite $G$ would have order at least $4093^2=16\,752\,649$. The remaining targets are $D_p=p^4$ for all untreated primes and $c_2=0$, $c_4=\Lambda$ exactly. None follows from these finite checks.
+\clearpage
+\head{VII. A sufficient average using ordinary Selmer sizes alone}
+Fix the marked curve and retain the support hypotheses in Step 20. Write $P=4093$. In any sequence of intervals $I$ of positive integers of lengths $L\to\infty$, delete any $o(L)$ terms, leaving $J$. Choose any real caps $H_L\to\infty$, however slowly. Then
+\[
+ M_I=\frac1L\sum_{n\in J}\min\left(H_L,\frac{D_n}{n^4}\right)
+ \longrightarrow \sum_{x\in G}\frac{1}{\operatorname{ord}(x)}
+ \quad\text{in }[1,\infty].
+\]
+The term of the identity is one. The right side is infinite for infinite $G$.
+Consequently
+\[
+ \boxed{\quad G=0\quad\Longleftrightarrow\quad
+        \liminf M_I<1+P-1/P .\quad}
+\]
+This is an arithmetic criterion. Neither a regulator nor a central derivative appears in the average. Proving even $\liminf M_I\le4093$ would settle the group part on the stated inputs.
+
+\textbf{Proof.} By Kummer the uncapped summand is $\#G[n]$. For any fixed finite subset $X\subset G$, eventually $H_L\ge\#X$. Count only $x\in X$ with order dividing $n$. Each order $d$ occurs on $L/d+O(1)$ multiples before deletion and loses at most $o(L)$ of them. This proves the lower bound for each $X$, with equality in the limit for $X=G$ finite. An infinite group here has infinitely many distinct prime-power orders, since every fixed kernel is finite. At a given order $p^i$ a single cyclic subgroup contributes at least $\varphi(p^i)/p^i=1-1/p$. These sets of generators are disjoint, giving divergence.
+
+For finite nonzero $G$, a prime $p\ge P$ in its support gives at least $p^2-1$ elements of order $p$ by the alternating pairing. Hence the sum is at least $1+p-1/p$. A single plane of exponent one at $P$ gives equality in the model. Deleting a fixed proportion would be dangerous. Removing every multiple of $P$ conceals this plane completely. The strict bound on the average is open.
+
+\smallskip\head{Scope and sources}
+The digital notes include the detailed estimates, conditional transfers and the claim ledger. The pairing input is Cassels--Tate modulo divisibles for elliptic curves, including the prime two (see Poonen--Stoll). The period comparisons and their hypotheses are itemized in the toric review. Lean verifies selected finite statements and inequalities. The average limit, the passage from the tame data to arithmetic, and the analytic identities have no formal certification here.
+
+The following appendix retains the complete F48 argument with its original numbering. Its prime cutoff and numerical consequences are historical. Sections I--VII above give the F49 refinements.
+\clearpage
+\fancyhead[L]{\small\color{sea}APPENDIX\quad / \quad F48 AS RECORDED}
+\setcounter{itemno}{0}
+\input{history/argument48.inc}
+\end{document}

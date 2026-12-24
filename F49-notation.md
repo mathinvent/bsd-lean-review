@@ -1,0 +1,8 @@
+# Notation and dependencies
+
+- $F(z)=(\sqrt{N_E}/(2\pi))^z\Gamma(1+z)L(E,1+z)$. Coefficients $c_i$ are Taylor coefficients. F46's $C_i=i!c_i$ are derivatives. Full abscissa height, full real Néron period, rank-zero determinant one. $\Lambda=\Omega C R/\tau^2$.
+- $G$ is the Tate–Shafarevich group, $S_n=\#G[n]$, $D_n=n^r S_n$. Neither the unmodified Selmer order nor a pairing quotient can be substituted for $D_n$. The denominator is the order of rational $n$-torsion.
+- $s$ denotes a known subgroup rank, $s_k$ the integer read from a height sum. They serve separate arguments. $B_j$ is a rank-adjusted valuation. $I_{j,k}$ is the logarithm of the image size. $w=B_1/2$ after parity rejection, $e=v_p(b)/2$ for a square candidate order $b$. In the F48 appendix the depth parameter uses the entire valuation.
+- The cutoff $Y$ in Steps 14–15 is independent of $k$. The cyclotomic quantity $Y$ in Step 19 only occurs in the auxiliary argument. In that argument $\tau$ in arithmetic49 is a local uniformizer and $e_p$ a dimension. The auxiliary primes there differ from Step 20's tame conductor $q$.
+- The analytic note also uses $S_n$ for a kernel at factorial level. The manuscript writes $S_{n!}$ explicitly. $P$ in Section VII denotes the next prime, independent of the polynomial $P_d$ and of the fraction $P(Y,k)$. $H_L$ is a real cap. Changes in local symbols have no effect on the appendix.
+- The implication graph and limitations are in claims.tsv. Arrows go from the declared earlier step or imported fact to the named row. Universal comparison and auxiliary transfer are independent of the marked numerical inputs. Section VII uses only Steps 1, 2 and the marked rank and support.
