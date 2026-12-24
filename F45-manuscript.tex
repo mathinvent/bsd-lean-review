@@ -1,0 +1,200 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F46}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F45}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 24 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F45. A point-selected pair and a short Fricke sum},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH SUPPLEMENT \quad / \quad 24 DECEMBER 2026}\par
+{\LARGE\bfseries A point-selected pair and a short Fricke sum\par}
+\medskip
+\textbf{Partial result.} The marked finite support is detected by two integers from one pair per block. Coprimality for all blocks and the exact leading formula remain open.
+
+\smallskip
+\head{I. Choosing a decisive pair}
+% pass 1
+\step{Marked input}
+Take $E:y^2=x^3-7585x$, $K=\Q(i)$ and $p\ge2713$ prime. Write $P=E(\Q)/p\subset D=\Sel_p(E/\Q)$, $s=\dim D=4+e$, $e=\dim\Sha[p]$. Use the marked data of F18 and the local and CM comparisons of F43--F44. Auxiliary primes are good, inert, away from $102p$, with $p\mid v+1$.
+% pass 2
+\step{A geometric choice}
+Fix an anchor $q$ whose ordinary row is nonzero on $P$. Choose rational points $X,Y,Z$ spanning its point kernel. In the extension $G$ of $E$ by $\mathbf G_m$ classified by $iX$, lift $Y$ to $T$ integral at good places and locally $p$-divisible at bad places. Select $\ell$ by
+\[
+ p^2\mid\ell+1,\qquad \bar X,\bar Y\in pE(\F_\ell),\quad
+ \bar Z\notin pE(\F_\ell),\quad \bar T\notin pG(\F_{\ell^2}).
+\]
+With $R$ above a local division of $\bar Y$, test $\bar T-pR$ in the torus. The split torsion sequence makes the answer independent of $R$.
+% pass 3
+\step{The point pairing}
+The splitting of $G[p]$ given by a division of $iX$ turns the Kummer cocycle of $T$ into a primitive of the Weil cup product for $X,iY$. The integral local terms vanish, including at $p$ by flat cohomology. At $\ell$ the remaining invariant pairs its nonzero unramified class with a ramified character. Thus the alternating form of F44 is nonsingular on the strict point plane. See the anchor note, Section 3.
+% pass 4
+\step{Existence and size}
+Joint point translations prescribe the first three reduction tests. A commutator varies the torus value by twice an arbitrary residue, keeping those translations fixed. The selection field has degree at most $2p^{10}$ and ramification only at $2,5,37,41,p$. Effective Chebotarev gives $\ell\le(30340p^{11})^{620p^{10}}$.
+% pass 5
+\step{One decisive pair}
+If $e=0$, the plane is the full strict kernel. The mixed orders $p^2,p$ attain valuation $p+3$. Conversely this valuation is at least $p+1+s-2$. Thus on every selected pair
+\[
+ \boxed{M_{31}(\ell,q)\ne0\quad\Longleftrightarrow\quad e=0.}
+\]
+An invertible point block alone cannot establish the right side.
+
+\clearpage
+\head{II. Two integer moments for a finite block}
+% pass 6
+\step{Simultaneous selection}
+Take any squarefree $d>1$ supported at primes $p\ge2713$. Fix basis points $X,Y,Z,W$. Choose one $q\equiv-1\bmod d$ killing $X,Y,Z$ but not $W$, and one $\ell\equiv-1\bmod d^2$ satisfying Step 2 for all $p\mid d$. On the common abelian torsion field the scalar $-1$ excludes intersections with point translations. The remaining extensions have coprime prime-power degrees. The bound in Step 4 holds with $d$ replacing $p$ for both primes.
+% pass 7
+\step{The translated array}
+With $f=(1+i)^3 7585$, use the torsion function $H$, real generators $U_v$ of F43, $C=16\cdot7585$ and surjections $\lambda_v:(\Z[i]/v)^\times\to\Z/d$. Use centered representatives and set
+\[
+ A_{ab}=\sum_{x,y}\frac{C}{f}H([x]U_\ell+[y]U_q)
+ [\lambda_\ell(x)+a]_d^3[\lambda_q(y)+b]_d .
+\]
+Here $x,y$ range over the two unit groups. Translation gives $\sum_{a,b}A_{ab}=0$. Galois permutes the $d^2$ entries by translations and simultaneous negation. The scale clears denominators also at bad places.
+% pass 8
+\step{A common residue}
+For $p\mid d$, the mixed lower moments and coordinate traces vanish modulo $p$. Hence $A_{ab}\equiv c=(C/f)M_{31}\bmod p$ for every translate. Frobenius fixes $c$. Work in an unramified torsion field at $p$. For any integer lift of $c$ put $K_2=d^{-2}\sum(A_{ab}-c)^2$.
+% pass 9
+\step{Clearing the average}
+The rational averages $S_j=d^{-2}\sum A_{ab}^j$ are integers for $j\ge2$. Indeed the centered second power absorbs the full denominator locally, higher powers vanish modulo $p$, and the exact zero sum handles the linear term. Thus
+\[
+ S_3\equiv-2c^3+3cK_2,\qquad S_4\equiv-3c^4+6c^2K_2,\qquad S_4-2cS_3\equiv c^4 .
+\]
+% pass 10
+\step{Support in a block}
+Both averages vanish modulo $p$ precisely when $c=0$. Therefore
+\[
+ \boxed{\gcd(d,S_3,S_4)=\prod_{p\mid d,\ \Sha[p]\ne0}p.}
+\]
+Choosing $\rho$ nonsquare at every such modulus prime gives the square of this gcd as $\gcd(d^2,S_3^2-\rho S_4^2)$.
+
+\clearpage
+\head{III. A second route using alternating forms}
+% pass 11
+\step{Four-prime comparison}
+Take three anchors of point rank three and a moving fourth prime completing point rank four. Give the first and fourth primes depth at least three, with depth exactly three at the moving prime. Use the F40 estimate $s<p^2-2$. The strict space now has dimension $e$. Let $B_j$ denote the four alternating forms on it.
+% pass 12
+\step{Comparing equal weights}
+For $\varnothing\ne T\subset\{1,4\}$ use character order $p^3$ on $T$ and $p$ elsewhere. With $w_T=|T|+(4-|T|)p^2$ and normalized primitive valuation $v_T$, form
+\[
+ h_T=\min(v_T-w_T,2p^2),\qquad h_T\ge e+\dim\ker\sum_{j\in T} B_j .
+\]
+Equality $h_T=e$ is equivalent to nonsingularity. In particular $h_1$ and $h_4$ have the same local weight. The divided power series through degree $2p^2-1$ gives the capped readings.
+% pass 13
+\step{A forced difference}
+If $e>0$, keep the fourth row fixed and prescribe $B_4$ nonsingular when $B_1$ is singular, or zero otherwise. Then $|h_1-h_4|\ge2$. For another prescription write $B_1=C\oplus0$ with nonsingular block $C$, and take $B_4=-C\oplus J$ with $J$ nonsingular on the radical. Then $h_4=e$ and $h_1+h_{14}\ge3e$. The tensor note gives an explicit finite search range and a common-depth ratio variant.
+% pass 14
+\step{Projective directions}
+At fixed $p$, condition on full point rows and sample the four forms as in the tensor note. If $e>0$, a nonzero combination is nonsingular with probability $r_0=\prod_{j=1}^{e/2}(1-p^{1-2j})$. Two projectively distinct combinations are independent. Over $N$ directions the count has variance $Nr_0(1-r_0)$. Constant readings force all or no successes, with upper limiting proportion at most $(p-1)/N$.
+% pass 15
+\step{What the second route needs}
+The test $h_1=h_4$ on the entire indicated finite range is equivalent to $e=0$. For $e=2$, varying which directions have maximal depth fills the coordinate faces and yields a quadratic proportional to a squared linear form when nonzero. Neither observation proves uniform equality.
+
+\clearpage
+\head{IV. Independent finite tests through 3037}
+% pass 16
+\step{A separate family}
+Here $q\equiv1\bmod p$. The four-point matrix $H_q$ and the binomial moment $m_4$ follow the earlier normalization. For each row the four lower moments vanish.
+% pass 17
+\step{Forty additional primes}
+Every row satisfies $m_4=4(a_q-2)\det H_q\ne0$ modulo $p$.
+\begin{center}\footnotesize
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+$2713$&$10853$&$194$&$2505$&$2091$&$2861$&$17167$&$0$&$823$&$970$\\
+$2719$&$27191$&$0$&$822$&$577$&$2879$&$34549$&$36$&$2485$&$1987$\\
+$2729$&$32749$&$314$&$2526$&$1091$&$2887$&$11549$&$214$&$1565$&$727$\\
+$2731$&$60083$&$0$&$29$&$2386$&$2897$&$17383$&$0$&$2668$&$1115$\\
+$2741$&$5483$&$0$&$274$&$651$&$2903$&$5807$&$0$&$818$&$2075$\\
+$2749$&$82471$&$0$&$1393$&$1544$&$2909$&$52363$&$0$&$2434$&$423$\\
+$2753$&$5507$&$0$&$1119$&$2269$&$2917$&$70009$&$294$&$1626$&$1355$\\
+$2767$&$11069$&$-124$&$2443$&$2570$&$2927$&$23417$&$-278$&$648$&$2571$\\
+$2777$&$55541$&$-292$&$718$&$1846$&$2939$&$5879$&$0$&$1055$&$1705$\\
+$2789$&$33469$&$-324$&$67$&$802$&$2953$&$11813$&$196$&$2398$&$924$\\
+$2791$&$16747$&$0$&$1590$&$499$&$2957$&$41399$&$0$&$1842$&$509$\\
+$2797$&$44753$&$-376$&$2274$&$2740$&$2963$&$5927$&$0$&$962$&$2102$\\
+$2801$&$22409$&$-280$&$824$&$39$&$2969$&$5939$&$0$&$1359$&$2428$\\
+$2803$&$11213$&$-134$&$1500$&$1914$&$2971$&$17827$&$0$&$1301$&$2437$\\
+$2819$&$5639$&$0$&$170$&$2093$&$2999$&$23993$&$-214$&$602$&$2075$\\
+$2833$&$33997$&$122$&$2664$&$1847$&$3001$&$30011$&$0$&$1317$&$1711$\\
+$2837$&$22697$&$-218$&$551$&$138$&$3011$&$96353$&$-376$&$45$&$1846$\\
+$2843$&$90977$&$-478$&$2151$&$1949$&$3019$&$36229$&$-354$&$2363$&$1493$\\
+$2851$&$17107$&$0$&$2191$&$1508$&$3023$&$6047$&$0$&$2226$&$1989$\\
+$2857$&$28571$&$0$&$1504$&$2669$&$3037$&$12149$&$14$&$2484$&$811$\\
+\bottomrule\end{tabular}
+\end{center}
+% pass 18
+\step{Reconstruction}
+The numerical replay enclosed 4,665,661 weights and regenerated the forty arrays. The maximum error bound for rounding was below $4.76\cdot10^{-6}$.
+% pass 19
+\step{A new cutoff}
+The 264 primes from 1021 through 3037 and the earlier exclusions give $n=\#\Sha\ge3041^2=9247681$ if finite and nontrivial. For $0<W\le1.0001$ this forces $(W/n)^2<1.17\cdot10^{-14}$.
+% pass 20
+\step{A single indicator}
+For $d_m=\prod_{3041\le p\le m}p$ put $J_m=\gcd(d_m,S_3,S_4)$ using Step 6, with $J_m=1$ for an empty block. Then $C_m=\min(2,J_m)$ changes at most once, independently of which pairs are chosen.
+
+\clearpage
+\head{V. Analytic comparisons at general rank}
+% pass 21
+\step{Integer samples}
+For any rational elliptic curve set $A=\sqrt N/(2\pi)$, $F(z)=A^z\Gamma(1+z)L(E,1+z)$, $c_j=[z^j]F$ and $\Lambda=\Omega C_{\rm fin}R/\#E(\Q)_{\rm tors}^2$ using a full basis of rank $r$. With $z=w/(1-w)$, the function
+\[
+ G(w)=L(E,1+z)/(1+z/2)^2
+\]
+is bounded by $36\max(1,A^2)$ on the disk by the functional equation and the strip estimate of the general note. Its samples at $w_i=i/(i+1)$ use only integer arguments of $L$.
+% pass 22
+\step{Using a parity constraint}
+Assume sign $(-1)^r$. Minimize the squared Hardy norm $\mathcal I_m$ subject to these samples and the coefficients through $r+1$ of
+\[
+ \Lambda S_m w^r(1+(r+\gamma-1-\log A)w),\qquad S_m=\#\Sha[m!].
+\]
+The first logarithmic derivative of the reciprocal Blaschke correction is $D=\sum_{i\le m}(1/i+1/(i+1))$. Subtracting a multiple of the degree-$r$ equation from the next removes the unknown order. A first lower discrepancy forces $\sqrt{\mathcal I_m}\gg m\log m$, as does an incorrect leading coefficient when lower terms agree. Bounded $\sqrt{\mathcal I_m}/m$ on one unbounded subsequence would suffice.
+% pass 23
+\step{The marked range}
+Use first-layer orders in place of factorial orders for the marked curve. When $D+2\le10^{390}$, the bound $\sqrt{\mathcal I_m}\le m+1+36\cdot7000^2$ holds exactly for trivial support through $m$ on the prior exclusions. See the general note, Section 4.
+% pass 24
+\step{Two identification methods}
+A promised finite list of rational isogeny classes can be separated by the full real period using the analytic subgroup theorem. Alternatively under the low-rank twist hypotheses, one prime-power Selmer comparison per elimination suffices after separating candidate square orders. Neither argument identifies the regulator product with a leading coefficient.
+% pass 25
+\step{An Euler sum}
+The general note, Section 7, obtains a second criterion with a positive kernel $K_r$ and sum $\sum_{n\le X}(a_n/n)K_r(\log(X/n))$. Moving the contour to $-1$ gives error at most $36A^2/(\pi(r+1)X)$.
+
+\clearpage
+\head{VI. A single inequality with fixed tolerance}
+% pass 26
+\step{Fixed descent depths}
+Take an integer $B\ge2$ with $B\Lambda>4A$. For every prime let $k_p$ be least positive with $p^{k_p}\ge B$, and put $C_m=\min(B,\prod_{p\le m}\#\Sha[p^{k_p}])$. These integers stabilize. A limit below $B$ equals the full group order by torsion. The endpoint cannot match $c_r$ since $|c_r|\le4A$.
+% pass 27
+\step{A short sum}
+Use $x=e^u/A$ and coefficients $a_n$ of the ordinary $L$-series. Write $\epsilon$ for the sign and put
+\[
+ W_m=\binom{m+r+1}{r+1},\qquad N_m=\lceil 2A\log(16\max(1,A)mW_m)\rceil ,
+\]
+\[
+ Y_m=\sum_{j=0}^{r+1}\binom{m+r-j}{r+1-j}
+ \frac{1+\epsilon(-1)^j}{j!}\int_0^\infty u^j x\sum_{n\le N_m}a_n e^{-nx}\,du .
+\]
+The Fricke truncation costs at most $16Ae^{-N_m/(2A)}$ per coefficient. The weights sum to $W_m$, so replacing the integral terms with $c_j$ costs at most $1/m$ in total.
+% pass 28
+\step{Polynomial rigidity}
+Without assuming parity, full BSD for this curve is equivalent to
+\[
+ \boxed{|Y_m-m\Lambda C_m|\le1\quad\text{for unboundedly many }m.}
+\]
+Indeed after stabilization the discrepancy is a polynomial in $m$ up to $1/m$. Boundedness forces all positive-degree coefficients to vanish. Triangularity gives $c_j=0$ for $j<r$ and $c_r=\Lambda\lim C_m>0$. Conversely under full BSD parity gives $c_{r+1}=0$, removing the constant term.
+% pass 29
+\step{A finite separation}
+For the marked curve use Step 20 and $c_4<2\Lambda$. The polynomial before subtraction is $\binom{m+2}3c_2+mc_4$. For $8\le m\le10^{400}$ the F38 error is at most $2m^3\,10^{-1203}$. Hence the boxed inequality holds exactly when $J_m=1$. The extension note gives a second estimate from the pole at one.
+% pass 30
+\step{Remaining proof}
+Prove the boxed estimate on an unbounded sequence. Neither the finite computations nor the selection theorem establishes it. The marked case and the general case remain open.
+\end{document}

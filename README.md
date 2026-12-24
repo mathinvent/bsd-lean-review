@@ -1,23 +1,23 @@
-# Birch and Swinnerton-Dyer research through F44
+# Birch and Swinnerton-Dyer research through F45
 
 Andrew S. Rice · Private review copy · 24 December 2026
 
-**Full BSD remains open in this project.** The [Lean project](F44/) checks 1,354 selected statements. The main arithmetic and analytic arguments have only partial formal coverage. Read the [claim ledger](F44-claims.md) alongside the [corrections and review](F44-review.md).
+**Full BSD remains open.** [Lean on Sprites](F45/) checked 1,472 selected statements, including 118 new ones. The [claim ledger](F45-claims.md) links each new statement to its source. The [review](F45-review.md) lists corrections and gaps. The main geometric, arithmetic and analytic comparisons still have only partial formal coverage.
 
 ## What changed
 
-For the marked curve $y^2=x^3-7585x$, on the specified CM, local and rank inputs, the F44 paper argument shows that two inert auxiliary primes suffice to realize the actual Selmer dimension as a minimum. Odd lists force central vanishing. This withdraws the F43 search at lengths one and three. The dimension could still exceed four.
+For $y^2=x^3-7585x$, on the stated rank, CM and duality inputs, F45 selects two auxiliary primes using rational point data. Two integer moments on this pair identify the primes in a finite block with nontrivial obstruction. Proving the resulting gcd always equals one is open. Independent finite tests now reach 3037. The next prime is 3041.
 
-The separate finite checks now reach prime 2711. The next prime is 2713. The remaining problems include independent nonvanishing at every remaining prime and the exact leading-coefficient comparison. The interpolation bound for general rational curves is a criterion with an open growth hypothesis.
+For any elliptic curve over the rationals with a known basis, Step 28 reduces the full formula to a fixed-tolerance inequality at arbitrarily large indices. The analytic truncation uses logarithmically many Fourier coefficients for a fixed curve and rank. Proving the inequality for the actual arithmetic inputs remains open.
 
 ## Read and reproduce
 
-- [Six-page supplement](BSD-F44-Validation.pdf) · [TeX](F44-manuscript.tex) · [Source archive with proof notes and scripts](BSD-F44-Overleaf.zip)
-- [Summary, conventions, probability law and next targets](F44.md) · [Ledger](F44-claims.md) · [Review](F44-review.md)
-- [Two-prime argument](F44-tame.md) and [sign, lifts and distribution review](F44-check-tame.md)
-- [Mixed orders](F44-local.md) and [projective incidence review](F44-check-local.md)
-- [Interpolation and twists](F44-general.md) and [normalization and dependence review](F44-check-general.md)
-- [Build instructions](F44/README.md) · [Combined type checks](F44-Combined.lean) · [Axiom reports](F44-Combined.log)
-- [F44 release and cumulative checkpoint](https://github.com/mathinvent/bsd-lean-review/releases/tag/F44) · [Checksums](F44-SHA256SUMS.txt) · [F43 baseline](https://github.com/mathinvent/bsd-lean-review/tree/0dad3eae2f8142cf79c122e2353cb544ba069bed)
+- [Six-page supplement](BSD-F45-Validation.pdf) · [TeX](F45-manuscript.tex) · [Source archive with notes and scripts](BSD-F45-Overleaf.zip)
+- [Summary, fixed-tolerance proof and next targets](F45.md) · [Claim ledger](F45-claims.md) · [Review](F45-review.md)
+- [Point-selected pair](F45-anchor.md) and [simultaneous selection and integer moments](F45-check-anchor.md)
+- [Four-prime comparison](F45-tensors.md) and [independence and bound checks](F45-check-tensors.md)
+- [Interpolation, periods and twists](F45-general.md) and [normalization and dependency checks](F45-check-general.md)
+- [Build instructions](F45/README.md) · [Combined type checks](F45-Combined.lean) · [Axiom reports](F45-Combined.log)
+- [F45 release and cumulative checkpoint](https://github.com/mathinvent/bsd-lean-review/releases/tag/F45) · [Checksums](F45-SHA256SUMS.txt) · [F44 baseline](https://github.com/mathinvent/bsd-lean-review/tree/77185d4edfb578e164da5547ebb1e23489bf7f37)
 
-Paths in the research notes refer to the unpacked archive. The cumulative checkpoint retains the F43 archive. The F44 folder is independently buildable with the pinned dependencies. No earlier folder needs to be edited.
+Paths in the research notes refer to the unpacked archive. The cumulative checkpoint retains the F44 archive. The F45 directory can be built with the pinned dependencies without editing any earlier directory.
