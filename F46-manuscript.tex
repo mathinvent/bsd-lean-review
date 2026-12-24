@@ -1,0 +1,241 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F46}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F46}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 24 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F46. A reciprocal sum and three tests for the leading term},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH SUPPLEMENT \quad / \quad 24 DECEMBER 2026}\par
+{\LARGE\bfseries A reciprocal sum and three tests for the leading term\par}
+\medskip
+\textbf{Partial result.} A convergent upper bound excludes unequal ranks if the accepted indices have divergent reciprocal sum. Step 30 removes the frequency requirement with an extra integer test. Full BSD remains open.
+
+\smallskip
+\head{I. A comparison without a supplied basis}
+% pass 1
+\step{Normalization}
+For $E/\Q$ put $A=\sqrt{N_E}/(2\pi)$, $F(z)=A^z\Gamma(1+z)L(E,1+z)$, and use the full real period $\Omega$ and finite Tamagawa product $C$. For the proof only let $a=\ord_0 F$, $r=\mathrm{rank}\,E(\Q)$, $t$ the torsion order and $R$ the regulator for the canonical abscissa height. Put
+\[
+ W=\frac{t^2[z^a]F}{R\Omega C},\qquad \mathcal S=\Sha(E/\Q).
+\]
+Here full BSD asks for $a=r$ and a finite group of order $W$.
+% pass 2
+\step{An ordinary level}
+For $n\ge2$ put $k=\lfloor\log_2 n\rfloor$, $H=512\lfloor\lfloor n\log_2 n\rfloor^2/n\rfloor$, $X=\pi H/n$, $J=8\lceil\log_2(k+1)\rceil$. For multiplicative abscissa height $h$ and $h(O)=1$ take
+\[
+ T=2^{-2J}\sum_{h(P)\le2^{HJ}}\!\!\lfloor2^{2J}h(P)^{-1/H}\rfloor,\qquad
+ D_n=\#\Sel_n(E/\Q)/\#E(\Q)[n].
+\]
+Count rational points including $O$. All floor tests on the heights reduce to integer powers.
+% pass 3
+\step{One analytic sample}
+Compute a rational $V_n$ within $(k+1)^{-4}$ of $T^2 F(1/X)/(\Omega C D_n)$. The required number of Fourier coefficients is $O_E(\log(2+k))$. See the extension note for the adaptive cutoff. Call $n$ a hit when $|V_n-1|\le k^{-3}$.
+% pass 4
+\step{The asymptotic}
+Writing $S_n=\#\mathcal S[n]$, Kummer gives $D_n=n^r S_n$. Poisson summation gives $T^2=t^2(nX)^r(1+O_E(k^{-4}))/R$. Height substitution costs $O_E(1/H)$ and the discarded tail $O_E(2^{-J/2})$ relatively. With $d=r-a$ the functional equation gives
+\[
+ V_n=\frac{W(512\pi)^d(\log_2 n)^{2d}}{S_n}(1+O_E(k^{-4}))+O(k^{-4}).
+\]
+% pass 5
+\step{The proposed series}
+Let $a_k$ be the largest factorial at most $k$. Sum $1/n$ over hits with $a_k\mid n$ in $[2^k,2^{k+1})$ to form $B_k$. We will show
+\[
+ \boxed{\quad \text{full BSD for }E\quad\Longleftrightarrow\quad\sum_{k\ge1}B_k=\infty.\quad}
+\]
+
+\clearpage
+\head{II. When the ranks differ}
+% pass 6
+\step{Reducing the order}
+For $W<0$ or $d<0$ there are no late hits. If $d>0$, put $w=W(512\pi)^d$, $L=\log_2 n$. On late hits
+\[
+ (1-2/k^3)S_n\le wL^{2d}\le(1+2/k^3)S_n .
+\]
+Then $S_n\le z=k^{2d+1}$. Write $n=bu$ with $b$ its full part supported on primes at most $z$. Since $\gcd(u,S_n)=1$, B\'ezout gives $\mathcal S[n]=\mathcal S[b]$.
+% pass 7
+\step{Interval width}
+At two hits with the same $b$ and $L_1\le L_2$,
+\[
+ L_2^2/L_1^2\le(L_2^2/L_1^2)^d\le 1+8/k^3,\qquad
+ L_2-L_1\le16/k^2.
+\]
+With $M=2^k$, all hits in this class are multiples of $b$ in an interval of length at most $32M/k^2$.
+% pass 8
+\step{Summing the classes}
+For $\theta=k^{-1/2}$ the sum of $b^{-1+\theta}$ over all such smooth integers is $O_E((1+\log k)^6)$ by the elementary Euler product estimate in the extension note. Up to $\sqrt M$ each class contributes at most $32/(bk^2)+1/M$. Above $\sqrt M$ use $2/b\le2M^{-\theta/2}b^{-1+\theta}$. Thus
+\[
+ B_k\ll_E (1+\log k)^6(k^{-2}+2^{-\sqrt k/2})+2^{-k/2}
+       \ll_E k^{-3/2}.
+\]
+This holds even without the factorial restriction when the ranks differ.
+% pass 9
+\step{Equal ranks}
+Infinitely many accepted levels give $W/S_n\to1$, hence eventually $S_n=W$ there by integrality. Every finite subset of $\mathcal S$ occurs in a late accepted kernel by torsion and the factorial restriction. Thus the group is finite and its order is $W$.
+% pass 10
+\step{Both directions}
+Divergence now implies full BSD. Conversely under full BSD the group exponent divides $a_k$ eventually. All eligible levels then pass by Step 4, so $B_k\ge1/(2a_k)-2^{-k-1}\ge1/(4k)$ eventually. An independent lower bound forcing divergence is still needed.
+
+\clearpage
+\head{III. Three integrals for the marked curve}
+% pass 11
+\step{Marked data}
+For $E:y^2=x^3-7585x$ put $C_j=F^{(j)}(0)$, $D=96\Omega R$. Use the inherited rank-four basis, positive sign, $C_0=0$, $D>5905$, $|C_2|,|C_4-D|<10^{-1203}$. For $x=e^t/A$ and ordinary Fourier coefficients $a_j$ set
+\[
+ h(t)=x\sum_{j\ge1}a_j e^{-jx},\qquad
+ C_{2j}=2\int_0^\infty t^{2j}h(t)\,dt .
+\]
+% pass 12
+\step{Two simple zeros}
+The rational interval check in the general note uses $96\cdot8192$ Fourier indices, ten Taylor coefficients per interval and 416 intervals. On $t\ge0$ the signs are $+,-,+$ with zeros $2<a<3$, $7<b<8$. The two crossing intervals in x are
+\[
+ [51/32768,55/32768],\qquad [7/32,15/64].
+\]
+Also $|h|\le2$ everywhere on this half-line and $h>1/2$ through $t=1$.
+% pass 13
+\step{All higher moments}
+The density $2(t^2-a^2)(t^2-b^2)h(t)$ is positive except at the two roots. Its moments in $t^2$ give positive definite Hankel matrices. In particular for $M_j=C_{2j}$,
+\[
+ M_{j+2}-b^2M_{j+1}>a^2(M_{j+1}-b^2 M_j).
+\]
+Since $M_2-b^2M_1>5904$, we get $C_{2j}>5904\cdot49^{j-2}$ for $j\ge2$.
+% pass 14
+\step{Three polynomials}
+For $n\ge1024$ reset $k=\lceil\log_2 n\rceil$, $R_0=4k$, $m=nR_0$, and use the Chebyshev polynomial of the second kind. Put
+\[
+ U=m^{-2}U_{m-1}(\sqrt{1-y/R_0^2})^2,\quad p=1-(1-U^4)^3,
+\]
+\[
+ q_\pm=p(1\pm n^2y),\qquad q_0=p(1-n^4y^2).
+\]
+Here $p=1+O(y^3)$.
+% pass 15
+\step{A uniform integral bound}
+For each i the general note proves
+\[
+ 1/32<I_i=2n\int_0^\infty h(t)q_i(t^2)^2\,dt<200 .
+\]
+The region $nt\le1/4$ contributes at least $1/16$. Negative contributions occur only past $t=2$, and the double exponential controls the far tail.
+
+\clearpage
+\head{IV. Arithmetic substitution}
+% pass 16
+\step{Three arithmetic tests}
+Reset $S_n=\prod_{p\le n}\#\mathcal S[p]$. Set $(\alpha_i,\beta_i)=(2,1),(-2,1),(0,-2)$ respectively. With $h_N$ the truncation of $h$ at $N=100000k$, use
+\[
+ T_i=\beta_i n^5 DS_n+2n\int_0^\infty h_N(t)
+ [q_i(t^2)^2-1-\alpha_i n^2t^2-\beta_i n^4t^4]\,dt .
+\]
+The bracket starts at order six. The Fourier tail costs below $1/128$ by the general note, including the polynomial tail past $R_0$.
+% pass 17
+\step{A bounded triangle}
+For $x=-n^3 C_2$ and $y=n^5(DS_n-C_4)$ we have $|T_i-I_i-\alpha_i x-\beta_i y|\le2/128$, allowing another $1/128$ evaluation error. Three nonnegative results imply
+\[
+ 2x+y,\ -2x+y,\ -2y\ \ge -201,\qquad |x|\le151,\quad |y|\le201 .
+\]
+The third test already forces $S_n=1$.
+% pass 18
+\step{An exact implication}
+Joint success for unbounded $n$ eliminates every prime by torsion and gives $C_2=0$, $C_4=D$. Evenness and the multiplier at zero give full BSD on the marked inputs. Conversely full BSD forces trivial support by Step 11, and $x=y=0$ gives all three signs. Even a common lower bound $-n^2$ suffices at unbounded $n$ since then $x,y=O(n^2)$.
+% pass 19
+\step{A separate interpolation}
+Let $P_j$ be the value at zero interpolating $F(\sqrt z)/z^2$ with degree below $j$ at $z_i=(1+1/(4i))^2$, $1\le i\le j$. Put $c_s=C_s/s!$ and $\xi_j=\sum 1/z_i$. The general review proves
+\[
+ P_j=\xi_jc_2+c_4+(-1)^{j-1}E_j,\quad
+ \frac{5904\cdot49^j}{(2j+4)!}< E_j\le\frac{8\cdot560000^{80}+6400}{80^4\,3199^j}.
+\]
+The pole is included explicitly in the error analysis.
+% pass 20
+\step{Two other ways to count}
+The tensor note proves a signed average criterion with $H=512\lfloor n\log_2 n\rfloor$. The short version extrapolates the two point counts from small boxes in polynomial bit cost in the length of $n$, for fixed $E$.
+
+\clearpage
+\head{V. A trace at two auxiliary primes}
+% pass 21
+\step{One cyclic label}
+On the marked CM and duality inputs take squarefree $d>1$ supported on primes $p\ge3041$. Use two distinct good inert primes $\ell,q\equiv-1\bmod d$. For a unit slope $t$ group the integral array $h_{xy}$ of the anchor note by $\lambda_\ell(x)+t\lambda_q(y)$ modulo $d$. For $1<b\mid d$ let $B_{b,r}$ be its Fourier sum at $r/b$, and set
+\[
+ L_b=\sum_{r\in(\Z/b)^\times}
+ \frac{B_{b,r}B_{b,-r}}{[(1-\zeta_b^r)(1-\zeta_b^{-r})]^4},\quad T_d(t)=\sum_{1<b\mid d}L_b.
+\]
+These are nonnegative multiples of $2D_*$ for $D_*=15170\ell q$.
+% pass 22
+\step{Pairing the orders}
+For $p\mid d$ pair $L_A$ with $L_{Ap}$ for $1<A\mid d/p$. They cancel modulo $p$, since every primitive root of order $A$ occurs $p-1$ times. Only $L_p$ survives. If $c_p(t)$ is the fourth power moment of the labels divided by 24, the order-four expansion gives
+\[
+                 T_d(t)\equiv -c_p(t)^2\pmod p .
+\]
+% pass 23
+\step{Choosing a pair}
+Write $e_p=\dim_{\F_p}\mathcal S[p]$. Rational point rows and the torus lift select a pair with independent rows and at least one nonzero alternating entry at each $p$. With $-u$ nonsquare at all these primes set $J=T_d(1)+uT_d(-1)$ for $u>0$. Then
+\[
+ \gcd(d,J)=\prod_{p\mid d,\ e_p>0}p.
+\]
+% pass 24
+\step{A lattice estimate}
+A nonzero $L_p/D_*$ is at least $p-1$, improved to $4p$ if $e_p>0$. In the latter case divisibility by $(1-\zeta_p)^4$ forces the zero-sum circulant lattice in the anchor review to have determinant divisible by $p^3$. A diagonal of two would force determinant at most $p$.
+% pass 25
+\step{The two signs}
+The distribution argument for fixed $d$ gives pairs also satisfying
+\[
+ J/D_*\ge\sum_{p\mid d}(p-1)+\sum_{p\mid d,\ e_p>0}(3p+1).
+\]
+The review gives an alternative second moment calculation. Real positivity leaves divisibility open.
+
+\clearpage
+\head{VI. Independent checks and conclusion}
+% pass 26
+\step{Thirty-two new primes}
+Use the separate $q\equiv1\bmod p$ arrays. The four lower moments vanish and $m_4=4(a_q-2)\det H_q\ne0\bmod p$.
+\begin{center}\footnotesize
+\begin{tabular}{rrrrr@{\qquad\qquad}rrrrr}\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+$3041$&$24329$&$-304$&$1659$&$662$&$3191$&$95731$&$0$&$1017$&$2665$\\
+$3049$&$12197$&$62$&$437$&$853$&$3203$&$19219$&$0$&$1384$&$3030$\\
+$3061$&$18367$&$0$&$1954$&$521$&$3209$&$25673$&$-64$&$1544$&$1939$\\
+$3067$&$12269$&$-220$&$324$&$870$&$3217$&$51473$&$-254$&$1944$&$1682$\\
+$3079$&$73897$&$-152$&$473$&$714$&$3221$&$38653$&$-316$&$1020$&$455$\\
+$3083$&$36997$&$98$&$2614$&$2303$&$3229$&$12917$&$212$&$994$&$55$\\
+$3089$&$55603$&$0$&$2318$&$2027$&$3251$&$19507$&$0$&$1876$&$1391$\\
+$3109$&$12437$&$-172$&$598$&$2992$&$3253$&$32531$&$0$&$2173$&$135$\\
+$3119$&$24953$&$86$&$2704$&$2830$&$3257$&$19543$&$0$&$1664$&$3049$\\
+$3121$&$49937$&$382$&$294$&$2189$&$3259$&$13037$&$218$&$1065$&$1891$\\
+$3137$&$25097$&$-152$&$1616$&$527$&$3271$&$71963$&$0$&$1410$&$2277$\\
+$3163$&$12653$&$-164$&$722$&$2314$&$3299$&$6599$&$0$&$618$&$2397$\\
+$3167$&$114013$&$524$&$41$&$3120$&$3301$&$52817$&$-322$&$1274$&$1838$\\
+$3169$&$95071$&$0$&$407$&$2722$&$3307$&$13229$&$230$&$238$&$3271$\\
+$3181$&$19087$&$0$&$2841$&$1633$&$3313$&$99391$&$0$&$946$&$710$\\
+$3187$&$50993$&$334$&$2098$&$2867$&$3319$&$33191$&$0$&$3265$&$2496$\\
+\bottomrule\end{tabular}
+\end{center}
+% pass 27
+\step{A finite exclusion}
+With the earlier exclusions we reach 3319, including 296 consecutive primes from 1021. A finite nontrivial group must have order at least $3323^2=11042329$ by the square-order theorem.
+% pass 28
+\step{Two finer meshes}
+The precision note bounds truncation and rounding for mesh denominators 470 and 481 at scale $2^{6400}$. On the marked inputs,
+\[
+       \max(|C_0|,|C_2|,|C_4-D|)<10^{-1880}.
+\]
+These are derivative bounds. Exact equality does not follow.
+% pass 29
+\step{Strict brackets through 500}
+For every even $132\le j\le500$ the errors from $j$ through $j+2$ exceed $10^{-1800}$ and are below one. Thus $\max(P_j,P_{j+2})<D/24<P_{j+1}<D/12$. For $1024\le n\le10^{375}$ the three signs in Step 17 hold together exactly when $S_n=1$.
+% pass 30
+\step{A simpler remaining target}
+Take only $n=j!$. Strip all whole powers of $n$ from $D_n$, leaving $u$. Full BSD is equivalent to
+\[
+            \boxed{\,u\le k,\qquad |V_n-1|\le k^{-3}
+                    \quad\text{for unbounded }j.\,}
+\]
+At a late hit $S_n$ in the sense of Part I is polynomially bounded in $k$, hence below $n$, so $u=S_n$. For $d>0$, $wk^2\le2k$ is impossible eventually. Apply Step 9. The converse follows from Step 4. Proving these joint hits independently remains open.
+\end{document}
