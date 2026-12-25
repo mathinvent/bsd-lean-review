@@ -1,0 +1,390 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F50}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F52}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 24 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F52. Arithmetic growth and the leading term},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom\pdfbookmark[0]{F52. Height counts}{fiftytwo}
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH NOTES \quad / \quad 24 DECEMBER 2026}\par
+{\LARGE\bfseries Arithmetic growth and the leading term\par}
+\medskip
+\textbf{Partial results.} The first growth estimate in F51 has a sharper sparse criterion and follows in every rank if three external results are used. In the presence of the first estimate, the second requires the exact leading value. We isolate its two inequalities, prove special cases and retain the general comparison as open.
+\smallskip\head{I. What the first estimate requires}
+\step{Normalize the arithmetic problem}
+For an elliptic curve $E/\Q$ retain the conventions of F51, reproduced below. Write $r$ for the rational rank, $h$ for the central order of vanishing, $\Lambda=\Omega CR/\tau^2>0$ and
+\[
+ F(z)=A^z\Gamma(1+z)L(E,1+z)=\sum_{i\ge h}c_i z^i,\quad
+ A=\sqrt{N_E}/(2\pi),\qquad P(t)=\sum_{i=0}^r\frac{c_i t^{r-i}}{\Lambda(r-i)!}.
+\]
+Set $c_i=0$ for $i<h$. Thus $c_h=L^{(h)}(E,1)/h!$. Set $G=\Sha(E/\Q)$ and
+\[
+ S_n=\#G[n]=\frac{\#\Sel_n(E)}{n^r\# E(\Q)[n]},\quad
+ V(x)=\min(2,\max(0,x)),\qquad X=2^j.
+\]
+The ordered-pair sum $B_n$ of F51 Step 4 satisfies $B_n=(P(\log n)+\epsilon_n)/S_n$ where $\epsilon_n=O_E(n^{-1/2}(1+\log n)^r)$. Write
+\[
+ U_j=\sum_{X<n\le2X}X^{-V(B_n)},\qquad u_j=U_j/X,\qquad
+ \delta_j=2^{-j/2}(1+j)^{r+1}.
+\]
+Here $j$ runs through positive integers. Replacing each $B_n$ by $P(\log n)/S_n$ changes every weight by a multiplicative $1+O_E(\delta_j)$ uniformly, since the log of the weight is Lipschitz with constant $\log X$ and $S_n\ge1$. This sharper error will matter for a signed comparison. The two targets are
+\[
+ {\rm (I)}\quad u_j=o(j^{-(r+1)}),\qquad
+ {\rm (II)}\quad \log U_j=o(j)\ \text{along an unbounded subsequence}.
+\]
+We seek (I) for all sufficiently large indices in the little-oh sense. If $h>r$, $u_j=1+O_E(\delta_j)$. If $h\le r$ and $c_h<0$, then $u_j=1$ eventually. This excludes both cases before any estimate on the group.
+\step{Primary growth has a parity constraint}
+The group $G$ is torsion with finite kernels. Let $b_p$ be the corank of $G[p^\infty]$. For every prime $p$, including two,
+\[
+ b_p\equiv h-r\pmod2 .
+\]
+Indeed the $p^\infty$ Kummer sequence gives Selmer corank $r+b_p$, and Dokchitser--Dokchitser, Theorem 4.19, gives its parity over $\Q$. No finiteness of $G$ is used. Finite $G[p]$ implies $G[p^\infty]$ is a sum of $b_p$ copies of $\Q_p/\Z_p$ and a finite group, by duality and the structure theorem over $\Z_p$. The quotient of this primary group by its divisible subgroup has perfect alternating pairing in the elliptic case, hence is a direct sum of pairs of equal cyclic groups.
+
+If $h-r$ is odd then $b_p\ge1$ at every prime and $n\mid S_n$. In particular $u_j=1+O_E((1+j)^{r+1}2^{-j})$, by bounding $V(B_n)$ directly. If $h-r$ is even, every $S_n$ is a square. Moreover, for every element order $m$ occurring in $G$, $m^2\mid S_m$. For each $p^a\parallel m$, either there are at least two divisible factors or the finite part contains a pair of order at least $p^a$. Multiply the local bounds. The parity input cannot be omitted from this argument, as a single divisible primary component shows.
+\step{A sparse lower bound from a single order}
+Suppose $h\le r$, $c_h>0$, $d=r-h$ even and $G$ infinite. Orders $m$ in $G$ are unbounded since every kernel is finite. For each large such $m$ take the largest power of two $j\le m^{2/(d+1)}$. Then
+\[
+ j^{d+1}\le m^2<(2j)^{d+1}.
+\]
+Each multiple of $m$ in $(X,2X]$ has $S_n\ge m^2$, so $jV(B_n)\le C_E j^{d+1}/m^2\le C_E$. There are at least $\lfloor X/m\rfloor\ge X/(2m)$ such levels for large $m$. Thus along an unbounded sequence of these samples
+\[
+             u_j\ge 2^{-C_E}/(2m)\gg_E j^{-(d+1)/2}.
+\]
+One can use any strictly increasing sequence of positive integers with bounded successive ratios by changing the implicit constant. The entire estimate uses only one order in a block. No density assumption on the primes of support is needed.
+\step{Exact characterization of the first target}
+Put $\nu_r=\max(0,\lfloor r/2\rfloor-1/2)$. For every $E/\Q$,
+\[
+ \boxed{\begin{aligned}
+ {\rm (I)}
+ &\iff u_j=o(j^{-\nu_r})\quad\text{at }j=2^k,\ k\longrightarrow\infty\\
+ &\iff G\text{ finite},\quad h\le r,\quad c_h>0 .
+ \end{aligned}}
+\]
+The forward weakening is immediate. The sparse condition rules out the cases in Step 1 and odd discrepancy in Step 2. When $h\le1$, the Gross--Zagier--Kolyvagin theorem supplies finiteness and $r=h$. Otherwise $h\ge2$ and even $d$ gives $(d+1)/2\le\nu_r$, so Step 3 rules out infinity. Conversely for finite $G$ the eventual positive polynomial is bounded below by a positive constant and $S_n\le\#G$. This gives $u_j\le 2^{-\eta_E j}$ eventually for some $\eta_E>0$, proving (I). When $h=r$ is independently known, the sparse exponent $1/2$ suffices in every rank. For the marked curve at rank four, the exponent without rank equality is $3/2$.
+ 
+The latter equivalence identifies a real obstacle to a direct proof. An upper bound on these positive sums valid for all curves would in particular prove finiteness. A proof using a bounded denominator must give independent grounds for that bound.
+\step{Sharpness within the group model}
+Take $G=(\Q_p/\Z_p)^2$ at one fixed prime and $P(t)=t^d$ with $d$ nonnegative even. Use zero errors. Here $S_n=p^{2v_p(n)}$. Set $Y=j^{(d+1)/2}$ and let $p^K$ be the first power at least $Y$. Its multiples give $u_j\gg_{p,d}1/Y$ by the preceding count. For an upper bound the levels divisible by $p^K$ contribute $O_p(1/Y)$. Clipping at two contributes at most $2^{-2j}$ from the saturated levels. The remaining contribution is bounded by
+\[
+ 2\sum_{0\le k<K}p^{-k}\exp(-\kappa_d Y^2/p^{2k})=O_{p,d}(1/Y)
+\]
+with $\kappa_d=(\log 2)^{d+1}$, since $Y/p^k$ grows geometrically backwards from a number at least one. This gives $u_j\asymp_{p,d}j^{-(d+1)/2}$ at all large indices. For $r\ge2$ use $h=2$ if $r$ is even and $h=3$ if $r$ is odd. Thus replacing little-oh by big-Oh at the threshold fails for abstract paired data. This is no counterexample on an elliptic curve.
+\clearpage\head{II. Which growth estimates follow from existing results?}
+\step{An exponential bound in every rank on explicit external inputs}
+Here are the three inputs under consideration for $E/\Q$.
+\begin{itemize}\setlength{\itemsep}{0pt}
+\item[(R)] $h=r$.
+\item[(F)] The group $G$ is finite, of order $M$.
+\item[(Z)] $L(E,s)$ has no zero on the real interval $1<s\le3/2$.
+\end{itemize}
+The OpenAI manuscripts of 19 December 2026 on rank, finiteness and the elliptic Riemann hypothesis report (R), (F) and a stronger statement than (Z), respectively. Sutherland's independent verification record reports that all 48 checks passed, with a second run on 24 December. See \texttt{records/sources.md}. We have not repeated the external builds. Here their use is explicit and conditional. In particular there is no assumption of the refined formula.
+
+The Euler product is positive for real $s>3/2$ by absolute convergence and positivity of every local denominator. Continuity and (Z) therefore force $c_h>0$. Set $W=c_r/\Lambda$ under (R). The exact numerators $N_n=S_n B_n$ then tend to $W>0$. Under (F), eventually $V(B_n)\ge\eta=\min(2,W/(2M))$. Thus
+\[
+ \boxed{\quad u_j\le2^{-\eta j}\quad\text{eventually},\qquad
+             j^k u_j\longrightarrow0\quad(k\in\Z_{\ge0}).\quad}
+\]
+This proves (I) on these inputs. The same argument works with $h\le r$ and $c_h>0$, taking any eventual positive lower bound on $N_n$ instead. The formal result \texttt{firstGrowth} proves the last limit from such eventual bounds for the actual dyadic weight operation. It does not supply (R), (F) or (Z).
+\step{The finite gap and the rate of convergence}
+Assume (I). Step 4 gives (F). Put $q=\exp G$, with $q=1$ for $G=0$. If $h<r$ then all weights eventually saturate at $X^{-2}$ and $U_j=X^{-1}$. Suppose $h=r$ and write $a=W/M$. For $a\ge2$ all model weights are $X^{-2}$, so $U_j=X^{-1}(1+O_E(\delta_j))$. For $0<a<2$, the pairing implies
+\[
+ U_j=\frac{X^{1-a}}q\left(1+O_E\big(\delta_j+X^{-1}+X^{-\gamma}\big)\right),
+ \qquad \gamma=\min(2-a,3a)>0.
+\]
+Indeed $S_n=M$ precisely on multiples of $q$, of which there are $X/q+O(1)$. On the remaining levels $M/S_n$ is a square integer at least four. The model exponent there is at least $\min(2,4a)$. Apply Step 1. For fixed $E$, the normalized quantities $qX^{a-1}U_j-1$ are therefore absolutely summable in $j$ throughout the interior. This is stronger than convergence alone. The implied constants need not be uniform as $E$ varies.
+\step{What the second condition would prove}
+In the interior, $U_{j+1}/U_j\to2^{1-a}$. In the two saturated cases of Step 7 the limit is $1/2$. Therefore, under (I), each of the following is equivalent to (II):
+\[
+ \begin{gathered}
+ U_{j+1}/U_j\to1\text{ along an unbounded subsequence},\\
+ \sum_{j\ge1}|U_j-1/q|<\infty,\qquad
+ h=r\ \text{ and }\ W=M .
+ \end{gathered}
+\]
+Here and below $W$ in the last condition is used only when $h=r$. In fact $\log U_j/j$ has a limit, and that limit is zero precisely in the interior with $a=1$. Conversely that value yields the summable estimate by Step 7. Specifically the first inequality $\limsup U_{j+1}/U_j\le1$ rules out $h=r,\ W<M$, while $\liminf U_{j+1}/U_j\ge1$ rules out the saturated cases and $W>M$. Each alone leaves the opposite possibility.
+
+These inequalities have a useful distinction on the marked curve. Assume its inherited rank and coefficient bounds, (R) and (F). Positivity of $c_4$ is already known there. Set $\varepsilon=10^{-1894}/5904$, so $1-\varepsilon<W<1+\varepsilon$. If $M>1$, then $a\le(1+\varepsilon)/4$, giving limiting ratio greater than $3/2$. If $M=1$ the ratio is between $2^{-\varepsilon}$ and $2^{\varepsilon}$. Hence an upper bound of $3/2$ infinitely often would settle triviality here, while leaving the last real equality open.
+\step{Arithmetic cases with both estimates}
+For each prime $p\equiv5\bmod8$ take $E_p:y^2=x^3-p^2x$. By Li--Liu--Tian, Theorem 1.2 (in particular its prime case), full BSD holds for these curves. It follows without (R), (F), (Z) as general preprint inputs that
+\[
+ U_j=\frac{1}{\exp G}+O_{E_p}\big((1+j)^{r+1}2^{-j/2}\big),
+ \qquad
+ \sum_{j\ge1} j^k |U_j-1/\exp G|<\infty\quad(k\ge0).
+\]
+Here $\exp G$ denotes the group exponent. This is an infinite family by Dirichlet. The theorem applies more generally to squarefree positive $m\equiv5\bmod8$ with prime factors $1\bmod4$ and no ideal class of order four in $\Q(\sqrt{-m})$, replacing $p$ by $m$. It cannot be applied to the marked equation by substituting $m=7585$, since the coefficient would be $-7585^2$. The deduction uses their leading-term result. It is not a new proof of that formula.
+\step{Count tuples before estimating the exponential}
+For integer $k\ge1$ let $J_k(m)$ count tuples in $G^k$ of joint order $m$, the least common multiple of their orders. Define $D_k(X)=\sum_{m\le2X}J_k(m)/m$. The unique primary decomposition and divisibility give
+\[
+ S_n^k=\sum_{m\mid n}J_k(m),\qquad
+ J_k(m)=\prod_{p^a\parallel m}(S_{p^a}^k-S_{p^{a-1}}^k),\qquad
+ \frac{D_k(X)}2\le\frac1X\sum_{X<n\le2X}S_n^k\le2D_k(X).
+\]
+The empty product is one. The multiplicity in the block lies between $X/(2m)$ and $2X/m$ by counting multiples, with exactly one if $X<m\le2X$. If $N_n\ge b>0$ throughout the block, maximize $z^k e^{-z}$ at $z=k$ to get
+\[
+ u_j\le X^{-2}+2\left(\frac{k}{e b\log X}\right)^k D_k(X).
+\]
+Here $e$ is the base of the natural logarithm. With a single $b>0$ valid on every sufficiently large block, $k=r+2$ and $D_k(X)=o(\log X)$ would suffice for (I). However an element of order $m$ gives $D_k(X)\ge m^{k-1}$ at the first dyadic $X$ with $2X\ge m$, by counting all tuples in that cyclic subgroup and weighting each by at least $1/m$. This proposal already forces finiteness. We next use complete divisor sums to control the reconstruction error uniformly even before finiteness.
+\clearpage\head{III. Reconstructing the arithmetic factor from moments}
+\step{A complete period at a finite level}
+For positive $n$ and integer $k\ge0$ put
+\[
+ A_k(n)=\frac1n\sum_{t=1}^n S_{\gcd(n,t)}^k,\qquad
+ R_k(n)=A_{k+1}(n)/A_k(n).
+\]
+For $k\ge1$, $A_k(n)=\sum_{m\mid n}J_k(m)/m$ by Step 10. These are full divisor sums, factored prime by prime. The letter $R_k$ is a ratio, distinct from the regulator $R$. Write $S=S_n$. Positivity and Cauchy--Schwarz give $1\le R_k\le R_{k+1}\le S$.
+
+Let $b$ be such that $p^b$ is the exponent of the $p$-part of $G[n]$. Omit primes with $b=0$. Reduction of $t$ to the exponent is uniform. The Chinese remainder theorem gives
+\[
+ \frac{R_k}{S}=\prod_p\frac{B_{p,k+1}}{B_{p,k}},\qquad
+ B_{p,k}=1+\sum_{i=1}^b\varphi(p^i)x_i^k,\qquad
+ x_i=\frac{S_{p^{b-i}}}{S_{p^b}}\le p^{-i}.
+\]
+There are exactly $\varphi(p^i)$ residues of valuation $b-i$ modulo $p^b$ for $1\le i\le b$. One cyclic factor at exponent $p^b$ gives the inequality. In the paired case, meaning every cyclic multiplicity is even, $x_i\le p^{-2i}$. This calculation is at a finite level and needs no bound on the whole group. The term $t=n$ itself contains $S_n^k$. This gives a way to bound the maximum from independently estimated averages. Evaluating those averages by this formula already involves the top kernel. It does not recover it from proper divisors alone.
+\step{Sharp arithmetic interval in the paired case}
+For paired $G[n]$ and $k\ge1$,
+\[
+ \boxed{\quad R_{k+1}\le S\le R_{k+1}+
+                \frac{1+4^{-k}}{3}(R_{k+1}-R_k).\quad}
+\]
+Here is a proof by adjoining primes in order. Put $t=4^{-k}$ and $C_*=(1+t)/(4+t)$. For partial products $r_0,s_0$ of the normalized factors at $k,k+1$, preserve $1-s_0\le C_*(1-r_0)$. Starting at $(1,1)$, adjoining factors $a,h_0$ suffices if $s_0(1-h_0)\le C_* r_0(1-a)$ by expansion. For one active prime suppress $p$ in $B_{p,k}$. With $a=B_{k+1}/B_k,\ h_0=B_{k+2}/B_{k+1}$,
+\[
+ \frac{1-h_0}{1-a}
+ =\frac{B_k}{B_{k+1}}
+   \frac{\sum_i\varphi(p^i)x_i^{k+1}(1-x_i)}
+        {\sum_i\varphi(p^i)x_i^k(1-x_i)}
+ \le (1+1/p)x_1 ,
+\]
+since $B_k\le B_1\le1+1/p$ by summing the geometric bound. Before an odd $p$, $r_0/s_0\ge r_0\ge\prod_{m=2}^{p-1}m/(m+1)=2/p$. Thus $(1+1/p)/p^2\le1/(2p)$ suffices.
+
+For $p=2$, if $x_1<1/4$ use $x_1\le1/16$ by pairing. Otherwise first insert $H_l=1+4^{-l}$, whose ratios satisfy $1-h_0=C_*(1-a)$ and $C_*a=1/4$. Write $B_l/H_l=1+u_l$ temporarily. For $l\ge1$, $u_l\le1/4$ by the sum from $i=2$, and $u_{l+1}\le (5/64)u_l$ since $x_i\le1/16$ there. If the remainder is nonempty its ratio of losses is at most
+$(5/64)(5/4)/(1-5/64)<1/4$, by bounding the numerator difference by $u_{k+1}$ and the denominator difference below by $u_k-u_{k+1}$. This permits the insertion since $C_*r_0/s_0\ge1/4$. Rearranging the invariant proves the claim. A single pair of order two with $n=2$ gives equality on the right, so the coefficient is optimal. A trivial kernel gives equality on the left.
+\step{A uniform error without pairing}
+Let $\lambda=1$ for arbitrary finite kernels and $\lambda=2$ for paired ones. For $\lambda k\ge3$,
+\[
+ 1\le\frac{S_n}{R_k(n)}
+ \le\prod_p B_{p,k}\le \sum_{m\ge1}\frac{\varphi(m)}{m^{\lambda k}}
+ \le 1+2^{2-\lambda k}.
+\]
+Indeed expand the finite product by unique factorization and multiplicativity of $\varphi$. For $m\ge2$ use
+\[
+ \frac{\varphi(m)}{m^{\lambda k}}\le 2^{3-\lambda k}\frac{m-1}{m^3}
+ <\frac{2^{3-\lambda k}}{m(m+1)}
+\]
+and telescope. In particular the relative precision is independent of $n$, the number of prime divisors and all primary ranks.
+
+The low moments have a genuine limitation. For paired groups with one pair of order $p$ at each prime through $y$ and $n$ their squarefree product, $R_1/S_n\to0$. The product of $B_{p,2}$ is bounded while $\prod B_{p,1}=\prod(1+(p-1)/p^2)$ diverges. Thus no fixed finite coefficient in Step 12 can work at $k=0$.
+\step{A two-scale test with arbitrarily sparse samples}
+The quantities
+\[
+ Y_m=S_m B_m
+ =\frac{1}{\Omega C m^r}\!
+ \sum_{\substack{P_1,P_2\in E(\Q)\\\pi H(P_1,P_2)\le2m\log m}}
+ \ \sum_{l=1}^{m^2}\frac{a_l}{l}
+   \exp\!\left(-\frac{l}{Am}\exp(\pi H(P_1,P_2)/m)\right)
+\]
+use rational points, the algebraic rank, local coefficients and period data. The Selmer cardinality cancels exactly. Here $H$ is F51's logarithmic height of a pair. Fix any strictly increasing positive integers $j_i$ tending to infinity. At each $j=j_i$ let $n=j!$, $k=j$ and
+\[
+ L_j=R_k(n)-1/j,\qquad
+ T_j=(1+2^{2-k})R_k(n)+1/j .
+\]
+Then both (I) and (II) hold if and only if
+\[
+ \boxed{\qquad Y_{2^j},\ Y_{2^{2j}}\ \in [L_j,T_j]
+                        \quad\text{for infinitely many tested }j.\qquad}
+\]
+Indeed $R_k\ge1$, so $T_j/L_j\to1$. Both values along successes are positive and their ratio must tend to one. By Step 1 the polynomial is nonzero and eventually positive, and the limiting ratio is $2^{\deg P}$. Thus $P$ is constant and positive. The successful $R_k(n)$ are now bounded, hence $S_{j!}$ are bounded there by Step 13. The nested kernels exhaust $G$, proving finiteness. In the limit the constant equals $M$ by the same relative estimate. This gives (I) and (II) by Steps 4 and 8. Conversely those two targets give the constant $M$ and finiteness. Eventually $S_{j!}=M$ and the two errors in Step 1 are below $1/j$, giving both inclusions for all sufficiently large $j$.
+
+A single scalar reading may confuse a change of polynomial degree with changing group size. In this test the two analytic scales are compared against exactly the same arithmetic quantity. No rank conjecture, parity law or prior bound on $G$ enters the reconstruction. The same proof works with the direct window $S_{j!}\pm 1/j$ instead of the moment interval. In particular the converse can use F51's single-order argument with $S_m\ge m$ and $j=\lfloor m^{1/(d+1)}\rfloor$ to deduce finiteness from (I) alone, then use the integer gap $M/S_n\ge2$ off the exponent multiples in Step 7.
+\step{Separate the two inequalities}
+The preceding test can be weakened to just
+\[
+ L_j\le Y_{2^j},\qquad Y_{2^{2j}}\le T_j
+\]
+at the same unbounded indices. In fact positivity of the first excludes the zero and negative cases, and the ratio of the second to the first now has upper limit at most one. This still forces degree zero. With a positive constant, boundedness of $R_k$ follows from the first inequality, and the two limits still force equality.
+
+If either (R) or (F) is given, the two bounds can even be tested on separate unbounded sequences. With (R), the first forces positivity of the constant and bounded nested kernels, hence (F). With (F), it forces eventual positivity, and the second then rules out positive degree. Thus both inputs follow. The first inequality then asks whether $M\le W$, and the second whether $W\le M$. At equality both hold eventually by the stated error. Thus on the marked curve an independent proof of the first would rule out nontrivial $G$, using $W<1+\varepsilon$ and square order. A proof of the second would supply the other inequality once the group is trivial.
+
+A weaker preliminary theorem uses only bounded relative errors. Suppose on a common unbounded sequence $R_k(j!)\le C_1 Y_{2^j}$ and $Y_{2^{2j}}\le C_2 R_k(j!)$, with fixed $C_1,C_2>0$ and $C_1C_2<2$. Then $2^{\deg P}<2$ by the same argument, so $h=r$, $G$ is finite and $M/C_1\le W\le C_2M$. In particular (I) follows. When $C_1=C_2=1$ and no slack is allowed, the converse at exact equality need not follow from the approximation error. The small explicit slack in the exact test matters. These conclusions are implications, with the two arithmetic comparisons still to be established.
+
+\textbf{Removing the restriction on the factors.} Take any fixed positive $C_1,C_2$ and suppose these weaker bounds hold eventually along a strictly increasing sequence $j_i$ with bounded successive ratios, for example $j_i=2^i$. Then the same conclusions follow. Indeed $P$ is eventually positive of degree $d$ and Step 13 now gives
+\[
+                  S_{j_i!}\asymp_E j_i^d
+\]
+with constants also depending on the bounds. Successive kernel orders therefore have bounded quotients. If infinitely many primes occur in $G$, every sufficiently large such $p$ first enters the factorial chain at some $j_{i-1}<p\le j_i$. The quotient there is divisible by $p$, a contradiction. If just finitely many occur and $G$ is infinite, one primary subgroup has unbounded exponent, hence the kernel contains an element of order $p^{v_p(j_i!)}\ge p^{\lfloor j_i/p\rfloor}$ for every $i$. This contradicts polynomial growth. It follows that $G$ is finite, $d=0$ and $M/C_1\le W\le C_2M$. Conversely, for finite $G$, $h=r$ and positive $W$, suitable fixed factors always exist by convergence. No exact calibration follows from arbitrary constants.
+\clearpage\head{IV. A signed approximation on the marked curve}
+\step{Positivity of every higher even coefficient}
+Take $E:y^2=x^3-7585x$ with the inputs of F51 Steps 5 and 16--17. In particular $c_0=0$, $F$ is even and $6820<A<7000$. The following argument does not use (R), (F) or (Z). Write
+\[
+ J(w)=F(\sqrt w)=w g(w)=w(c_2+wH(w))=w(w-u)V_*(w)
+\]
+with the simple real zero $u$ of $g$ isolated in F51. Every zero $\xi$ of $V_*$ has $\Re\xi<-11/100$. Indeed the Euler product and reflection give $|\xi|+\Re\xi\le1/2$. A violation would give $|\xi|\le0.61$ and $\Re\xi\ge-1/4$, where $|H|>52$. Thus $|\xi|=|c_2/H(\xi)|<10^{-1896}$. The only zero of $g$ there was removed.
+
+The split Mellin integral, majorized as in F51 Step 17, gives for $D\ge2$
+\[
+ \max_{|w|\le D^2}|J(w)|\le 2A^D\Gamma(1+D)\zeta(D+1/2)^2 .
+\]
+Hence $V_*$ has order at most $1/2$. It is nonpolynomial by growth on the positive axis since $L(E,1+D)\to1$. Hadamard factorization and conjugation give $V_*(w)/V_*(0)$ as an infinite product of factors $1+a_i w+b_i w^2$, with
+\[
+ a_i>0,\qquad 0\le 2b_i\le(100/11)a_i.
+\]
+For a conjugate pair, $a_i=-2\Re\xi/|\xi|^2$ and $b_i=1/|\xi|^2$. A real zero contributes just a linear factor. Put $v_j=[w^j]V_*$. All $v_j>0$ since $v_0=H(u)>245$ by the divided difference of $wH(w)$ at zero and $u$ (also for $u=0$), using F51 Step 17. Also, $g'(u)=V_*(u)$. By divided differences,
+\[
+ v_1=\sum_{k\ge0}c_{6+2k}u^k<917
+\]
+using $c_6<916$, $|u|<10^{-1896}$ and the Cauchy bounds from $|H|<3000$ on $|w|\le0.61$. Thus $\sum_i a_i<4$.
+
+For a finite subproduct $Q$ let $Q_i$ omit its $i$th factor. By differentiation,
+\[
+ (j+1)[w^{j+1}]Q\le4[w^j]Q+
+ \tfrac{100}{11}\sum_i a_i[w^{j-1}]Q_i
+ \le(4+100j/11)[w^j]Q .
+\]
+The sum counts at most $j$ linear selections per term of degree $j$. Negative indices give zero. Local uniform convergence now gives $v_{j+1}<10v_j$. Consequently
+\[
+ \boxed{\qquad c_{4+2j}=v_j-u v_{j+1}>0\quad(j\ge0).\qquad}
+\]
+The argument allows either sign for $c_2$.
+\step{Finite Dirichlet brackets with intrinsic sign}
+For integers $n\ge4096$, take $B=\lceil n/(4\log n)\rceil$, $K=n^{24}$. For $d=1,2$ put
+\[
+ J_K(w)=A^{\sqrt w}\Gamma(1+\sqrt w)\sum_{m\le K}a_m m^{-1-\sqrt w},
+ \quad
+ P_{n,d}(Y)=\sum_{j=0}^n\binom{j+d}{d}(-B^2)^j[x^{j+d}]Y(B^2+x)
+\]
+using the positive branch near $B^2$. With $D_{n,d}=P_{n,d}(J_K)$ we have
+\[
+ \boxed{\quad e^{-2.22n}<(-1)^n(D_{n,d}-c_{2d})<2^{-n}.\quad}
+\]
+First, $124\le B\le n/(3.9\log n)$ and $35000B\le n^{1.85}$ by comparison at 4096 and monotonicity. On $|w-B^2|=24B^2$, Step 16 with $D=5B$ gives $|J|\le8(35000B)^{5B}$. The Taylor tail of $J^{(d)}/d!$ at zero expanded from $B^2$ has successive majorants of ratio below $1/2$, so
+\[
+ |P_{n,d}(J)-c_{2d}|\le16(n+3)^2(35000B)^{5B}24^{-n}<e^{-.79n}.
+\]
+On $|w-B^2|=B^2/2$ one has $\Re\sqrt w\ge B/\sqrt2$, $|\sqrt w|\le2B$. Use $|a_m|\le d(m)\sqrt m$, with $d(m)$ the divisor count, to bound the omitted sum by $K^{-.68B}\zeta(1/2+(1/\sqrt2-.68)B)^2\le4K^{-.68B}$. The gamma integral gives $|\Gamma(1+\sqrt w)|\le1+(2B)!$. Cauchy's estimate for each retained coefficient gives
+\[
+ |P_{n,d}(J-J_K)|\le32(n+3)^3 2^n(14000B)^{2B}K^{-.68B}<e^{-2.4n}.
+\]
+The two exponential margins before polynomial factors are at least $\log24-5(1.85)/3.9>.806$ and $4.08-2(1.85)/3.9-\log2>2.43$. The logarithms of the polynomial factors are below $.01n$.
+
+For the lower bound expand in monomials and apply the partial binomial identity. With $k=n+d+1$, absolute convergence and Step 16 give
+\[
+ (-1)^n(P_{n,d}(J)-c_{2d})
+ =\sum_{l>n}\binom{l+d}{d}\binom{l-1}n c_{2l+2d}B^{2l}
+ \ge c_{2k} B^{2(n+1)}.
+\]
+Set $x=e^t/A$, $f(t)=x\sum_{m\ge1}a_m e^{-mx}$. Then $|f(t)|\le2Ae^{-t}$ and $f(t)\ge xe^{-x}/2$ for $x\ge3$ since $\sum_{m\ge2}2m e^{-3(m-1)}<1/2$. For $x<3$, $t<10$. On $n/64\le x\le n/32$, $t>\log n+4$. Hence
+\[
+ \frac{(2k)!}{2}c_{2k}
+ =\int_0^\infty t^{2k}f(t)\,dt
+ \ge\frac{n e^{-n/32}}{128}(\log n+4)^{2k}-2A\,10^{2k}
+ \ge\frac{n e^{-n/32}}{256}(\log n)^{2k}.
+\]
+Here $10/(\log n+4)<5/6$ and $(5/6)^{2n}<e^{-n/3}$. Using $m!\le em(m/e)^m$ by integration of $\log x$, and $(n/k)^{2k}\ge e^{-7}$, gives
+\[
+ \begin{aligned}
+ c_{2k} B^{2(n+1)}
+ &\ge\frac{n}{256 e k}e^{-n/32}(e/2)^{2k}4^{-2(n+1)}
+ (n/k)^{2k}(\log n/n)^{2d}\\
+ &\ge e^{-20}n^{-4}e^{-n/32}(e/8)^{2n}>2e^{-2.22n}.
+ \end{aligned}
+\]
+Indeed $2\log(8/e)+1/32+(20+\log2+4\log n)/n<2.22$ from $4096$ on. Subtracting the inner-circle error preserves the sign and proves both bounds.
+
+For the marked rank $r=4$ take $t_{j,1}=0$, $t_{j,2}=\Lambda S_{j!}$. The two growth estimates hold exactly when
+\[
+           D_{2j+1,d}<t_{j,d}<D_{2j,d}\qquad(d=1,2)
+\]
+at arbitrarily large common $j$. Indeed the second bracket bounds the nested kernels and forces $c_4=\Lambda M$, while the first gives $c_2=0$, hence $h=4$. Conversely those equalities with finiteness give both brackets eventually. On (R) the first is redundant. No finite list proves recurrence. This is a bound on the Dirichlet cutoff, with no claim of feasible bit complexity.
+\clearpage\head{V. Computing the marked local test}
+\step{A coordinate with an explicit logarithm}
+Use F51 Steps 11--15 with all their local, index, descent and parity inputs, $p\ge4447$, $q=p^f$, $l=q-1$ and $T=-X/Y$. Write $\beta$ for the CM generator of $\mathfrak p$ lifting $q$-power Frobenius. Inert this is $-p$ by F50. Split, the reduction of a generator is purely inseparable of degree $p$ and differs from Frobenius by an automorphism at the origin. The four rotations exhaust these automorphisms. Adjust the generator accordingly. Define
+\[
+ \mathcal L(Z)=\sum_{a\ge0}Z^{q^a}/\beta^a,\qquad
+ \mathcal L(Z(T))=\log_E(T),\qquad Z'(0)=1 .
+\]
+The coordinate and inverse are integral. For any integral series $U$ with zero constant term,
+\[
+ \mathcal L(U)-\beta^{-1}\mathcal L(U\circ[\beta])
+ =U+\beta^{-1}\{\mathcal L(U^q)-\mathcal L(U\circ[\beta])\}
+\]
+is integral. The arguments in braces agree modulo $p$ because the residue field has $q$ elements, and each $q$th power gains at least one digit. For the full $Z$ the left side vanishes. Truncating before degree $m\ge2$ changes its degree-$m$ coefficient by $-(1-\beta^{m-1})[T^m]Z$. The multiplier is a unit, proving the assertion by induction.
+
+For the primitive point $V$ of F51 put $t=Z(T(V))$. This is an eigenuniformizer. Indeed approximate each Teichm\"uller lift $\zeta$ by Gaussian integers. Formal multiplication converges coefficientwise by logarithm conjugation and remains integral, so evaluation commutes with the limit by uniform tail bounds. On $V$ the action depends only on the eventual residue. In the new coordinate it is multiplication by $\zeta$ since $\mathcal L(\zeta Z)=\zeta\mathcal L(Z)$. Torsion gives $\mathcal L(t)=0$, whence $t^l\equiv-\beta\bmod p^q$. After multiplication by $\beta/t$ the terms for $a\ge2$ have valuation $1-a+(q^a-1)/(q-1)\ge q$. Inert the ratio to the normalized parameter of F50 is in the base field and congruent to one modulo the maximal ideal since both parameters start with $T$. Taking the $l$th power therefore shows that the ratio is $1\bmod p^{q-1}$. Split only a unit rescaling is involved.
+
+Let $D=d/\omega$, and use $(j,h)=(1,1)$ and also $(p,3)$ inert. Put $n_b=j+bl$. The $t^j$ coordinate of $J_h(V)$ in the power basis is
+\[
+ \boxed{\displaystyle -\sum_{b=0}^5\binom{n_b-1}{5-b}
+       \beta^b\frac{(D^{n_b-1}H_h)(O)}{n_b!}\pmod{p^6}.}
+\]
+Truncate the primitive of the integral differential in $Z$ through degree $j+5l$ by F51 Step 15. As a formal identity the primitive is $\sum_{n\ge1}(D^{n-1}H_h)(O)\mathcal L(Z)^n/n!$. Only this finite jet is used. Evaluating the outer Taylor expansion at torsion would be unjustified. Through this degree $\mathcal L$ can be replaced by $Z+Z^q/\beta$. Collect the powers congruent to $j$ modulo $l$, then replace $t^l$ by $-\beta$. The multiplier for $n=n_b$ is
+\[
+ (-\beta)^b\sum_{i=0}^{5-b}(-1)^i\binom{n_b}{i}
+             =-\beta^b\binom{n_b-1}{5-b}.
+\]
+Even the bound $v_p(n_b!)\le6q/(p-1)$ leaves more than six digits after the power replacement. The $n=1$ term vanishes. To restore F51 first multiply by $l(17+\chi(g)^j)$. These units are conjugate in the inert case. In the old basis multiply also by $(t/t_{\rm old})^j$, invisible modulo $p^6$ inert and a unit split.
+\step{An integral recurrence with bounded working precision}
+Put $c=7585$, $u_0=1/X$, $v=-Y/X^2$. Then $v^2=u_0-cu_0^3$, $Du_0=2v$, $Dv=1-3cu_0^2$. Set $e_{2a}=u_0^a$, $e_{2a+1}=vu_0^a$, $e_{-1}=0$. The leading terms $T^m$ give an integral topological basis. Direct differentiation yields
+\[
+ D e_m=m e_{m-1}-c(m+2){\bf1}_{m\ {\rm odd}}e_{m+3}.
+\]
+The nonzero candidate inputs of $H_1,H_3$ at indices $4+4a,2+4a$ respectively are
+$-\sum_{b\in B_0}x_b^{2a+1}y_b$ and $-\sum_{b\in B_0}x_b^{2a}y_b$, by F51 Step 14. A derivative at the origin of order $N$ uses indices through $N$, dropping the highest index after each step. Given the input sums, this takes $O(N^2)$ ring operations and $O(N)$ storage.
+
+Inert, $D^p$ maps $\mathcal A=\mathcal O[[T]]$ into $p\mathcal A$. In characteristic $p$ it is a derivation by Leibniz and invariant by iterating the translation identity for $D$. Such a derivation is determined by its value at the origin by setting one argument of the identity to zero. But $D^p e_1$ has zero constant term since each differentiation changes the index by $-1\bmod4$ and $p\equiv3\bmod4$. Here $e_1$ is a parameter. For $N\ge p$,
+\[
+ D^p(p^m\mathcal A+T^{N+1}\mathcal A)
+ \subseteq p^{m+1}\mathcal A+pT^{N+1-p}\mathcal A
+\]
+by intersecting the degree and divisibility bounds on the second summand. Hence one can iterate $D^p/p$ modulo $p^m$ with just one temporary digit. Lift the current coefficients arbitrarily modulo $p^{m+1}$, apply $p$ recurrences and divide by $p$. No loss accumulates.
+
+For $n=n_b$ use $r_0=\lfloor(n-1)/p\rfloor$ inert and zero split. Compute $p^{-r_0}D^{n-1}H_h$ in blocks followed by ordinary derivatives. Divide by the unit part of $n!$, multiply by $(\beta/p)^b$, retaining $p^{b+r_0-v_p(n!)}$. Inert
+\[
+ v_p(n!)-r_0-b={\bf1}_{p\mid n}+\lfloor n/q\rfloor-b\le1,
+\]
+with equality only at $(j,b)=(1,1),(p,0)$. Split $v_p(n!)=\lfloor n/p\rfloor\le b$. Thus seven input digits and eight temporary digits suffice inert, six split, assuming the initial sums at these precisions. Inert one still needs the sixth digit of $x$ to evaluate $y-\sigma(x)$ modulo $p^6$ after $x\equiv0\bmod p^5$. The criterion of F51 is sufficient only. No uniform upper bound on the valuation of the whole sum follows.
+\clearpage\head{VI. The next eight primes}
+\step{Numerical comparison and conditional support}
+Take the next eight consecutive primes after 4567. Choose the least prime $q\equiv1\bmod p$. In the notation of F51, $m_j$ is the sum of the rounded vector entries weighted by $\binom nj$ at index $n$, reduced modulo $p$. The matrix $H_q$ is computed separately by half-polarization using the four points and their six pair sums, as specified in \texttt{records/finite52.md}. For every row,
+\[
+ m_0=m_1=m_2=m_3=0,\qquad m_4=4(a_q-2)\det H_q\ne0\pmod p .
+\]
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr@{\quad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+4583&119159&0&1085&1583&4621&101663&0&2220&2033\\
+4591&128549&500&383&3667&4637&27823&0&2575&1417\\
+4597&27583&0&856&4490&4639&102059&0&4237&1210\\
+4603&18413&134&826&19&4643&55717&62&453&176\\
+\bottomrule
+\end{tabular}
+\end{center}
+Under the earlier fixed-point assumptions the allowances are below $0.000022$ in grid units. All eight rows satisfy the test. The Lean proofs verify supplied vectors and integer equalities. The vector identification, period normalization and passage to Selmer groups require independent arithmetic input.
+
+\textbf{Conditional consequence.} With the transfer and earlier exclusions of F48--F51, the range now covers the 456 consecutive primes from 1021 through 4643. The inherited lower exclusions then confine the marked support to primes at least $4649$. A nontrivial finite $G$ has size at least $4649^2=21\,613\,201$ by the pairing. This does not enlarge any earlier precision-dependent range.
+
+On the marked inputs and (R), (F), Step 7 gives the following sharper separation for $\rho=\lim U_{j+1}/U_j$:
+\[
+ G=0\Longrightarrow 2^{-\varepsilon}<\rho<2^\varepsilon,\qquad
+ G\ne0\Longrightarrow 2^{1-(1+\varepsilon)/21\,613\,201}<\rho<2
+\]
+where the second bound uses the transfer. In particular the rank input alone makes $c_2=0$ here. Neither a finite list of primes nor the known real interval shows $G=0$ or $W=M$.
+
+\textbf{Remaining work.} The first growth estimate follows on (R), (F), (Z). A proof independent of those inputs would already have to imply finiteness. The decisive missing inequalities are the two in Step 15. The first compares actual torsion with a height sum, and the second bounds the same normalized real coefficient from above. A proof of either must avoid assuming the desired equality. Full BSD remains unresolved by these notes.
+
+\smallskip
+{\small The appendices reproduce the earlier F51 through F48 arguments. Their step numbers, open problems and cutoffs refer to the corresponding versions.}
+\clearpage
+\fancyhead[L]{\small\color{sea}APPENDIX\quad / \quad F51 AS RECORDED}
+\setcounter{itemno}{0}
+\input{history/argument51.inc}
+\end{document}

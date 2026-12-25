@@ -1,0 +1,26 @@
+step	claim	classification	Lean scope	argument	evidence	restriction
+1	Normalize the arithmetic problem	F51 expansion and clipping	shellCard, weightBound in part	main.tex Step 1	F51 Steps 1–6 and records/A52.md	Both bad signs excluded by any decay.
+2	Primary growth has a parity constraint	Kummer, all-prime parity and pairing	none	main.tex Step 2	Dokchitser–Dokchitser theorem 4.19, Cassels–Tate pairing	Dichotomy for every rational elliptic curve.
+3	A sparse lower bound from a single order	conditional lower bound for infinite G	none	main.tex Step 3	records/A52.md, F51 Step 7	Uniform polynomial loss in the degree, no lower bound on density.
+4	Exact characterization of the first target	equivalence on standard prior results	none	main.tex Step 4	records/A52.md, F51 Step 10	Sharper equivalence without assuming a recent general theorem.
+5	Sharpness within the group model	sharpness in paired model only	none	main.tex Step 5	records/A52.md	Sharp among paired models, no assertion of arithmetic realizability.
+6	An exponential bound in every rank on explicit external inputs	proved using external (R),(F),(Z)	shellBound, firstGrowth given bounds	main.tex Step 6	records/sources.md, formal Growth	Conditional universal proof of the first estimate with exponential saving.
+7	The finite gap and the rate of convergence	asymptotic under (I)	gap for divisibility, logRate given log error	main.tex Step 7	F51 Step 8, records/A52.md	Summable relative errors in the open interval.
+8	What the second condition would prove	equivalence under (I), marked bounds conditional	secondGrowth and calibrated given log error	main.tex Step 8	F49 Step 17 and Steps 4–7	Separated the two inequality directions and the coarse arithmetic gap.
+9	Arithmetic cases with both estimates	consequence of Li–Liu–Tian	none	main.tex Step 9	Li–Liu–Tian theorem 1.2, A52	Both growth estimates for an infinite arithmetic family from a known result.
+10	Count tuples before estimating the exponential	tuple counts and sufficient hypothesis	none	main.tex Step 10	records/B52.md	Positive finite bound. The fixed-moment route contains the finiteness problem.
+11	A complete period at a finite level	finite kernel identity	none	main.tex Step 11	records/G52.md and H52.md	Exact local product for arbitrary torsion kernels.
+12	Sharp arithmetic interval in the paired case	sharp for paired kernels	appendPrime, pairedLoss, affine, extremal and related contract comparison	main.tex Step 12	records/G52.md and H52.md, formal appendPrime and affine	Sharp affine interval, including all composite levels.
+13	A uniform error without pairing	uniform tail bound corrected at endpoint	none	main.tex Step 13	Steps 11–12 and records/G52.md	Uniform control in the full torsion model with no parity assumption.
+14	A two-scale test with arbitrarily sparse samples	equivalence, simultaneous comparisons open	commonScale for positive readings	main.tex Step 14	F51 Step 4 and Step 13, formal commonScale in part	A finite-data characterization on an arbitrary sampling sequence. No independent infinite sequence of successes is known in general.
+15	Separate the two inequalities	implications, both inequalities open in general	ratios, algebra only	main.tex Step 15	Steps 6–14, records/H52.md for a factorial variant	Two one-sided bounds suffice, even separate subsequences after the external inputs.
+16	Positivity of every higher even coefficient	on marked F51 analytic enclosures	none	main.tex Step 16	records/C52.md §1 and F51 Steps 16–17	All higher coefficients positive on the stated marked inputs.
+17	Finite Dirichlet brackets with intrinsic sign	signed bounds on marked inputs, recurrence open	none	main.tex Step 17	records/C52.md §§2,4 and checks/constants.wl	Strict brackets derived. No recurrence theorem for the arithmetic targets.
+18	A coordinate with an explicit logarithm	on stated CM and local data	none	main.tex Step 18	records/E52.md and F52.md, F51 Steps 11–15	Finite derivative identity conditional on the F51 setup, independent of the numerical transfer.
+19	An integral recurrence with bounded working precision	precision given input conductor sums	none	main.tex Step 19	records/F52.md and synthetic checks/models.py	Bounded working precision given the conductor sums. Simultaneous divisibility still possible.
+20	Numerical comparison and conditional support	finite computation, support conditional	16 supplied integer results	main.tex Step 20	records/finite52.md, checks, formal	Finite congruences checked. No unconditional support assertion or leading-term proof.
+OPEN-A	Arithmetic proof of (I) independent of general rank and finiteness inputs	unresolved here	none	records/progress.md	No proof	No unconditional conclusion
+OPEN-B	Both inequalities of Step 15 for all curves	unresolved here	none	records/progress.md	No proof	No unconditional conclusion
+OPEN-C	Marked exact leading value and determination of the group	unresolved here	none	records/progress.md	No proof	No unconditional conclusion
+OPEN-D	Independent exclusion of every remaining marked prime	unresolved here	none	records/progress.md	No proof	No unconditional conclusion
+OPEN-E	Lean verification of all arithmetic inputs and the whole argument	unresolved here	none	records/progress.md	No proof	No unconditional conclusion
