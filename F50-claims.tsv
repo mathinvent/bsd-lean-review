@@ -1,0 +1,26 @@
+step	claim	classification	Lean scope	argument	evidence	restriction
+1	Kummer and kernel fibres	paper proof	none	main.tex Step 1	F49 Step 1, G50	Keep the separate order check.
+2	Two-dilation graph estimate	paper proof	edge, integer inequality only	main.tex Step 2	research/second.md	Require one coprime endpoint and count degree.
+3	Every infinite residual gives limit zero	paper proof	none	main.tex Step 3	G50	Take the path limit before increasing q.
+4	Exact limiting factors for finite residuals	paper proof	none	main.tex Step 4	G50, H50	Retain exact geometric factor.
+5	Sharp bounds in the abstract and paired cases	paper proof	localRatio, integer model only	main.tex Step 5	G50, H50	Apply pairing after finiteness only.
+6	Complex height asymptotic	paper proof	none	main.tex Step 6	F47 §1, F48 Step 3, E50 and F50a	Keep the bilinear square and full height.
+7	Bounded-gap rank comparison	criterion proved on stated inputs, required inequality open	jump, cancellation only	main.tex Step 7	F50a, F50b	No global finiteness or parity assumed before the jump.
+8	Sparse countermodel and power-gap bound	paper proof	none	main.tex Step 8	F50b, parity adjustment in text	Reject arbitrary thinning of the real sample.
+9	One-sided rotated rank criterion	criterion proved on stated inputs, required inequality open	phase, normRot, nonreal, nonvanish, recurrence only	main.tex Step 9	F50a phase, E50 Gaussian, Gaussian integer induction	Positive limsup separates rank, finiteness and sign.
+10	Scalar characterization of full BSD	criterion proved on stated inputs, required inequality open	scalar, integer polynomial only	main.tex Step 10	E50, F50a, Steps 6–9	Exact characterization only.
+11	Global CM implication from inherited assumptions	conditional on inherited hypotheses	none	main.tex Step 11	B50, F40 tame40, Rubin and the parity input	Keep the forward implication only.
+12	Local log image and index	local theorem on specified CM inputs	none	main.tex Step 12	F40 §2 and B50	Rule out the projected kernel and count the graded pieces.
+13	Inert logarithm lattice	local theorem on specified CM inputs	lattice, scaled algebra only	main.tex Step 13	Steps 11–12, B50	Use the semilinear shear and check index p^4.
+14	Finite local test	local theorem on specified CM inputs	powerDepth, recurrence only	main.tex Step 14	B50 contrasted with Steps 12–13	Local equivalence, global implication only.
+15	Two residual digits and capped bound	conditional on inherited hypotheses	none	main.tex Step 15	A50 and B50 plus Steps 11–14	No new prime exclusion by this test alone.
+16	Inert simplification	local theorem on specified CM inputs	coupling, polynomial only	main.tex Step 16	check15.md and models.py	Adopt the normalized basis with the order of tests explicit.
+17	Absolute first-term dominance for m at least 3	paper argument and finite certificate on marked inputs	certifiedTail, last integer comparisons only	main.tex Step 17	D50, mellin.py, mellin.log	Proved under the marked input data with a reproducible finite calculation.
+18	Four zeros counting multiplicity under F49 bounds	conditional on inherited hypotheses	none	main.tex Step 18	F49 Step 17 and Steps 10,17	Quantitative alternative only.
+19	Oldform perturbation without multiplicativity	limitation in a modular-form space	none	main.tex Step 19	C50-addendum, D50, eta references	Analytic constraints without coefficient multiplicativity are insufficient.
+20	Forty new tame comparisons	computed, arithmetic transfer conditional	80 row statements, input vectors and integer identities only	main.tex Step 20	records/finite50.md, checks, formal	Finite congruences. Support only on transfer assumptions.
+OPEN-A	Independent lower bound on marked correlation	open	none	records/progress.md	No proof	No unconditional conclusion
+OPEN-B	Marked c2 = 0	open	none	records/progress.md	No proof	No unconditional conclusion
+OPEN-C	Marked c4 = Lambda	open	none	records/progress.md	No proof	No unconditional conclusion
+OPEN-D	Universal signed limsup bound	open	none	records/progress.md	No proof	No unconditional conclusion
+OPEN-E	Uniform successful local exclusions	open	none	records/progress.md	No proof	No unconditional conclusion

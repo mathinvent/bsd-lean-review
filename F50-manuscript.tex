@@ -1,0 +1,264 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F50}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F50}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 24 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F50. Adjacent Selmer levels and the full leading term},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom\pdfbookmark[0]{F50. Adjacent levels}{fifty}
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH NOTES \quad / \quad 24 DECEMBER 2026}\par
+{\LARGE\bfseries Adjacent Selmer levels and the full leading term\par}
+\medskip
+\textbf{Partial results.} A sharp bound separates a trivial torsion group from every nonzero one. An independent comparison uses the jumps of factorial Selmer levels. The reverse estimates, the signed leading term and the general conjecture remain open. All numbers in the two appendices retain their original scope.
+\smallskip\head{I. How much correlation can a hidden prime permit?}
+\step{Remove the visible subgroup}
+Let $E/\Q$ have rank $r$, torsion order $\tau$, $\Omega=\int_{E(\mathbf R)}|\omega_{\min}|$ for a minimal differential, finite Tamagawa product $C$ and regulator $R$ for the full abscissa height $q$. Thus $R$ is the determinant on a free basis of $(q(P+Q)-q(P)-q(Q))/2$, with empty determinant one. Write $A=\sqrt{N_E}/(2\pi)$ and
+\[
+ F(z)=A^z\Gamma(1+z)L(E,1+z)=\sum_{i\ge a}c_i z^i,\qquad
+ c_a\ne0,\qquad \Lambda=\Omega CR/\tau^2 .
+\]
+Full BSD requires $a=r$, finite $G=\Sha(E/\Q)$ and $c_r=\Lambda\#G$.
+Here $G$ is torsion with finite kernels. Kummer gives $D_n=\#\Sel_n(E)/\#E(\Q)[n]=n^r S_n$, where $S_n=\#G[n]$. For an integer candidate order $b\ge1$, set
+\[
+ T(n)=S_{bn}/S_b=D_{bn}/(n^rD_b)=\#(bG)[n].
+\]
+Indeed multiplication by $b$ maps $G[bn]$ onto $(bG)[n]$ with kernel $G[b]$, even at primes dividing $b$. Thus $\#G=b$ is equivalent to $S_b=b$ and $T\equiv1$. For example $C_p^2$ and $C_{p^2}^2$ agree at level $p$ but for $b=p$ their values $T(p)$ are $1,p^2$ respectively. Here $S_b=p^2$ in both examples, so these illustrate the quotient alone.
+\step{Compare an edge with two dilations}
+Use positive integer cutoffs $X,Y$. Put $f(n)=T(n)^2$, $H_Y=\sum_{m\le Y}m^{-2}$ and
+\[
+ N_X=\sum_{1\le n<X} f(n)f(n+1),\quad
+ B_{X,Y}=\sum_{m\le Y}m^{-2}\sum_{n\le X}f(mn)^2,\quad
+ U_{X,Y}=H_Y N_X/B_{X,Y}.
+\]
+Suppose $bG$ has an element of order $q=p^e>1$ for prime $p$. At each adjacent edge choose an endpoint $u$ prime to $p$ and call the other $v$. Coprimality gives $T(qu)=T(q)T(u)\ge q T(u)$. Since
+\[
+ 2q^3 f(u)f(v)\le 2q f(qu)f(v)\le f(qu)^2+q^2 f(v)^2 ,
+\]
+summing and using degree at most two gives $qN_X\le B_{X,Y}$ for $Y\ge q$. With a simple graph on $\{1,\ldots,X\}$ of maximum degree $d$ and the same endpoint condition the bound becomes $d B_{X,Y}/2$ for the sum over its edges times $q$. No smoothness in $n$ is needed.
+\step{Infinite residual groups}
+Take both $X,Y\to\infty$ along any path. An infinite $bG$ has elements of unbounded prime-power order. Otherwise the least common multiple of a finite list kills it, contradicting finite kernels. Step 2 gives $\limsup U_{X,Y}\le 2/q$ for each fixed such order, since $H_Y<2$. Hence the limit is zero. If $bG=0$ then $U_{X,Y}=1-1/X$. A fixed rectangle cannot distinguish this case from a cyclic group of prime order exceeding $XY$.
+\step{Exact finite local factors}
+For finite $bG$ of exponent $l$, averaging over $n\bmod l$ costs $O_{bG}(1/X)$ in each normalized mean, uniformly in $m$. The limiting law for $m$ has weights $m^{-2}/\zeta(2)$ by summability. Its divisibility probabilities are $d^{-2}$ for each divisor $d$, so the valuations at the finitely many relevant primes are independent. The Chinese remainder theorem does the same for $n$. Both means factor.
+For $p\mid l$ write $h_i=T(p^i)^2$ with $h_0=1$, $a_i=h_i-h_{i-1}$, and $J_p=\sum_{i\ge1}a_i p^{-i}$. All sums of increments terminate. The local numerator is $1+2J_p$ since at most one endpoint is a multiple. The denominator is
+\[
+ 1+\sum_{i\ge1}(h_i^2-h_{i-1}^2)p^{-i}
+ [1+p^{-1}-p^{-i-1}].
+\]
+Indeed $p^i\mid mn$ occurs for $p^i\mid n$, or $v_p(n)=i-k$ and $p^k\mid m$ for $1\le k\le i$. Summing this geometric series proves the formula. Every factor is positive, so positive limiting correlation is equivalent to finiteness.
+\step{Sharp thresholds}
+If $p\le t\le T(p)$, then $J_p\ge(t^2-1)/p$ and the local denominator is at least $1+(t^2+1)(1+1/p-1/p^2)J_p$. The quotient decreases with $J_p$ when $t\ge p$. Thus each local ratio is at most
+\[
+ L(p,t)=\frac{1+2(t^2-1)/p}{1+(t^4-1)(p^2+p-1)/p^3},
+\]
+strict unless $T(p)=t$ and there is no deeper jump. For $t=p$, the factor at two is $32/83$ and for odd $p$ it is below $7/(3p^2)$ by bounding numerator by $7p/3$ and denominator below by $p^3$. Hence
+\[
+ \boxed{\ \lim U_{X,Y}>32/83\quad\Longleftrightarrow\quad bG=0\ } .
+\]
+Among abstract torsion groups the boundary is attained exactly for $bG=C_2$. With $G$ finite and perfectly alternating, its primary cyclic factors occur in equal pairs, as do those of $bG$. Take $t=p^2$. Then $L(2,4)=128/1283$ and for $p\ge2$
+\[
+ 2/(p+1)^4 < L(p,p^2)<2/p^4 .
+\]
+Indeed its denominator lies between $p^7+p^6-p^5$ and $p^7+p^6+1$, and its numerator between $2p^3$ (inclusive) and $2p^3+1$. Cross multiplication gives both inequalities. Thus for support restricted to primes at least $P$ the sharp threshold is $L(P,P^2)$ for prime $P$, attained by $C_P^2$. Infinite groups still give zero. The strict reverse inequality for the arithmetic counts remains to be proved.
+\clearpage\head{II. A single complex direction, without prior knowledge of rank}
+\step{Rotate the height and the analytic argument together}
+Use $\xi=1$ or $\xi=(3+4i)/5$. Take integers $j\ge2$, $n=j!$, $B=nj$ and $J=16\lceil\log_2(j+1)\rceil$. Let $h$ be the multiplicative abscissa height with $h(O)=1$. Sum over rational points and set
+\[
+ T_\xi=\sum_{h(P)\le2^{BJ}}h(P)^{-\xi/B},\qquad
+ Z_\xi=\frac{T_\xi^2 F(\xi/(\pi j))}{\Omega C D_n}.
+\]
+The square here is bilinear. A squared modulus would erase the rank phase. With $d=r-a$, $W=c_a/\Lambda\in\mathbf R\setminus\{0\}$, we claim
+\[
+ Z_\xi=\frac{W}{S_n}(\pi j/\xi)^d(1+O_E(j^{-2})).
+\]
+Write $q(P)$ for the canonical quadratic form normalized by $q=\log h+O_E(1)$. Poisson summation for $\Re \xi>0$ gives the whole Gaussian sum as $\tau(\pi B/\xi)^{r/2}/\sqrt R$ times $1+O_E(e^{-c_E B})$ for these two fixed directions. Indeed the Fourier transform on the free lattice has the dual factor $\exp(-\pi^2 B q^*/\xi)$ with $\Re(1/\xi)\ge3/5$, using the principal power. Rank zero gives the constant $\tau$. Replacing $q$ by $\log h$ costs $O_E(B^{r/2-1})$ by absolute Gaussian comparison. The omitted absolute sum is at most $2^{-J\Re(\xi)/2}$ times the real height sum with exponent $-\Re(\xi)/(2B)$, hence $O_E(j^{-24/5}B^{r/2})$. Squaring, using Kummer and $F(z)=c_a z^a(1+O_E(z^2))$ by the functional equation gives the claim.
+\step{How often must the real sample work?}
+Suppose a set of good indices meets every sufficiently large $[u,\kappa u]$ for some constant $\kappa>1$. Assume $|Z_1|$ and $1/|Z_1|$ are both $o(j)$ there. Step 6 gives polynomial growth of $S_{j!}$ along these indices. An infinite $p$-primary part would have unbounded exponent and contribute at least $p^{\lfloor j/p\rfloor}$. Each primary part is therefore finite, and pairs perfectly by Cassels--Tate modulo divisibles, by primary orthogonality. Each supported prime contributes at least $p^2$ at first appearance.
+For large $p$, choose good $i\in[p/(2\kappa),p/2]$ and $k\in[p,\kappa p]$. If $G[p]\ne0$, its injection into $G[k!]/G[i!]$ gives
+\[
+ p^2\le S_{k!}/S_{i!}\ll_E (k/i)^d |Z_1(i)/Z_1(k)|=o(p^2).
+\]
+Only finitely many primes can occur, so $G$ is finite. Then $-1<d<1$ forces $d=0$. Conversely these two conclusions give both bounds everywhere eventually, for any nonzero leading coefficient.
+\step{Spacing can conceal a rank discrepancy}
+For bounds $|Z_1|^{\pm1}\ll j^\delta$, $0\le\delta<1$, it suffices to meet every large $[u,u^{1+\epsilon}]$ if $2\delta+\epsilon(\max(d,0)+\delta)<2$. Indeed for consecutive good $i<p\le k$, one has $k\le(i+1)^{1+\epsilon}$ and the upper bound on the jump is $O(i^{2\delta+\epsilon(\max(d,0)+\delta)})$. The implied constant can depend on the sampling bounds, the curve and the exponents. The same contradiction applies.
+In the abstract leading model start at $j_0=2$, take a prime $j_s<p_{s+1}<2j_s$ and put $j_{s+1}=j_s p_{s+1}$. For $G=\bigoplus_{s\ge1} C_{p_s}^2$ one has $S_{j_s!}=(j_s/2)^2$. Thus $d=2$, $W=1/(4\pi^2)$ produce leading value one at every $j_s$, despite infinite $G$. This respects even parity. It is a test of the inference only, with no elliptic realization asserted.
+\step{A one-sided rank and finiteness criterion}
+Use the nonreal $\xi$ from now on. For any approximations $|V_j-Z_\xi|\le j^{-3}$ put
+\[
+ P_j=\Re V_j-j|\Im V_j|.
+\]
+Then
+\[
+ \boxed{\quad \limsup P_j>0\quad\Longleftrightarrow\quad
+ a=r,\quad \#G<\infty,\quad c_r>0 .\quad}
+\]
+In fact $(3+4i)^2\equiv3+4i\bmod 5$ in $\Z[i]$, so every positive power has imaginary part congruent to $4$. Consequently $|\Im \xi^d|\ge5^{-|d|}$ for nonzero integer $d$, including negative powers by conjugation. For $d\ne0$ the unrounded expression $\Re Z_\xi-j|\Im Z_\xi|$ is eventually negative regardless of $S_n$. Rounding adds at most $(1+j)j^{-3}$. If $d=0$ then $P_j=W/S_n+O_E(j^{-1})$. The nested kernels exhaust $G$, giving the assertion. This requires no control on gaps between favorable indices.
+\step{One scalar inequality for the full formula}
+Define $Q_j=2\Re V_j-|V_j|^2-j|\Im V_j|$. We have $Q_j\le1$, with loss $|1-V_j|^2+j|\Im V_j|$. The same phase argument with coefficient two gives $\limsup Q_j\le0$ for $d\ne0$. When $d=0$ its limit is $2y-y^2$, with $y=W/\#G$ for finite $G$ and $y=0$ otherwise. Hence
+\[
+ \boxed{\quad\text{full BSD for }E\quad\Longleftrightarrow\quad\limsup Q_j\ge1 .\quad}
+\]
+In particular the rank and finiteness criterion alone allows the formal value $y=2$, giving $Q_j\to0$. Each height sum is finite. Each fixed-level Selmer order is an arithmetic input. Analytic evaluation can use the split Mellin series with $|a_m|\le 2m$ and absolute tail at most $4(1+A)e^{-M/A}/(e^{1/A}-1)$ after $M$ terms for $|\Re z|\le1$, by integrating $2t e^{-mt/A}/A$ against that bound over $[1,\infty)$. For fixed $j$ one can refine the component precisions to the prescribed total error using positivity of the denominator. No complexity bound is claimed. Neither this estimate nor the phase argument proves the required lower bound for $Q_j$.
+\clearpage\head{III. A local calculation for the marked curve}
+\step{Separate the global assumption from the local computation}
+Return to $E:y^2=x^3-7585x$, with rank four and the F49 support hypotheses. For a prime $p\ge4093$, take $K=\Q(i)$, $\mathfrak p\mid p$, $k=\mathcal O_K/\mathfrak p$ of degree $f$ over $\F_p$, $K_0=K_{\mathfrak p}$ and $\mathcal O=\mathcal O_{K_0}$. Put $D=K(E[\mathfrak p])$, $\Delta=\mathrm{Gal}(D/K)$ and $l=p^f-1$. In this section $D$ without an index is a field. Use the F40 inputs (archived note \texttt{tame40}, sections 1--3). The action identifies $\Delta$ with $k^\times$ and $L=D_w$ is totally ramified of degree $l$ above $\mathfrak p$. Write $\chi$ for the lifted Teichm\"uller character and $e$ for the idempotent of its Frobenius orbit over $\Z_p$. Set $\mathcal R=e\Z_p[\Delta]\simeq\mathcal O$ by $\chi$.
+ 
+Here is the global implication used below. For any elliptic unit $\eta$ in the F40 Gras comparison,
+\[
+ G[p]\ne0\quad\Longrightarrow\quad e(\eta^l)\in p^5 eU_1,\qquad
+ U_s=1+\mathfrak m_L^s .
+\]
+We write principal units as $\Z_p$-modules, so $p^5$ denotes taking a $p^5$-th power. Indeed the F40 descent inequality bounds $\dim\Sel_p$ by one plus the residual dimension of the projected class group over $k$. On the inherited parity and torsion inputs, survival gives even Selmer dimension at least six. Thus the class group component has $\mathcal R$-length at least five. The elliptic-unit index equality and the free rank-one projected global unit module give divisibility by $p^5$ there. Localization after removing the residue part gives the implication. This uses neither global finiteness nor a converse from local powers.
+\step{Two initial layers}
+Write $v(t)=1$, $v(p)=l$, with $t$ a uniformizer satisfying $\delta(t)=\chi(\delta)t$. Indeed for a generator $V$ of $E[\mathfrak p]$, $t_0=-x(V)/y(V)$ is a uniformizer by the formal group Eisenstein calculation in F40. The action modulo $t_0^2$ is via $\chi$, so take $t=l^{-1}\sum_\delta\chi(\delta)^{-1}\delta(t_0)$. Then $t^l$ is a uniformizer of $K_0$ and $1,t,\ldots,t^{l-1}$ form an integral basis. The projector $e$ acting additively retains just coefficient $1$ and, if $f=2$, coefficient $p$ (indices in this basis).
+ 
+The logarithm is injective on $eU_1$. Its possible kernel consists of $p$-power roots of unity. For $f=2$ the character on $\mu_p$, if present, has order dividing $p-1$, outside the orbit. For $f=1$ the other line in $E[p]$ is unramified and nontrivial. Otherwise $p$ divides $\#E(\F_p)$ by reduction of the \'etale line, impossible since that order is even and strictly between zero and $2p$. If $\mu_p\subset L$, the cyclotomic character and the action on the ramified line agree on inertia by the determinant, hence agree everywhere since $L/K_0$ is totally ramified. This contradicts nontriviality of the other line.
+ 
+Put $s_0=l/(p-1)+1$. On $U_{s_0}$ log and exp are inverse by convergence. Thus $e\log U_{s_0}$ in the selected coordinates is $p\mathcal O^f$. On $U_s/U_{s+1}\simeq k$ the action is $\chi^s$ modulo $p$. Exact projection for $1\le s<s_0$ retains only $s=1$ in the split case and $s=1,p$ in the inert case. Therefore $M=e\log U_1$ contains $p\mathcal O^f$ with index $p^{f^2}$.
+\step{The coupling at an inert prime}
+If $f=1$, index $p$ gives $M=\mathcal O$. Suppose $f=2$. In the selected coordinates write
+\[
+ g=e\log(1+t)=(a_0/p,b_0/p),\qquad
+ \sigma=\mathrm{Frob}_{K_0/\Q_p}.
+\]
+Both $a_0,b_0$ are units. Indeed in $\log(1+t)$ the terms of indices $p,p^2$ have depth $p-l,1-l$ respectively. Every other selected term has positive depth. If $k\equiv1$ or $p\bmod l$ and $p\mid k$, then the least possibilities are $p^2$ and $p$ respectively. Further possibilities in either class advance by $pl$. For $v_p(k)\ge3$, $k-lv_p(k)>0$ directly. Unselected terms are discarded. Thus $a_0\equiv t^l/p$ and $b_0\equiv1\bmod p$.
+ 
+The action of $c\in\mathcal R=\mathcal O$ on the coordinates is $(x,y)\mapsto(cx,\sigma(c)y)$. Modulo $p\mathcal O^2$ the orbit module $\mathcal R g$ has annihilator $p^2\mathcal O$, and hence size $p^4$. This exhausts Step 12. With $\rho=b_0/\sigma(a_0)$ we have the exact description
+\[
+ M=\mathcal R g+p\mathcal O^2
+   =\{(x,y):px\in\mathcal O,\ y-\rho\sigma(x)\in p\mathcal O\}.
+\]
+For the converse take $c=px/a_0$ and subtract $cg$.
+\step{An exact local test with at most six digits}
+Let $x$ (or $(x,y)$) denote the selected coefficient(s) of $\log(\eta^l)$. Injectivity and Step 13 show that membership in Step 11 is equivalent to
+\[
+ \begin{array}{ll}
+ f=1:& x\in p^5\mathcal O,\\[2pt]
+ f=2:& x\in p^4\mathcal O,\qquad y-\rho\sigma(x)\in p^6\mathcal O .
+ \end{array}
+\]
+The second test cannot be replaced by simultaneous divisibility by $p^4$. For instance $(0,p^5)$ belongs to $M$ but fails the second condition. This is a local example.
+ 
+Here is a finite arithmetic rule. Use $h=5$ or $6$ respectively. For $u=\eta^l$ and also $u=1+t$ when needed, set $z=u^{p^f}-1$. Each $p$-power takes depth $s$ to at least $\min(ps,s+l)$, so $v(z)\ge l+1$. Then
+\[
+ \log u\equiv p^{-f}\sum_{i=1}^{h+f-1}(-1)^{i+1}z^i/i
+                  \pmod{p^h\mathcal O_L}.
+\]
+Indeed $i-v_p(i)\ge h+f$ for every omitted $i$ since $p>h+f$. Compute the sum before division modulo $p^{h+f}$ from any lift of $u\bmod p^h$. Changing the lift changes the power by a factor in $1+p^{h+f}\mathcal O_L$. In the inert case this uses eight working digits before division. The constants $a_0,b_0$ are then known modulo $p^{h+1}$, sufficient even when $x$ has valuation $-1$ over $K_0$. This precision statement concerns input units in the specified local field with its basis fixed.
+\step{What two further digits must accomplish}
+Already rank four gives projected class length at least three, so the selected logarithm belongs to $p^3 M$ on the same arithmetic inputs. The only possible new obstruction to local $p^5$-divisibility is the image modulo $p^2$ of the following integral coordinates:
+\[
+ x/p^3\quad (f=1),\qquad
+ \big(x/p^2,(y-\rho\sigma(x))/p^4\big)\quad(f=2).
+\]
+Choose any finite nonempty list of permitted units per prime and let $I_p=1$ if every entry vanishes modulo $p^2$ for every unit at that prime, zero otherwise. With $H\ge1$, $P$ the first untreated prime ($4093$ under F49) and $L_0$ a positive integer,
+\[
+ \frac1{L_0}\sum_{n\le L_0}\min(H,D_n/n^4)
+ \le 1+(H-1)\sum_{P\le p\le L_0}\frac{\lfloor L_0/p\rfloor}{L_0}I_p .
+\]
+Indeed excess at $n$ requires a supported prime divisor and every such divisor survives the local test. Nonzero coordinates somewhere for each prime would settle this group problem. The converse fails as a deduction from length alone. The module $\mathcal R/p^3\oplus(\mathcal R/p)^2$ has length five but residual dimension three. Even complete local divisibility does not certify a nonzero global group. No marked elliptic unit is evaluated here.
+\step{Eliminate the auxiliary logarithm at inert primes}
+In the inert case choose $t^l=p$ \emph{before} computing $x,y$. This is possible because the reduction has trace zero (pair $x$ with $-x$ in the character sum). Its Frobenius satisfies $\mathrm{Fr}^2=[-p]$, so in the parameter $T=-x/y$ one has $[p](T)\equiv-T^{p^2}\bmod p$. Evaluate at $t_0$ and divide by $p t_0$. The linear coefficient is $p$ and the higher terms divisible by $p$ vanish after reduction modulo the maximal ideal. Thus $t_0^l/p\equiv1$ in the residue field. Since $t/t_0\equiv1$ as well, $t^l/p\in1+p\mathcal O$. Hensel lifting an inverse $l$-th root there gives the claimed rescaling without changing the character.
+
+In $p\log(1+t)$ the terms at $i=r_0+jl$, $r_0=1,p$, contribute $p^{j+1}/i$. For $j=3,4$ the indices are prime to $p$. For $j\ge5$, $v_p(i)\le2+\lfloor\log_p(j+1)\rfloor\le j-3$. Hence modulo $p^4$ only $j=0,1,2$ remain and
+\[
+ a_0\equiv 1+p-p^3,\quad b_0\equiv1-p^2-3p^3/2,\quad
+ \rho\equiv1-p-p^3/2 .
+\]
+The constants now lie in $\Q_p$. Twice the proposed ratio times the first residue minus twice the second is $p^4(1+p^2)$. Since $x\in p^2\mathcal O$ on the rank input, substitution preserves Step 15 modulo $p^2$. Once $x\in p^4\mathcal O$ has passed, the remaining test is simply
+\[
+                       y\equiv(1-p)\sigma(x)\pmod{p^6}.
+\]
+This last simplification need not hold before that check.
+\clearpage\head{IV. What the Euler coefficients force}
+\step{Absolute dominance down to the third moment}
+Use the marked conductor $32\cdot7585^2$, $6828<A<6830$, Dirichlet coefficients $a_n$, positive root number and $c_0=0$ from the earlier work. For real $m\ge3$, $v\ge0$ put
+\[
+ I_{m,v}(n)=\int_{e^v}^\infty(\log t-v)^m e^{-nt/A}\,dt .
+\]
+Then $\sum_{n>1}|a_n| I_{m,v}(n)<0.98 I_{m,v}(1)$. Relative to the measure $(\log t)^3 e^{-t/A}dt$ on $[1,\infty)$, the extra weight $(\log t)^{m-3}(1-v/\log t)_+^m$ is increasing. Its covariance with $e^{-(n-1)t/A}$ is nonpositive by integrating the product of differences. Thus it suffices to prove the assertion at $(3,0)$.
+
+Here are the quantitative checks. With $\mu=\log A-\gamma>8.25$, extending the cubic log integral to zero gives the strict lower bound $I_{3,0}(1)/A>\mu^3+\pi^2\mu/2-2\zeta(3)>599$ by differentiating $A^s\Gamma(1+s)$. The absolute Euler product estimate in \texttt{D50.md} gives $\sum_{n>1}|a_n|/n^2<0.254$ by separating inert primes, the eight good split primes below 101 and the Hasse tail. Thus $\log t\le t-1$ bounds the normalized sum for $n>40000$ by
+\[
+ 6(6830)^3 e^{-40000/6830}\cdot0.254/40000^2<1 .
+\]
+For $2\le n\le40000$ integration by parts gives $3\int_0^\infty u^2\sum (|a_n|/n)e^{-ne^u/A}du$. The tail above 13 is below $0.001$ by $|a_n|\le2n$ and $e^{13+s}/A>64(1+s)$. On $[0,13]$ the integer upper sum in \texttt{checks/mellin.py} is
+\[
+ 43050502617315934636145/73786976294838206464<584.
+\]
+It integrates $3u^2$ exactly on mesh $1/128$ and rounds the decreasing factors up at left endpoints, with the recurrence bounds in \texttt{D50.md}. This proves the claim since $585.001/599<0.98$. For even $m\ge4$, $c_m=2\sum a_n I_{m,0}(n)/(A m!)>0$. At $m=2,v=0$ absolute dominance fails under the F49 error bound. Indeed $a_{81}=9$ gives a lower bound $I_{2,0}(1)-Ac_2+18 I_{2,0}(81)>I_{2,0}(1)$ for the absolute remainder, using just $2<t<3$.
+\step{The only possible extra zeros near the center}
+Keep F49 Step 17's strict bounds $|2c_2|,|24(c_4-\Lambda)|<10^{-1894}$ with $\Lambda>246$. The entire function $g(w)=c_2+c_4w+c_6w^2+\cdots$ satisfies $F(z)=z^2g(z^2)$. It is strictly increasing on the nonnegative real axis by Step 17. Also $|c_i|\le4(1+A)A<2\cdot10^8$ by Step 10's whole-series bound on $|z|=1$ and Cauchy's estimate. On $|w|=10^{-1896}$,
+\[
+ |g(w)-c_4w|\le |c_2|+2\cdot10^8|w|^2/(1-|w|)<c_4 |w|.
+\]
+Rouch\'e gives exactly one zero in the disk, counted with multiplicity. Conjugation makes it real. The signs at both real endpoints are those of $w$, so the root is zero exactly for $c_2=0$ and otherwise has opposite sign to $c_2$.
+ 
+Thus inside $|z|<10^{-948}$ there are exactly four zeros counting multiplicities. Either all are central, or two are central and two are simple and noncentral. The pair is real for $c_2<0$ and purely imaginary for $c_2>0$. In the former case it is the only noncentral real pair anywhere. Excluding all distinct zeros in this punctured disk would settle the marked rank question. Even a theorem confining zeros in the critical strip to the central line would still permit the imaginary pair. No such exclusion follows from the decimal bound.
+\step{Prime powers without multiplicativity}
+Write $D_0=7585$, $h(\tau)=\eta(4\tau)^2\eta(8\tau)^2$ using Dedekind eta, and $h_d=d h(d\tau)$ for $d\mid D_0^2$. The normalized level-32 completion $H(z)$ of $h$ is even with $H(0)>0$ by eta inversion and Mellin integration. At level $32D_0^2$ the completion of $h_d$ is $(D_0/d)^z H(z)$. Thus
+\[
+ B_d=h_d+h_{D_0^2/d}-2h_{D_0},\qquad d=1517,6845
+\]
+have even completion and zero central value. All dilations in each are divisible by at least two distinct primes. They affect neither any prime-power coefficient nor the first 1516 Fourier coefficients. Put $u_d=\log(D_0/d)$ and $H=h_0+h_2z^2+\cdots$ in this display's coefficient notation. The changes at degrees two and four are
+\[
+ (h_0u_d^2,\ h_2u_d^2+h_0u_d^4/12).
+\]
+Their determinant is nonzero since $h_0>0$ and the two squared logarithms are different and nonzero. Small real perturbations can therefore move both coefficients independently inside the strict enclosures. The strict absolute margin in Step 17 survives small perturbations by convergence at $(3,0)$ and the same monotonicity argument. But coprime multiplicativity forces the perturbations to vanish at $1517=37\cdot41$ and $6845=5\cdot37^2$ since the individual bad-prime coefficients vanish. These are oldform tests of a proposed inference. They are not additional elliptic curves.
+\clearpage\head{V. The next forty primes}
+\step{Numerical comparison and conditional support}
+Take the next 40 consecutive primes after 4091. Choose the least prime $q\equiv1\bmod p$. In the notation of F49, $m_j$ is the sum of the rounded vector entries weighted by $\binom nj$ at index $n$, reduced modulo $p$. The matrix $H_q$ is computed separately by polarizing the four point evaluations, as specified in \texttt{records/finite50.md}. For every row,
+\[
+ m_0=m_1=m_2=m_3=0,\qquad m_4=4(a_q-2)\det H_q\ne0\pmod p .
+\]
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr@{\quad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+4093&49117&-438&116&679&4259&51109&450&3688&2759\\
+4099&73783&0&1610&2873&4261&42611&0&3702&2733\\
+4111&49333&444&748&791&4271&8543&0&3741&1134\\
+4127&24763&0&1977&3364&4273&17093&-244&3717&3214\\
+4129&49549&436&894&3259&4283&85661&362&4041&2064\\
+4133&24799&0&3769&2112&4289&34313&-326&2695&3996\\
+4139&33113&-184&3859&1024&4297&17189&-34&2075&1030\\
+4153&24919&0&434&984&4327&43271&0&2793&3437\\
+4157&24943&0&1880&3922&4337&60719&0&2194&810\\
+4159&91499&0&1945&3396&4339&43391&0&4038&580\\
+4177&41771&0&3731&1100&4349&8699&0&706&999\\
+4201&67217&512&2589&1589&4357&78427&0&3933&53\\
+4211&8423&0&1899&289&4363&69809&520&3323&3217\\
+4217&25303&0&3425&99&4373&8747&0&2274&809\\
+4219&168761&410&3588&3942&4391&8783&0&4378&2746\\
+4229&59207&0&2949&160&4397&61559&0&1091&3711\\
+4231&50773&-114&322&2899&4409&8819&0&1678&3097\\
+4241&25447&0&415&3659&4421&79579&0&2473&2454\\
+4243&101833&134&1876&550&4423&26539&0&2863&195\\
+4253&85061&62&1892&4190&4441&26647&0&3528&4000\\
+\bottomrule
+\end{tabular}
+\end{center}
+All grid allowances are below $0.000022$ in grid units under the fixed-point hypotheses. The Lean record covers supplied vectors and integer identities. The identification of the vectors is a separate hypothesis. We also assume the transfer that, under the marked local conditions and period identifications, vanishing of the four lower moments and this nonzero fourth moment imply $G[p]=0$.
+
+\textbf{Conditional consequence.} With the inherited exclusions, grid, normalization and arithmetic transfer in F48--F49, the marked support is confined to primes at least $4447$. In particular a finite nontrivial group has order at least $4447^2=19\,775\,809$. At $b=1$ the sharp paired threshold from Step 5 becomes
+\[
+ L(4447,4447^2)\simeq5.11286\cdot10^{-15}.
+\]
+An independent limiting correlation strictly above this would force $G=0$. No such lower bound follows from finitely many rows. The exact equalities $c_2=0$, $c_4=\Lambda$ for the trivial-group target and the general reverse estimate in Step 10 remain open.
+
+\smallskip
+{\small The following appendices reproduce the F49 and F48 arguments. Their step numbers and cutoffs refer to those earlier revisions.}
+\clearpage
+\fancyhead[L]{\small\color{sea}APPENDIX\quad / \quad F49 AS RECORDED}
+\setcounter{itemno}{0}
+\input{history/argument49.inc}
+\end{document}
