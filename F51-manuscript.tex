@@ -1,0 +1,307 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F50}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F51}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 24 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F51. Height counts and the leading term},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom\pdfbookmark[0]{F51. Height counts}{fiftyone}
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH NOTES \quad / \quad 24 DECEMBER 2026}\par
+{\LARGE\bfseries Height counts and the leading term\par}
+\medskip
+\textbf{Partial results.} A sum of positive weights detects infinite primary growth and infinitely many supported primes by the same estimate. An interior rate forces rank equality, finiteness and positive sign, and fixes the normalized leading value. The estimate on the actual counts needed to prove full BSD remains open.
+\smallskip\head{I. A finite sum of real numbers at level $n$}
+\step{Fix the normalization}
+For $E/\Q$ use the full real period $\Omega$ of the minimal differential, finite Tamagawa product $C$, torsion order $\tau$, algebraic rank $r$ and the full abscissa regulator $R$ of F50. Thus $q(P)=\log h(P)+O_E(1)$, where $h$ is multiplicative abscissa height with $h(O)=1$, and $R$ is the Gram determinant of $q$ on a free basis using polarization with division by two. Set
+\[
+ G=\Sha(E/\Q),\quad S_n=\#G[n],\quad
+ D_n=\#\Sel_n(E)/\#E(\Q)[n]=n^r S_n,\qquad
+ \Lambda=\Omega CR/\tau^2 .
+\]
+The last expression for $D_n$ is Kummer exactness. $G$ is torsion with finite kernels. Write $A=\sqrt{N_E}/(2\pi)$,
+\[
+ F(z)=A^z\Gamma(1+z)L(E,1+z)=\sum_{i\ge a}c_i z^i,\qquad c_a\ne0 .
+\]
+We seek $a=r$, $G$ finite and $c_r=\Lambda\#G$. Put
+\[
+ k(t)=\frac{e^t}{A}\sum_{m\ge1}a_m e^{-m e^t/A},\qquad
+ K(s)=\int_s^\infty k(t)\,dt=\sum_{m\ge1}\frac{a_m}{m} e^{-m e^s/A},
+\]
+where $a_m$ are the Dirichlet coefficients. By modularity $k(-t)=\epsilon k(t)$, $\epsilon$ the root number. The Mellin integral $\int e^{zt}k(t)\,dt=F(z)$ follows first by absolute convergence on the right and then by continuation. Both tails of $k$ decay like $O_E(\exp(-e^{|t|}/(2A)))$ by $|a_m|\le2m$ and reflection. In particular $\int t^i k(t)\,dt=i!c_i$ over $\mathbf R$, with $c_i=0$ below $a$.
+\step{Replace the Gaussian by a ball}
+Let $H(P,Q)=\log(h(P)h(Q))$ and $V(y)$ count ordered rational pairs with $H(P,Q)\le y$. For $r>0$ and $y\ge0$,
+\[
+ V(y)=\frac{\tau^2\pi^r y^r}{R\,r!}+O_E((1+y)^{r-1/2}).
+\]
+Indeed $q\oplus q$ has covolume $R$ in Euclidean coordinates. Translating a bounded fundamental tile at each free pair sandwiches the tiled region between balls of radii $(\sqrt y-O_E(1))_+$ and $\sqrt y+O_E(1)$, allowing a bounded squared-height error. More precisely, for the free lattice count $L(v)$ at squared radius $v$ (zero for $v<0$), a fixed $b$ gives $\tau^2 L(y-b)\le V(y)\le\tau^2 L(y+b)$. This accounts for different heights of torsion lifts. Compare volumes in dimension $2r$. For $r=0$ the count is $\tau^2$ beyond a fixed height, with $R=1$. Set $V(y)=0$ for negative arguments in all cases.
+\step{The polynomial delivered by the height count}
+Use integers $n\ge2$, $X=\log n$ and
+\[
+ P_E(X)=\sum_{i=0}^r c_i X^{r-i}/(r-i)! .
+\]
+Then
+\[
+ n^{-r}\sum_{P,Q} K(\pi H(P,Q)/n-X)
+   =\frac{\tau^2}{R}P_E(X)+O_E(n^{-1/2}(1+X)^r).
+\]
+To prove this, integrate $n^{-r}V(n(X+t)/\pi)$ against $k(t)$. Absolute integrability follows from Step 2 and both tails, justifying the interchange. For positive rank the integrated counting error satisfies the displayed bound using $\int(1+|t|)^r|k(t)|dt<\infty$. Extending the main polynomial from $t\ge-X$ to the whole line costs $O_E(e^{-n/(4A)})$. For rank zero the discrepancy is supported on $t\le-X+O_E(1/n)$ with the same negligible integral. The moment formula and the binomial theorem give $P_E$. Unlike an ordinary central sample this retains every term through degree $r$ and discards all higher terms within the error.
+\step{An explicit signed finite expression}
+Define for $X=\log n$
+\[
+ B_n=\frac1{\Omega C D_n}
+ \sum_{\substack{P,Q\in E(\Q)\\ \pi H(P,Q)\le 2nX}}
+ \sum_{m=1}^{n^2}\frac{a_m}{m}
+ \exp\left(-\frac{m}{An}\exp(\pi H(P,Q)/n)\right).
+\]
+Neither $r$ nor $R$ is required to specify it. The inner tail is uniformly $O_E(n e^{-n/A})$ by summing a geometric series. By Step 2 its total after division by $n^r$ is $O_E(n(1+X)^r e^{-n/A})$. The omitted pairs contribute in absolute value at most $n^{-r}\int_X^\infty |k(t)|V(n(X+t)/\pi)dt$ after the same division. Thus
+\[
+ \boxed{\ B_n=\frac{P_E(\log n)+O_E(n^{-1/2}(1+\log n)^r)}{\Lambda S_n}.\ }
+\]
+Alternatively the cutoff may be rounded up to an integer bound on $h(P)h(Q)$ within a factor of two of the prescribed bound, by the same tail estimate. No equality decision on a transcendental boundary is needed. No efficiency estimate for point enumeration or descent is asserted.
+\step{The marked specialization and a numerical consequence}
+On $y^2=x^3-7585x$ take the inherited $r=4$, even sign, $c_0=0$, $\Lambda=4\Omega R>246$ and F49 Step 17 enclosures. Then
+\[
+ \Lambda S_n B_n=c_4+\tfrac12 c_2(\log n)^2+
+ O_E(n^{-1/2}(1+\log n)^4).
+\]
+For $0\le X\le10^{947}$ the polynomial satisfies $|P_E(X)-\Lambda|<1/4+10^{-1894}/24$. This is a bound on the main term, with no effective onset asserted for the error. If $c_2$ is nonzero, the main term diverges in magnitude eventually, regardless of how small that coefficient is. A finite interval of agreement cannot exclude this divergence.
+\clearpage\head{II. A growth criterion for full BSD}
+\step{Give every level positive weight}
+Use positive integer block indices $j$. Write $P=P_E/\Lambda$, $d=\max(0,\deg P)$ with $d=0$ for the zero polynomial. Set
+\[
+ v_n=\min(2,\max(0,B_n)),\quad
+ U_j=\sum_{2^j<n\le2^{j+1}} 2^{-j v_n},\qquad
+ \beta=\limsup_{j\to\infty}\frac{\log_2 U_j}{j}.
+\]
+Thus $-1\le\beta\le1$. Clipping avoids cancellation and bounds negative inputs by giving them weight one. Step 4 permits replacing $B_n$ by $P(\log n)/S_n$ with error $O_E(n^{-1/3})$. The clipping map is 1-Lipschitz, so the change of each weight is by a factor between $2^{\pm O_E(j2^{-j/3})}$, uniformly on the block. More generally any uniform $o(1)$ perturbation of the $B_n$ leaves $\beta$ unchanged. A nonvanishing constant perturbation can change the result even when $G=0$ and $P=1$.
+\step{An infinite group forces maximal growth}
+Suppose $G$ is infinite. Its element orders $m$ are unbounded because $G[L]$ is finite for every fixed $L$. Take $j=\lfloor m^{1/(d+1)}\rfloor$. On every multiple of $m$ in the block, $S_n\ge m$ so that $jv_n=O_E(1)$. There are at least $\lfloor 2^j/m\rfloor$ such multiples and $m<(j+1)^{d+1}$. Hence on an unbounded sequence
+\[
+ U_j\gg_E 2^j/j^{d+1},\qquad\text{and in particular}\qquad\beta=1 .
+\]
+This direction needs no pairing. The scale is sharp among abstract groups. For the group of all $p$-power roots of unity and $P(t)=t^d$, use the exact model $B_n=P(\log n)/p^{v_p(n)}$. Multiples of the first $p$-power exceeding $j^{d+1}$ give the lower bound. For the upper bound the saturated terms contribute at most $2^{-j}$. At each remaining valuation $k$ there are at most $2^{j+1}/p^k$ terms of weight at most $\exp(-c j^{d+1}/p^k)$ with $c>0$ fixed. The sum is $O_p(2^j/j^{d+1})$ for fixed $d$, since $\sum_{k\ge0} x p^{-k}\exp(-c x p^{-k})$ is bounded for $x\ge1$ by geometric decay below one and exponential decay above.
+\step{Classify the finite groups}
+Let $G$ have order $M$ and exponent $e$ (both one for the trivial group). If $P$ is nonconstant, $S_n\le M$ implies eventual saturation at 2 or 0 according to the sign of its leading coefficient, giving $\beta=-1$ or $1$. If $P=c$ is constant, then
+\[
+ \beta=1-\min(2,\max(0,c/M)).
+\]
+Indeed $S_n=M$ exactly on multiples of $e$, which have proportion $1/e+O(2^{-j})$. They realize the smallest clipped exponent for $c>0$. The case $c\le0$ follows by uniform convergence after clipping. For $0<c<2M$, the finitely many other values of $S_n$ have a positive exponent gap, so
+\[
+ U_j\sim e^{-1}2^{j(1-c/M)}.
+\]
+Here $e^{-1}$ means the reciprocal exponent of the group. Since $P$ is a strictly positive constant exactly when $a=r$ and $c_r>0$, this proves
+\[
+ \boxed{\quad \beta=0\quad\Longleftrightarrow\quad
+            \text{full BSD for }E.\quad}
+\]
+In that case $U_j\to 1/e$. Thus convergence to any finite positive limit suffices. The value need not be specified. Conversely $-1<\beta<1$ alone gives rank, finiteness and sign but leaves a factor $1-\beta$ in the leading formula.
+\step{The count as a Dirichlet series}
+Let $L(s)=\sum_{n\ge2} n^{-s-v_n}$, distinct from the curve's $L$-function. Its abscissa of absolute convergence is exactly $\beta$. Indeed for fixed real $\sigma$ its positive block sums at $\sigma$ are comparable with $2^{-j\sigma}U_j$ up to factors depending only on $\sigma$, so the root test in $j$ applies strictly to either side. If $-1<\beta<1$, put $b_i=\min(2,c/S_i)$ in the finite constant case of Step 8. Replacing $v_n$ by $b_n$ changes $L(s)$ by a holomorphic function on $\Re s>\beta-1/2$. In fact $|v_n-b_n|\ll_E n^{-1/2}(1+\log n)^r$ and the exponential difference costs one more logarithm. By periodicity the replacement, with its first term restored, is
+\[
+ \sum_{i=1}^e e^{-(s+b_i)}\zeta(s+b_i,i/e)
+\]
+with $e$ again the group exponent and $\zeta$ the Hurwitz zeta function. It has rightmost simple pole at $\beta$ with residue $1/e$. The discarded $n=1$ term is entire. Thus, under the full formula, the residue of this series recovers the exponent even without knowing it in advance.
+\step{A sufficient pair of estimates}
+It suffices to prove both
+\[
+ U_j=o_E(2^j/j^{r+1})\ \text{for all large }j,\qquad
+ \log U_j=o(j)\ \text{on some unbounded sequence}.
+\]
+The first excludes the infinite case by $d\le r$. The second forces $\beta=0$ because the finite-case rate has a limit. A second option is to use only strictly increasing positive integer samples $j_k$ with $\log_2 j_{k+1}=o(j_k)$ and require $\limsup_k j_k^{-1}\log_2 U_{j_k}=0$. Indeed for an unbounded order $m$ take the last $j_k\le m^{1/(d+1)}$. Then $\log_2 m\le(d+1)\log_2 j_{k+1}=o(j_k)$ and the multiples still force sampled rate one. Under BSD both options hold.
+ 
+The accompanying records give the pairing refinement and sparse counterexamples. These implications supply no estimate sufficient to prove the arithmetic hypotheses. In particular replacing $U_j$ by an exponential of an average discards the contribution of rare multiples. These reductions do not establish F50 Step 10's lower bound.
+\clearpage\head{III. One more digit at the marked curve}
+\step{Lift the first local condition}
+Throughout this section take the marked curve, $p\ge4447$ prime and the CM, descent, parity, index and local inputs of F40--F42 and F50. In particular use \texttt{tame40} sections 2, 3 and 6. We do not use the finite numerical support transfer here. We recall the notation to specify the maps. Put $K=\Q(i)$, $\mathfrak p\mid p$, $k=\mathcal O_K/\mathfrak p$, $f=[k:\F_p]$, $\mathcal O=\mathcal O_{K_{\mathfrak p}}$, $l=p^f-1$, $D=K(E[\mathfrak p])$. Locally $D_w/K_{\mathfrak p}$ is totally ramified of degree $l$. In this section $e$ projects onto the orbit of the Teichm\"uller character $\chi$ in $\Z_p[\mathrm{Gal}(D/K)]$, with $e$-ring $\mathcal O$. Write $A_0=e\mathrm{Cl}(D)[p^\infty]$, $b=\ell_{\mathcal O}A_0$, $U=\mathcal O u$ for the projected completed global units, and $s=\dim_{\F_p}\Sel_p(E/\Q)$. Thus $b\ge s-1$, and the elliptic units generate $p^bU$ in this component.
+
+Use $t$ of F50 Steps 12 and 16, normalized by $t^l=p$ if inert. In the basis of powers of $t$, $M=e\log(1+\mathfrak m_w)$ has coordinates $x$ at index 1 and also $y$ at index $p$ if inert. The map
+\[
+ \lambda:M\longrightarrow\mathcal O,\qquad
+ \lambda=x\ (f=1),\qquad\lambda=px\ (f=2)
+\]
+is linear and onto by F50. Modulo $p$ it has the same kernel as the coefficient of $t$ in the principal unit modulo $t^2$. Split, both are nonzero on a line. Inert, $e\log(1+t)$ is nonzero under both tests, and the deep part $p\mathcal O^2=e\log(1+\mathfrak m_w^{p+2})$ vanishes under both. These generate $M$ over $\mathcal O$.
+
+Let $C_n$ be the kernel of the divisor map from $e(D^\times/D^{\times p^n})$ to $e(\mathrm{Div}(D)/p^n)$. Dividing the divisor by $p^n$ gives
+\[
+ 0\longrightarrow U/p^n U\longrightarrow C_n\longrightarrow A_0[p^n]\longrightarrow0.
+\]
+Remove the local valuation by a $p^n$-th power, then remove the residue by Teichm\"uller splitting. Projection and log define localization to $M/p^nM$ since two valuation adjustments differ by a unit power. Define $\mathcal B_n=\ker(\lambda\circ\mathrm{loc}_w:C_n\to\mathcal O/p^n)$. By the dual Kummer identification and the first-layer criterion of F41, \texttt{tame41} sections 2, 4 and 9, $\dim_k\mathcal B_1=s$. This uses the conjugate line in the split case and the conjugate scalar action in the inert case. We make no higher Selmer identification.
+\step{Measure the whole lift}
+Set $J=\mathrm{Frac}(\mathcal O)/\mathcal O$, $\alpha=v_p(\lambda(\mathrm{loc}_w u))$ with $v_p(0)=\infty$. Then
+\[
+ \ell_{\mathcal O}\mathcal B_\infty=b+\alpha\ge s,\qquad
+ b+\alpha=s\quad\Longleftrightarrow\quad
+ \operatorname{im}(\mathcal B_2\to\mathcal B_1)=0
+\]
+for the reduction arrow. Indeed take direct limits under raising representatives to $p$. The outside maps are multiplication by $p$ on unit quotients and inclusion on classes, both injective. We obtain $0\to J\to C_\infty\to A_0\to0$, with $\mathcal B_\infty=\ker(C_\infty\to J)$. Every element killed by $p^n$ in $C_\infty$ comes from $C_n$ since its class lifts there and the difference lies in $J[p^n]$. This gives $\mathcal B_n=\mathcal B_\infty[p^n]$.
+
+For finite $\alpha$, the map on $J$ is onto with kernel of length $\alpha$, so $\mathcal B_\infty$ surjects onto $A_0$ with precisely that kernel. For infinite $\alpha$ it contains $J$. In either case its length dominates that of $\mathcal B_1$. Equality means the whole kernel is killed by $p$. Reduction from level two becomes multiplication by $p$ in the limit. Any element of order greater than $p$ gives one of order $p^2$ by scaling, proving the criterion.
+\step{Strengthen the local exclusion}
+For each permitted elliptic unit use the selected coefficients of $\log(\eta^l)$ as in F50. The factor $l$ is a unit. The least valuation of $\lambda$ on these units is $b+\alpha$ by the index statement. Thus
+\[
+ f=1:\ x\in p^s\mathcal O,\qquad
+ f=2:\ x\in p^{s-1}\mathcal O,\quad y-\sigma(x)\in p^s\mathcal O,
+\]
+where $\sigma$ is unramified Frobenius. Indeed F50 gives $y-\rho\sigma(x)\in p^{b+1}\mathcal O$ with $\rho\equiv1\bmod p$. Both $b+1\ge s$ and the stronger bound on $x$ are essential for removing $\rho$. On the rank and torsion inputs $s=4+\dim_{\F_p}G[p]$, even by the inherited parity input. Hence the entries
+\[
+ \boxed{\quad x/p^4\ (f=1),\qquad
+       \big(x/p^3,\ (y-\sigma(x))/p^4\big)\ (f=2)\quad}
+\]
+are integral. A single nonzero entry modulo $p^2$ implies $G[p]=0$. Compared with F50 the first test reaches one digit farther. For a generator the first entry is nonzero modulo $p$ exactly when $s=4$ and the reduction in Step 12 vanishes. There is no implication from a zero entry alone to nontrivial $G[p]$.
+\step{Two rational differentials}
+Use the F42 conductor $\mathfrak f$ and character $\varepsilon$ with $\psi((a))=\varepsilon(a)a$ and $\varepsilon(v)=v^{-1}$ on $\mu_4$. Take a primitive conductor point $R_0$, $Q_a=[a]R_0$, $B_0=\ker\varepsilon$ in $(\mathcal O_K/\mathfrak f)^\times$, and write $Q_b=(x_b,y_b)$. With $\omega=dX/(2Y)$, use
+\[
+ H_1=-\sum_{b\in B_0}\frac{x_b y_b}{X^2-x_b^2},\quad
+ H_3=-\sum_{b\in B_0}\frac{X y_b}{X^2-x_b^2},\quad
+ J_h(P)=\int_O^P H_h\omega,\qquad h=1,3 .
+\]
+The functions are over $K$ by permutation, with integral expansions at $O$. The integrals are formal primitives convergent in the open unit disc. At $-Q_a$, $a=vb$ for $v\in\mu_4$, the residues of $H_h\omega$ are $\varepsilon(a)^{-h}/4$. Indeed $d(X^2)=4XY\omega$ and $(X,Y)=(v^2x_b,-v y_b)$ there. The poles are simple and distinct by the F42 conductor conditions.
+
+For $g=4+i$ take the generating norm of F40. Use the base ray argument of F42, \texttt{tame42} sections 2--4, with no added factors. Its weighted conclusion for nonempty sets is unused. Choose the matching generator or its ray translate and write $\eta^{12}=\prod_b\Theta_g(V+Q_b)$ for the primitive CRT components $V\in E[\mathfrak p]$ and $R_0$. The classes fixing $D$ have representatives $(b,1)$, each occurring once. Put
+\[
+ B(P)=\tfrac1{12}\sum_b\log\frac{\Theta_g(P+Q_b)}{\Theta_g(Q_b)},\qquad
+ B_h(P)=\tfrac14\sum_{v\in\mu_4}v^{-h}B([v]P).
+\]
+For $\Gamma_g\omega=\tfrac1{12}d\log\Theta_g$ we get, up to a constant $d_h$,
+\[
+ \frac{dB_h}{\omega}
+ =\tfrac14\sum_a\varepsilon(a)^{-h}\Gamma_g(P+Q_a)
+ =17H_h(P)-g\varepsilon(g)^h H_h([g]P)+d_h.
+\]
+The first identity uses $\Gamma_g([v]P)=v^{-1}\Gamma_g(P)$ and $a=v^{-1}b$. For the second, the divisor divided by twelve is $17[O]-\sum_{T\in E[g]}[T]$. In the pullback term, $[g](T-Q_a)=-Q_{ga}$, giving the same negative residues after multiplication by $\varepsilon(g)^h$. Subtraction leaves no poles. The integrated constant is $d_h\log_E(P)$ and vanishes at $V$ by torsion. Consequently
+\[
+ B_h(V)=17J_h(V)-\varepsilon(g)^h J_h([g]V).
+\]
+No deduction about the value of a derivative from the size of a logarithm is required.
+\step{Five or eleven differential coefficients}
+The product of constants in Step 14 lies in $K$ and disappears from the selected coefficients of the log after raising to $l$. Rotation of $V$ multiplies $t$ by $v$ under the corresponding local automorphism. Thus the coefficient of $t^j$ in $B(V)$ equals that of $B_h(V)$ for $j\equiv h\bmod4$. At $j=1$ and also $j=p$ if inert, replace $x,y$ respectively by the coefficients of $J_1(V),J_3(V)$. To recover the originals multiply by
+\[
+                 l(17+\chi(g)^j).
+\]
+Here $\chi(g)$ denotes the Teichm\"uller lift of the residue of $g$, since the automorphism sends $V$ to $[g]V$, and $\varepsilon(g)=-1$ in the norm convention of F42. The factors are units by $N(17+g)=442$, and inert they are conjugate, preserving even the coupled test.
+
+Lift $t$ to $Z(T)$ in $T=-X/Y$ by the F50 averaging formula with Gaussian integer representatives acting by formal multiplication, including the inert rescaling. The linear coefficient is a unit by reduction of the average. Use its integral compositional inverse and write $H_h\omega=\sum_{m\ge0}d_{h,m}Z^m\,dZ$. The replacement coefficient is
+\[
+              \sum_{a=0}^5\frac{d_{h,j+al-1}(t^l)^a}{j+al}\pmod{p^6}.
+\]
+Indeed the omitted terms have valuation at least $a-v_p(j+al)$. The denominators for $a=6,7,8$ are units. For $a\ge9$ use $v_p(j+al)\le 2+\lfloor\log_p(a+1)\rfloor\le a-6$. The coefficient $d_{1,0}$ is zero since $H_1(O)=0$. This leaves at most five coefficients split and eleven inert. In the fixed coordinate, they suffice modulo $p^7$. Indeed the only negative net valuations occur inert for $(j,a)=(1,1),(p,0)$, both $-1$. In the first of these cancel $t^l=p$ against the denominator $p^2$ before reducing precision. This bounds the number of requested coefficients, not the cost of generating the expansions. No uniform nonvanishing is obtained.
+\clearpage\head{IV. A reciprocal series at the ordinary point $s=2$}
+\step{Independent broad coefficient bounds}
+Keep the marked inputs of Step 5, including
+$\max(|2c_2|,|24(c_4-\Lambda)|)<10^{-1894}$. Here $6820<A=2\sqrt2\cdot7585/\pi<7000$. By evenness define entire functions
+\[
+ g(w)=F(\sqrt w)/w=c_2+wH(w),\qquad
+ H(w)=\sum_{j\ge0}c_{4+2j}w^j.
+\]
+We need $246<c_4<247$ and $|c_{4+2j}-v_j|<1$ for $0\le j\le7$, where
+\[
+ (v_0,\ldots,v_7)=(246,915,1519,1515,1030,514,197,60).
+\]
+Here is a separate low-precision certificate. On $[0,13]$ integrate $2k(t)t^{2i}/(2i)!$ by interpolating on 52 panels of width $1/4$ with 17 equally spaced nodes per panel. On the complex unit circle around any such $t$, put $x=e^t/A$. The real part of the complex argument of the exponential decay exceeds $x/6$ and its modulus is below $3x$. Thus the integrand is bounded by $2(3x)2(6/x)^2 e^{t+1}<10^7$ using $|a_m|\le2m$ and $\sum m e^{-my}\le y^{-2}$. Cauchy's estimate and the interpolation remainder give integrated error at most $13\cdot10^7/4^{17}<0.008$.
+
+The integer algorithm in \texttt{checks/jet.py} uses $10^{50}$ as scale, at most 400000 Fourier terms and the exact integrated Lagrange weights. The node, Fourier tail and outer tail estimates in \texttt{records/D51.md}, section 5, give total error including interpolation below $0.009$. Floors of 1000 times the computed values in order were
+\[
+ 246072,\ 914728,\ 1518755,\ 1514860,\ 1030342,\ 513907,\ 197207,\ 60260 .
+\]
+This proves the broad bounds only. The much narrower intervals remain inherited.
+\step{Isolate one real zero in a larger disk}
+For $|z|\le2$, integrating the positive majorant on $t\ge0$ and extending after substituting $x=e^t/A$ gives
+$|F(z)|\le2A^2\Gamma(3)\zeta(5/2)^2<6\cdot10^8$
+by $|a_m|\le d(m)\sqrt m$, with $d(m)$ the divisor count. Hence $|c_{2k}|\le6\cdot10^8/4^k$. Set $r_0=61/100$ and $W(w)=246(1+10w/27)^{10}$. On $|w|\le r_0$, putting $v_8=v_9=v_{10}=0$,
+\[
+ |H-W|\le
+ \sum_{j=0}^{10}(1+|v_j-[w^j]W|)r_0^j+
+ \frac{6\cdot10^8(r_0/4)^{10}}{r_0^2(1-r_0/4)}
+ <28+13 .
+\]
+All unknown coefficients of $H$ from $j=8$ on are in the last fraction. For $8\le j\le10$ only the corresponding coefficients of $W$ are needed in the sum, where the three extra unit allowances are slack. This gives $|H|<3000$ and, if $\Re w\ge-1/4$, $|H|>52$ since $246(49/54)^{10}>93$.
+
+Every zero of $g$ in $|w-1|\le5/4$ has $|\Re\sqrt w|\le1/2$ by the absolute Euler product on the right and reflection on the left. Thus $2\Re w\le1-2|w|$, and $|w|^2+2|w|\le25/16$ implies $|w|<r_0$. Also $\Re w\ge-1/4$. The lower bound on $H$ confines all such zeros to $|w|<10^{-1896}$. On that small circle $|wH|>|c_2|$, so Rouch\'e gives exactly one simple zero $u$, real by conjugation. Cauchy's bound $|H'|<6000$ for $|w|\le0.01$ now gives
+\[
+ \operatorname{sgn}(u)=-\operatorname{sgn}(c_2),\qquad
+ |u|<2.04\cdot10^{-1897},\qquad 245<g'(u)<248.
+\]
+Indeed $H(u)>245.9$ and $g'(u)=H(u)+uH'(u)$. This includes $u=0$.
+\step{A finite sum using the inverse Euler factors}
+Let $\mu_E$ be multiplicative with local polynomials $1-a_pT+pT^2$ at good primes and 1 at the additive primes $2,5,37,41$. For integers $n\ge1$ put
+\[
+ T_n=\sum_{m\le10^{10n}}\frac{\mu_E(m)}m
+ [x^n]\frac{(1-x)(Am)^{-\sqrt{1-x}}}{\Gamma(1+\sqrt{1-x})}.
+\]
+Then
+\[
+ \boxed{\quad \left|T_n-\frac{(1-u)^{-n-1}}{g'(u)}\right|
+                   <133000(4/5)^n.\quad}
+\]
+To see this, first bound $1/g(w)$ on $|w-1|=5/4$. If $|w|\le r_0$ then $|w|\ge1/4$ and $|g(w)|>12$. Otherwise write $\sqrt w=\sigma+it$ with $\sigma\ge0$. Then $|\sqrt w|\le1.5$ and
+\[
+ \sigma^2=\tfrac12(|w|+(|w|^2-9/16)/2)>0.505^2 .
+\]
+Thus $|1/L(E,1+\sqrt w)|\le\zeta(1/2+\sigma)^2<201^2$. The gamma product and the integral for $\Gamma(1+\sigma)$ over $[1,2]$ give
+$|\Gamma(1+\sigma+it)|\ge e^{-2-t^2\zeta(2)/2}>1/100$.
+Since $A^\sigma>80$, $|1/g|<120000$. Subtract $1/(g'(u)(1-u-x))$ from $1/g(1-x)$. The removed term has modulus below one on the boundary and the difference is holomorphic on a neighborhood of the closed disk by Step 17. Cauchy's estimate gives coefficient error below $130000(4/5)^n$.
+
+Finally on $|x|=1/10$ the principal root has real part above $0.94$. The reciprocal Euler product converges absolutely there. Since $|\mu_E(m)|\le d(m)\sqrt m$, its omitted contribution with the other factors has modulus at most $110K^{-1/5}\zeta(1.24)^2<3000K^{-1/5}$ for $K=10^{10n}$. This adds at most $3000\cdot10^{-n}$ to the coefficient error. Only this small circle uses a choice of square root for the termwise calculation.
+\step{Tests for the central order and the leading value}
+The estimate gives the following marked equivalences, each using arbitrarily large integers $n$:
+\[
+ \begin{aligned}
+ c_2=0 &\iff |T_{n+1}-T_n|\le(9/10)^n \text{ infinitely often},\\
+ c_2=0,\ c_4=\Lambda
+       &\iff |\Lambda T_n-1|\le(9/10)^n \text{ infinitely often}.
+ \end{aligned}
+\]
+Indeed for $q=(1-u)^{-1}>0.99$ the first difference has main term
+$(q-1)q^{n+1}/g'(u)$ and error below $266000(4/5)^n$. If $q\ne1$ this main term eventually exceeds the threshold in absolute value by an arbitrarily large factor. For the second test, $T_n$ tends to zero for $u<0$, to positive infinity for $u>0$, and to $1/c_4$ for $u=0$, with the required exponential precision in the last case.
+
+An even coarser test for $c_2=0$ is $(500T_n-1)(1-125T_n)>0$ infinitely often, by the same trichotomy. However the inequality holds throughout $100\le n\le10^{1895}$ in all three cases allowed by the bounds. Indeed $|(n+1)\log(1-u)|<0.021$, the main term lies between $0.97/248$ and $1.03/245$, and the error is less than $0.000028$. For a weaker joint test it suffices that $|\sum_{k=n}^{2n-1}(1-\Lambda T_k)|\le\sqrt n$ infinitely often. Divide by $n$ and use the same three limits. Conversely, in the joint case the absolute sum is at most $665000\Lambda(4/5)^n$.
+
+None of these recurrences has been established independently. The second equivalence targets the value predicted for a trivial group. An independent proof about the group is still necessary.
+\clearpage\head{V. The next sixteen primes}
+\step{Numerical comparison and conditional support}
+Take the next 16 consecutive primes after 4441. Choose the least prime $q\equiv1\bmod p$. In the notation of F50, $m_j$ is the sum of the rounded vector entries weighted by $\binom nj$ at index $n$, reduced modulo $p$. The matrix $H_q$ is computed separately by half-polarizing evaluations on the four points and all six pairwise sums, as specified in \texttt{records/finite51.md}. For every row,
+\[
+ m_0=m_1=m_2=m_3=0,\qquad m_4=4(a_q-2)\det H_q\ne0\pmod p .
+\]
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr@{\quad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+4447&17789&-20&14&1718&4513&45131&0&1772&2035\\
+4451&89021&170&2872&1223&4517&27103&0&23&1691\\
+4457&115883&0&2565&2465&4519&18077&-268&2897&2102\\
+4463&62483&0&4401&3355&4523&54277&388&3599&597\\
+4481&8963&0&4039&3416&4547&27283&0&24&4544\\
+4483&98627&0&2474&3053&4549&45491&0&2533&252\\
+4493&26959&0&939&3814&4561&27367&0&2671&3657\\
+4507&27043&0&331&522&4567&18269&260&2985&3229\\
+\bottomrule
+\end{tabular}
+\end{center}
+All grid allowances are below $0.000022$ in grid units under the fixed-point hypotheses. The Lean record covers supplied vectors and integer identities. The identification of those vectors and the transfer from the numerical comparison to Selmer groups are separate hypotheses.
+
+\textbf{Conditional consequence.} With the inherited exclusions, grid, normalization and arithmetic transfer in F48--F50, the marked support is confined to primes at least $4583$. In particular a finite nontrivial group has order at least $4583^2=21\,003\,889$. At $b=1$ the sharp paired threshold from F50 Step 5 becomes
+\[
+ L(4583,4583^2)\simeq4.53248\cdot10^{-15}.
+\]
+An independent limiting correlation strictly above this would force $G=0$. No such lower bound follows from finitely many rows. A different target follows from Steps 5 and 8. On the inherited marked inputs, $|\beta|<1/2$ already forces $a=4$ and $G=0$, even without using the transferred prime range. Indeed $c_4/\Lambda<1+10^{-1894}$ and a nontrivial finite group has square order at least four by the pairing. With this coarse bound alone the exact coefficient still requires $\beta=0$.
+
+The exact equalities $c_2=0$, $c_4=\Lambda$ for the trivial-group target and the general estimates in Step 10 remain open.
+
+\smallskip
+{\small The following appendices reproduce the F50, F49 and F48 arguments. Their step numbers and cutoffs refer to those earlier revisions.}
+\clearpage
+\fancyhead[L]{\small\color{sea}APPENDIX\quad / \quad F50 AS RECORDED}
+\setcounter{itemno}{0}
+\input{history/argument50.inc}
+\end{document}

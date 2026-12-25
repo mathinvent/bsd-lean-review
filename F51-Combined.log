@@ -1,0 +1,45 @@
+'F51.fibre' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F51.blockUpper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F51.multipleCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F51.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F51.positiveRate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F51.marked' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F51.untwist' depends on axioms: [propext, Quot.sound]
+'F51.twoDigits' depends on axioms: [propext]
+'F51.noLift' depends on axioms: [propext]
+'F51.window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F51.recurring' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F51.consecutive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F51.boundary' depends on axioms: [propext]
+'F51.at4447' does not depend on any axioms
+'F51.ratio4447' does not depend on any axioms
+'F51.at4451' does not depend on any axioms
+'F51.ratio4451' does not depend on any axioms
+'F51.at4457' does not depend on any axioms
+'F51.ratio4457' does not depend on any axioms
+'F51.at4463' does not depend on any axioms
+'F51.ratio4463' does not depend on any axioms
+'F51.at4481' does not depend on any axioms
+'F51.ratio4481' does not depend on any axioms
+'F51.at4483' does not depend on any axioms
+'F51.ratio4483' does not depend on any axioms
+'F51.at4493' does not depend on any axioms
+'F51.ratio4493' does not depend on any axioms
+'F51.at4507' does not depend on any axioms
+'F51.ratio4507' does not depend on any axioms
+'F51.at4513' does not depend on any axioms
+'F51.ratio4513' does not depend on any axioms
+'F51.at4517' does not depend on any axioms
+'F51.ratio4517' does not depend on any axioms
+'F51.at4519' does not depend on any axioms
+'F51.ratio4519' does not depend on any axioms
+'F51.at4523' does not depend on any axioms
+'F51.ratio4523' does not depend on any axioms
+'F51.at4547' does not depend on any axioms
+'F51.ratio4547' does not depend on any axioms
+'F51.at4549' does not depend on any axioms
+'F51.ratio4549' does not depend on any axioms
+'F51.at4561' does not depend on any axioms
+'F51.ratio4561' does not depend on any axioms
+'F51.at4567' does not depend on any axioms
+'F51.ratio4567' does not depend on any axioms

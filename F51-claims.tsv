@@ -1,0 +1,26 @@
+step	claim	classification	Lean scope	argument	evidence	restriction
+1	Fix the normalization	paper proof on standard inputs	none	main.tex Step 1	F50 §§I–II, F49 analytic49	Keep both signs and ordered pairs.
+2	Replace the Gaussian by a ball	paper proof on standard inputs	none	main.tex Step 2	F48 height normalization, initial.md	Absolute error, independent of G.
+3	The polynomial delivered by the height count	paper proof on standard inputs	none	main.tex Step 3	Steps 1–2	No assumption about Sha or either rank inequality.
+4	An explicit signed finite expression	paper proof on standard inputs	none	main.tex Step 4	Steps 2–3	Finite real sum. Rounding the height cutoff upward is harmless.
+5	The marked specialization and a numerical consequence	on inherited marked enclosures and rank	marked, finite difference identity only	main.tex Step 5	F49 Step 17, F50 Steps 17–18	Explicit coefficient control only, no effective lattice cutoff.
+6	Give every level positive weight	criterion or component proved, arithmetic estimate open	blockUpper, positiveRate in part	main.tex Step 6	research/second.md, G51 and H51	Use the nonlinear weight first, then sum.
+7	An infinite group forces maximal growth	criterion or component proved, arithmetic estimate open	fibre, multipleCount in part	main.tex Step 7	G51, H51	Sharp growth obstruction in the torsion model.
+8	Classify the finite groups	criterion or component proved, arithmetic estimate open	rate, real limit sandwich only	main.tex Step 8	Steps 6–7, G51	Positive limiting constant is free. Rate zero remains unproved on the arithmetic family.
+9	The count as a Dirichlet series	criterion or component proved, arithmetic estimate open	none	main.tex Step 9	Step 8, Hurwitz zeta residue	Use periodic coefficients only after finiteness.
+10	A sufficient pair of estimates	criterion or component proved, arithmetic estimate open	none	main.tex Step 10	G51 and H51	A small-o upper estimate and sparse nondecay are enough, neither proved in general.
+11	Lift the first local condition	on specified CM and descent inputs	none	main.tex Step 11	records/F51.md and F41 local note	First level identified on F41 inputs. Higher levels are auxiliary.
+12	Measure the whole lift	on specified CM and descent inputs	noLift, implication on primary modules	main.tex Step 12	records/F51.md, formal noLift	Length and equality criterion on the given inputs.
+13	Strengthen the local exclusion	on specified CM and descent inputs	untwist, twoDigits over commutative rings	main.tex Step 13	records/E51.md and F51.md, formal untwist and twoDigits	Earlier first coordinate strengthened on the arithmetic hypotheses.
+14	Two rational differentials	on specified CM and descent inputs	none	main.tex Step 14	records/E51.md, F42 section 3	Identity of primitives at the specified torsion point under ray and generator inputs.
+15	Five or eleven differential coefficients	on specified CM and descent inputs	none	main.tex Step 15	records/E51.md and F50 Steps 12–16	Finite formula. No numerical evaluation or all-prime assertion.
+16	Independent broad coefficient bounds	analytic estimate and finite certificate on marked curve	none	main.tex Step 16	records/D51.md section 5, checks/jet.py	Broad bounds reproduced independently of the high precision values.
+17	Isolate one real zero in a larger disk	on marked analytic inputs and Step 16	boundary, integer comparisons only	main.tex Step 17	records/D51.md section 1, checks/models.py, constants.wl	One isolated simple zero of g. Its equality to zero remains open.
+18	A finite sum using the inverse Euler factors	on marked analytic inputs and Step 16	boundary, integer comparisons only	main.tex Step 18	records/D51.md sections 2 and 3, formal boundary in part	Effective estimate from finitely many Euler data at each index, with impractical cutoff.
+19	Tests for the central order and the leading value	equivalences on Step 18, recurrence open	window, recurring, consecutive in part	main.tex Step 19	records/D51.md, formal window, recurring and consecutive in part	Exact criteria with a quantitative limit on finite inference.
+20	Numerical comparison and conditional support	computed, arithmetic transfer conditional	32 statements on supplied rows	main.tex Step 20	records/finite51.md, checks, formal	Finite congruences. Support only on transfer assumptions.
+OPEN-A	Uniform bound on positive sums	open	none	records/progress.md	No proof	No unconditional conclusion
+OPEN-B	Marked c2 = 0	open	none	records/progress.md	No proof	No unconditional conclusion
+OPEN-C	Marked c4 = Lambda	open	none	records/progress.md	No proof	No unconditional conclusion
+OPEN-D	Independent exclusion of every remaining prime	open	none	records/progress.md	No proof	No unconditional conclusion
+OPEN-E	Universal rank, finiteness and exact leading value	open	none	records/progress.md	No proof	No unconditional conclusion
