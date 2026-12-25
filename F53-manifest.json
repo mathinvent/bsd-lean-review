@@ -1,0 +1,3382 @@
+{
+  "schema_version": 1,
+  "round_id": "BSD-F53",
+  "target_revision": "dd6002403d0b4f9478e06ee8f71c1bab75dd9cb2344177e6de5e1d074a1edc24",
+  "inventory_reviewed": true,
+  "records": [
+    {
+      "path": "README.md",
+      "sha256": "89295b5924daf0cc5abfc7a8d7cae1df2d54facdaf6f69ed2894ea8331437543",
+      "kind": "checkpoint"
+    },
+    {
+      "path": "checks/audit.py",
+      "sha256": "5dd8e1a9d81c1b2120a7760d540e01a0d0925334da892a576223d99ca550d1bc",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/constants.log",
+      "sha256": "bfc94d69e7f38b96e64c3e20de91a6414e903a2c094a06b512872f422059b62d",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/constants.wl",
+      "sha256": "599adb9bbb681792791d133ffdcebd02b6e9fcd02e53a6cff7c1029398c46a5a",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/coord.py",
+      "sha256": "61ef0cae8167121f0815a8a31222c536bbce9a0054546570c1375b4dfcd157f8",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/finite.log",
+      "sha256": "1dbd713ba72ac234f1c8810bc4d4224245323368b9e63307dc73dd078324113f",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/finite.py",
+      "sha256": "92e0651d62d37b058a78f3a3ef8e8370f01d0525a5f85854170e55de2d2ecd9b",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/make_finite.py",
+      "sha256": "1655803fe4d126abc5e34beab6d12e35a1e95e351ca6ed0196f13382faff164d",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/plan.log",
+      "sha256": "a7381c60787275aa55fae34a90b697453fc29675363dd0cceeaea6436be06970",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/ratio.log",
+      "sha256": "61f0cdbf86020ef020879fbee77ea80b05f5f8b62f83d07de7803b3f8aa7a1ed",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/ratio.py",
+      "sha256": "f2c68bdd052f5b633c2f46e08754f384b18a27776fbf021511814fb6a529cb6b",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/ratios.json",
+      "sha256": "0305d634e216e7aa7eccbfe2dcd5919118781afd08faa225dac9a41336fe4c53",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/replay53.log",
+      "sha256": "25d89509b7dec3a4e1e6410bdc687a7da1a74a37ff42681b7e48d457c618d2fa",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/scalars.log",
+      "sha256": "4b6a989c979ced6757642d58609fd2d71b2fd4d6cbcd469dbe5cd009c5d66126",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/scalars.py",
+      "sha256": "b4ea270644fe958f3006afb27fc595b4b3da3b4ba3d5eab4a5f5383529271e3c",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/tame/answer.txt",
+      "sha256": "21ed6817fc574828626512a929ee59d00b930bf7da539598865471847d624791",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/tame/plan.py",
+      "sha256": "640160efb43e5e36d51767343c5dead80b0d9aa486c163924e97a1c5e1356d7c",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/tame/run.py",
+      "sha256": "647f307491e8f3cffdc002e00f25980aa44992bd5db58c1cc97033e3ccdc5b54",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/tame/sum.cpp",
+      "sha256": "15f8ff950df919c4ba9a2bd5312d38d32f1dc1c354ebf3338ca1762a0a40e387",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/tame/t4649.raw",
+      "sha256": "e95cc89e5f9e0eb819f05fa438d88e078ca6239861b1a7ad4c20c196bc1f14d3",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/tame/t4651.raw",
+      "sha256": "fd57d0aa0957927805d6fea1c5cebc98c05fe45ec615fd629c63aac98c87d8e1",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/tame/t4657.raw",
+      "sha256": "9c09c68608a1359e0b01c567c193ebce3dd070f4b392e58b7934abad56389556",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/tame/t4663.raw",
+      "sha256": "9a3724bb5a642ce7f004a98a1b75eae2ecd95234b51463ab2d7bac1619372139",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/tame/t4673.raw",
+      "sha256": "74f650dbfdffb381ba270c8afedd9f16985564e399825639af4cf737755d50dc",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/tame/t4679.raw",
+      "sha256": "9a22ac8aaa4b549aa7f4a7c7bc7573fd80921dc90cedf29430fbadfdbc109436",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/tame/t4691.raw",
+      "sha256": "ba8cb5b2d9115e6bc2ca045cab33f806f98a88389096359ee6ead0d948cc1103",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/tame/t4703.raw",
+      "sha256": "1b4c95f75d3e9a22b166e4da490adcaa4f0d31dd5abe4763ce0995c15ed01abe",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/wolfram.log",
+      "sha256": "8c6da7cb24de0c149720727b72f9369b6a20853c1ea62778f9c524cdc5dc83ba",
+      "kind": "evidence"
+    },
+    {
+      "path": "checks/wolfram.wl",
+      "sha256": "3ea8abf9ee22d4adfbcba98acbb064d4b4b349509b6640f07a31ae5865d767f8",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/01.tex.part",
+      "sha256": "aa71fad5cb8e34078709ab0478f8030bcdba895b0d318d93e283eae2cda647be",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/02.tex.part",
+      "sha256": "e5bdfeef50589ef08d47009d48adaf849d323ad8268e7e4dd3efee02a891efa1",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/03.tex.part",
+      "sha256": "4f9b3592d6bc92c458b59a94d854da1ebd808de99b934663145f030070bf4cdb",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/04.tex.part",
+      "sha256": "447062a980e45c815991806a0678153b1e94ff759be0244815a79e1fcabb288d",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/05.reviewed.part",
+      "sha256": "6749982def27bf24512dba9dba7433dc4a9bb4bd4e39bdce03b0f729357b16ab",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/05.tex.part",
+      "sha256": "ac572cca78be06142d0976ca7c6f33a4c5eab6b9cd4faf4ed797b60f299eb0a3",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/06.tex.part",
+      "sha256": "0dae3825ab4dea0a6c40d27cc580fdc3b5e15d8beeb76f65c449b1b622b443ef",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/07.tex.part",
+      "sha256": "6a977658d41e96f8e5d66cd65ed6ef228a5ff1d8e90e9fb13552b54c93ad98cf",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/08.tex.part",
+      "sha256": "6a0d7f1a2fce7c3e081a32391ff6ced57744252b09e26dba5ab456b49908a55c",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/09.tex.part",
+      "sha256": "3347fae50980d061e73d345b3c7a86f11bcad8b79cbd262ff78dfe1ecd7779bd",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/10.reviewed.part",
+      "sha256": "64ef64169b82a5f7baa45cd0382bf277d9cf7712e428f7e7e583e8a238b38750",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/10.tex.part",
+      "sha256": "57744a9c98dfa4ac6fd1a3008f75fc5072431b20cf8a2f05a600656e084dbd1a",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/11.tex.part",
+      "sha256": "cba4d2dc4b591607720b25abd0444ced51614f6a9c9d824075eb5296791509e1",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/12.tex.part",
+      "sha256": "50b8e16574ea9a5b371604c1a363b0a9b5f97dd94230f02a348f54e2e19e86b0",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/13.tex.part",
+      "sha256": "3854f11e6ddbee7721a07cebc63091f10ebde012356777d70285eb1c350d3d53",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/14.tex.part",
+      "sha256": "d40a0f473c33146fdf3fd013a027947d312460ab8db29f43400a1b1282769489",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/15.reviewed.part",
+      "sha256": "a73cb894cfb8fdbd56d4ded9d589f85b294d90dfabec6a1b00529b18b4438f54",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/15.tex.part",
+      "sha256": "19e58c417cf1cc972cda074d84c63e4a07eb0ffcdd8e2b9aec94fed93bf8677d",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/16.tex.part",
+      "sha256": "188806a8aee98c15ddaadd975ca220af2f60a47cf6d70a135bb0ab6e3a1da14e",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/17.tex.part",
+      "sha256": "e61b90d671ff97dc69f7dc7bdc5cb321dffc97cf54d6a95221d9d53e9f8ef814",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/18.tex.part",
+      "sha256": "bcda5c4c222d67e9fd4d4ff836cd82f4a8da1bf3e95ad826023ad0762be9f486",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/19.tex.part",
+      "sha256": "a9d3a78f11ec17f88bfec39a6706c184748f52910f1601164f1a4c057c345d66",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/20.reviewed.part",
+      "sha256": "dd6002403d0b4f9478e06ee8f71c1bab75dd9cb2344177e6de5e1d074a1edc24",
+      "kind": "evidence"
+    },
+    {
+      "path": "editions/20.tex.part",
+      "sha256": "889afa5707967c15ad8aad149ec5e4e22e6571f489adf54a0a85408b205ac4db",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/Combined.lean",
+      "sha256": "e11d73e85b397bfadf8dfb87280a010b9032dc7fb30bdf69d7b8064fdaafcea0",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/Lower1.log",
+      "sha256": "5d520e5ec0c1439eb8c80e8220c5ec7b5947fb541342d1a1407184e366210841",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/PaperAudit/Lower.lean",
+      "sha256": "2b1e494823bf2579fdcb6a436b481098a6a79df7a64a82ba6be9d8e46121ce67",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/PaperAudit/Moments.lean",
+      "sha256": "3af19210f1e5ec6ab890ebd0a0c59e65c17d3c505aebc693b8f09977f0adcb8d",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/PaperAudit/RowsA53.lean",
+      "sha256": "d783705383a2fb580b8c52a27c8586a8d9670aa99abd3bf24bb7a6091af926fc",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/PaperAudit/RowsB53.lean",
+      "sha256": "665268b65eddc8607dd1cf0b04215aa566a730b6c9b1d1392ff15c71284bd407",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/PaperAudit/Signs.lean",
+      "sha256": "178d2b8323f76304377025c26032b2b1b00038d16b01da9f42e09370cf1cfb5c",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/PaperAudit.lean",
+      "sha256": "21baf16e43a47dc701cfc59391b3ae73d7e073ed3b16615d2f302e16ad25e41b",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/README.md",
+      "sha256": "fcae5936def215d37c6ecaaaeb29e085c155801014576bc5b96f1a5b3d930b0a",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/Signs1.log",
+      "sha256": "bd2e89e9c09debd9fefe353c3045544d2d437b4fdc6e25287d1e057b8b041c1f",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/build53.log",
+      "sha256": "577d6cd47a5fa0102e2e3f5a5f893551af874668e3afefc81e4cc8e8d4ae5396",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/at4649.type",
+      "sha256": "bd40d1067f4ee944f5e83980c88bac57d790bbd4eaeaf548f9d0f6e71517f8ff",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/at4651.type",
+      "sha256": "60db250eed97e04fe7a91f17017b2fb8cd69a46e703c6e6d672b047795463373",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/at4657.type",
+      "sha256": "147e69676950431c3fcd39f7fc706f8e42862caa07d30e584b8b8114024fa200",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/at4663.type",
+      "sha256": "9326d45053850fcd08fb06adc8e51658eb884189a47042946af692008e7c2d6c",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/at4673.type",
+      "sha256": "ad70aaa114223d0e5b9e407553aa2eb174e58cdb7fe583b52cd99f8e21d0b1e6",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/at4679.type",
+      "sha256": "4b716a427560450263c85dfc55133db0e44045c68741c147b7bd8fab30e2c17e",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/at4691.type",
+      "sha256": "1ba3fbe1ac28cc71424d2f2c8669839771cafffbdd012015b9fb0be9cdcbe2ea",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/at4703.type",
+      "sha256": "dd1d6e93d9f4ae799c5f4c6539bc518d8412cb372fde23635409d0d5fd81ea80",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/budget.type",
+      "sha256": "d9648e1620bf1d884571b8f28741ae116017607aef15448dae5e6931e77f8394",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/calibratedBase.type",
+      "sha256": "92f63257793ab399fb731f8679d460defefcfdf7889c3d2cfaa02b6fb95abd5a",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/componentGap.type",
+      "sha256": "17aa8b78d1e485122f733608e7ef2ea589a7ddbd48bb0ecd3c6aa932aba9cedb",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/decreasing.type",
+      "sha256": "9d5e453512c16a137c2b36b0b3434438687404dc5e93083919e01edbd6b6c68d",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/depthBound.type",
+      "sha256": "b08186c72b99f34d91c65f524b554ee35fa8fb9b2c88243529834c92e03cba71",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/dyadicBase.type",
+      "sha256": "b28404a4bd6f37217b22f652f62ee3dd693adf30bbf319d988c818295a80ca99",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/dyadicStep.type",
+      "sha256": "35cf4edf76e293958a45ccdf214eb90680e467d03536ae62994f15e982ca2e69",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/firstDepth.type",
+      "sha256": "4c431ff2f917c160fd5aa6fecb4586deb7c4d571ffef446661ee749079fdcc35",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/firstIff.type",
+      "sha256": "a1ddc600d1ba6ec0c5755826b87c42d466e031478805e0818fc892c45c6f09a6",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/fourthGap.type",
+      "sha256": "b3f2d28e6f936842f51f7fc94bb80b66bd36a6d5ba74e48466dbded626cd317f",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/heightCoefficient.type",
+      "sha256": "b113910b8ea4294b5818228cd311dae6a9b612461a10e5e79afd363658016b7d",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/indistinguishable.type",
+      "sha256": "23a841043b77b941221e4416bd6847a0e78a87819deee7f58d12ab628d33b5c4",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/lengthTest.type",
+      "sha256": "a6b4390b739702d322b800b655874baef2e189cb8e4b10969c832982ca77e8ad",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/lowerGap.type",
+      "sha256": "53f6cdb9489ef1c8569adeb4a95b221b0697bde2e75e882d9779cf26993b89ff",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/noReturn.type",
+      "sha256": "ec4d21edad10c8c0d011d2ca2bc7f47934ce3518f1a75956c7c83233e075da5b",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/padded.type",
+      "sha256": "c4ed6eacc31d7844a74713a463d0b2bc8352fa07680f9c8b0e2bac29ed57a685",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/ratio4649.type",
+      "sha256": "7cc9170f04cdada37c048240c17cbaa4f70eaafeac590284289dd6518259e245",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/ratio4651.type",
+      "sha256": "3eb3c799d1aa8a5735034293a4a2f80557bb35512da54772988abb003f4429af",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/ratio4657.type",
+      "sha256": "abb1fa5d815937c365e9a35e0018dc932f3fcd622148a30d08cf90c1a8809711",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/ratio4663.type",
+      "sha256": "d4d621882b222dfb7f95e06d37f7e37c034cd97a90ff2ef2382ceefdab914a7f",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/ratio4673.type",
+      "sha256": "3d57e2d00006aa08304b84bf8366d0d1413371afcf64d6dbd3f25cd22e60e604",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/ratio4679.type",
+      "sha256": "56d6291e9d52cbaba859fbe66ba813524db51f64d34be9355a91a937537f5081",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/ratio4691.type",
+      "sha256": "970aed107133da6166dd26611d4b65afe05c86ff19feaad25d1426e989fb71e5",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/ratio4703.type",
+      "sha256": "d23465f6a130f154f5294009b3db82157e331d1fe3e6efec2f1eae6959862002",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/squeeze.type",
+      "sha256": "9dcf47cbd66919182e7f8fa1a9d14b04dc8a0cdb6b39a8610bdb9d2e64ea4998",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/threshold.type",
+      "sha256": "a486f3f57c2482af95d1b07ed550e85a93e1a71633875f617d819dfee79aed9f",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/unboundedLower.type",
+      "sha256": "cf0264ea57b008cbdb73a5da7422f13c2179474a29b784ac088c1b225cdba92c",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/expected/upperBudget.type",
+      "sha256": "a5dfb94e9c77bbbd71dcd728af9e8c0011cb1205b9f9e3112653c6a557c72884",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/lake-manifest.json",
+      "sha256": "e258d5e38b93ee6ac3c0a9a3967f72332c5806674b7b65cfba5300f8d691e4a5",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/lakefile.toml",
+      "sha256": "1cc26b4fed99bb13249abf78d90eb5d780da1d9e26108d315d32465612d2ee2b",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/lean-toolchain",
+      "sha256": "8fb7c58358b1b6d48fcc33c9b1346e0b3e1e0fca517e1e3c0f8d36860b75c205",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/modules.json",
+      "sha256": "174bbe9b9c0a1ad1fb3c1de09a885b5b1a98566ab9820118328bf72218313182",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/rows.log",
+      "sha256": "6c0c34dbf2d4f63e7aeec2dbde661e60d471b8bc867851317ea308e7c491111d",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/run.sh",
+      "sha256": "155c3022f3682054e2421b205c898e3d5a90c27cc569b53843eef809db2c3f54",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/separate.jsonl",
+      "sha256": "19e64cea7b035cde5854f7f01e9bfcd9c652121121fbbf6238314d0c3b767265",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/separate.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/setup.log",
+      "sha256": "cccf299decfe3806d3b6e8e44c8ea60f800ae409fac4f979ba884ee5e8396c45",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/sources.sha256",
+      "sha256": "da4fc3ac3de079f28ee4868f992866a0da0263480ea9f80319e442c77ed2695d",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/stage.ok",
+      "sha256": "c26de83abdc9496cd1301470918ec39ecca1cf389ef0ae1c6504da1800d1c431",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/tools/check_claims.py",
+      "sha256": "7a247aa6318581823cef794e19256f5e3d1dfd8d9e30a5ceb132d50b0e9e40c0",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/tools/expected52.py",
+      "sha256": "4d53344fe51cc17c7d87fb8af363373842a6731cb5d9d6dbc20a5812cde1aeb7",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/tools/isolate.py",
+      "sha256": "d72839e7b5fc819641e863a52b5954599e9fee41ac69a932d412f2c0cfc2c75f",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/tools/prepare_lean.py",
+      "sha256": "a90a745b13707ff0ebacae313225b223f64b0759c3cf454d8eb89c4961c91358",
+      "kind": "evidence"
+    },
+    {
+      "path": "formal/total.log",
+      "sha256": "191b1a98a049ba75364a5f8210f8e071d45e5ba428df21692c7402e3bef8182a",
+      "kind": "evidence"
+    },
+    {
+      "path": "header.inc",
+      "sha256": "c7215ec2fdd7e604fd87ca3f2154dedd8f284f94846c9e488d6fd63a8cbb03b8",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F18.tex",
+      "sha256": "8eb86915c1a7c61c75caa3c8d759ca6a385c123297de0d9fdcffab2aff61be12",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F29.tex",
+      "sha256": "00697d746bde04def4812b3afce5a7f4c1c35c2abf622ea2064e09543f8b3ab3",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F30.tex",
+      "sha256": "ee5d5bd3a49dc089b153cf8e18d18bbd3ee2e5789a26562c87056da788d42fcc",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F31.tex",
+      "sha256": "1a2a03c3e791033fbfd333c344fd6579f98f58ef05a107b288e9dc8d0beb65f4",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F32-claims.tsv",
+      "sha256": "e0a5612683fd059cba60b31232471df7ac2a3f559128a324e75525bb4eac1231",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F32.tex",
+      "sha256": "454548de5970cce1773232ec2d987db0dba5bb65c0204f6a44dcf8015a364dc3",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F33/records/general.md",
+      "sha256": "01f0aa9a70fd177a86fa01ad1bdf069e61c81e9bbae80e6692d8edeecf366239",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F33/records/local.md",
+      "sha256": "cd0c0ec01519673f482770d82faec6899999a1c58111a13572bdc0b629f42c3f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F33/records/tame.md",
+      "sha256": "674d148c2ec8b83720fc320c369576dbcd24d18cdfe524f448cc9bd5dbc8fdda",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F33-claims.tsv",
+      "sha256": "eb14b95c82af26249b065e3aabb529deed2ced802b55f7db96bc197504094c4d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F33.tex",
+      "sha256": "29dfea89cf3dc595a37c79b455925389bd99d297cb318a0cf7c1d00cac64d09f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/audit.log",
+      "sha256": "550fd46c74ba6a02a914983bbd6040d845c3b0703172dd11c043e21c9e9ff7b0",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/baseline.log",
+      "sha256": "00c5ad0fb2c40a25878f085ff8a41df7d74d7a520fd645fa85bb09ba8c27b9cf",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/baseline.sha256",
+      "sha256": "bbcc099ec825c044b7ade59df8b90dffa6735d4084307dc378d10a89b5edbaa2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/claims.tsv",
+      "sha256": "bd8985a8ff80e033860e5818e859964f7dd32d871954164d8c56cebe1ed30118",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/discovery.md",
+      "sha256": "86006a327754f9f0793b313500aab4c8bcd62404245e78aa23e217e83e2a67c5",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/errata.md",
+      "sha256": "58d6ed23eb7f96d1759944e31f6e09fc1ef79c4b87877e44532ea75cb84bc43a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/general.md",
+      "sha256": "922393112908e29a9bddac8dcf3520f01bb9824384b9cce51c89b8ceb8308715",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/grid-replay.log",
+      "sha256": "9c4c4d7908fe4eded1ef73d681c61e3b617cebe5c11889866da535b4094663d8",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/lineage.tsv",
+      "sha256": "4e0940c3378c29991d4ec869fcbce22e6bad5978d55c607cca1641533542fe12",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/local.md",
+      "sha256": "6df3f432d5260fddb58b39f9a882942a2cee5a2d889883697f39a6b09d0b63e7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/notation.md",
+      "sha256": "57d67dcb163d614dfed3fcd57a40829d9c7a74f32e10efcb99d5732c4fe1a779",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/oldplaces.md",
+      "sha256": "bc421370e1d81a1e5658103bc29269a1972c74782b18043e2f18e903ba89a169",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/progress.md",
+      "sha256": "6381b802281a1b17d8bb2a75961ea905c7ff6c0d0ea2dd3add2c85fc25f42f40",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/sources.md",
+      "sha256": "e105b01202b4e9f53e7ca0b8ab777fb36eeca1fa3d396ae3f4dfde05ad92aba6",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/records/tame.md",
+      "sha256": "bb8f05e90d4fc9b2fc50196386d20287a3bc9969e4d5c9b7d9884334ce5311be",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/referee/R05.md",
+      "sha256": "5266f7ef49adfebdce2f9ff8b0d0a68f2f4af69b43ca2920d24ae39541872289",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/referee/R10.md",
+      "sha256": "a55b40bd8c20dfde938dd471533b93e47af2e1ecfb0e7d493e2daf76014ab32f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/referee/R15.md",
+      "sha256": "9f008441b57bc863b647ce66e026d70d99986e0152a8fae32c977d9040971ba0",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/referee/R20.md",
+      "sha256": "9ac116b68b69afcc2d754b3d10777e115ef1d4ad31c77ea7661604705c99193e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/referee/R25.md",
+      "sha256": "9909ba25f418042df34025cd00c6ce129563fba0bcecf42888f5cbee18d9b32f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/referee/R30.md",
+      "sha256": "95c20935e7bd704006f77c1ad8182c4e0bb4c9a462110a13775b690d83fe811f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/referee/check-general.md",
+      "sha256": "663c6df7c4ea2c6738dde7c6edbb99d2aa8cf0039bc73713635baf7d418e14a4",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/referee/check-local.md",
+      "sha256": "1d95f4ff5de9ecc9e265ef49437059b117a4238cac940e4558c3f4d93b68b48f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34/referee/check-tame.md",
+      "sha256": "fc7c9a4035243994075b636d6ec9d1877719187107143d1f2f65a83b1537498b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34-claims.tsv",
+      "sha256": "bd8985a8ff80e033860e5818e859964f7dd32d871954164d8c56cebe1ed30118",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F34.tex",
+      "sha256": "5b45de917620cdd6fc164e6dbea74c3563d5179ffa69e411013945de55c894ea",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F35/check-general.md",
+      "sha256": "27feee5af6a8f1cd49c901c4b24445019b3baa22789a2cb1a808ec5ac0db0cbb",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F35/check-local.md",
+      "sha256": "f6048d1f30f0ecf57107b5c1a22be75a24829b3c7e8e9d9e0ebc689d961e9991",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F35/check-tame.md",
+      "sha256": "ff0fb98462fd36a8d927d666c77a8062b900e750675281613719465f0bf93b9f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F35/general.md",
+      "sha256": "8b98b7f9a9103f5af1d1f53886d1145cf58d46f3e0c7f99202090ee8a9f1365b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F35/local.md",
+      "sha256": "464b622c4de0af313dec154037c8ffcb15eb2817354f56256359ed80542707d2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F35/tame.md",
+      "sha256": "d95e757a09ace9699072c1c878cea2a55e119b0fdefb63b577dd93c6517eb34c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F35-claims.tsv",
+      "sha256": "37eb871e95977d05f85b34a320e3f279cf4d2feba0b818555775416f9c2c0fd3",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F35.tex",
+      "sha256": "c5882782617e99591b35aa7c780b9b9337d875f4e83e59ade6b345464270da46",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F36/records/discovery.md",
+      "sha256": "d3b7a3011ebdfd611e5ee784f5ce9e236758de9645cc496f048264c5e01c144e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F36/records/errata.md",
+      "sha256": "2cf611b709975b8d08a32376452a193bf1428045922b4e84251c5d9d7651e366",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F36/records/general.md",
+      "sha256": "8dc3a6c3745379aa475c54d18f89c5b0e0e876bb82986d3efb61e9a3b51bb8c0",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F36/records/local.md",
+      "sha256": "f5c2dd6f09807de9328ae55971a1a95c7cc9e9464e94e3cf90b0de433714f37c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F36/records/notation.md",
+      "sha256": "fef540b6de8577c95df1c8a7f9992940b99f5a02607dafb3705ba03f35d81048",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F36/records/progress.md",
+      "sha256": "b5263d55391db6edf52fec4a2bc4557f8bd3bf3632fdc32aa19680c710fcdf55",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F36/records/sources.md",
+      "sha256": "38c771f37f18035be15b260d617fe9dedccdbe41e6c3e862d1ee14de855bdaf3",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F36/records/tame.md",
+      "sha256": "b0e66585a5aac35a9132385ed72e0c04125a69435fb6451882b6df35d7199903",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F36/referee/check-general.md",
+      "sha256": "e80f5baed9b052b41d6934886994d0e96b7521cece46104c566f86ea0ce7cb57",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F36/referee/check-local.md",
+      "sha256": "bd19781981d249572e41bdc92d080a4ffc099b9ff634dfdcab8b1f6668752461",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F36/referee/check-tame.md",
+      "sha256": "f4c77a86150462382cfc0af2950d072a983f5dcd68148d855f78d850fb863971",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F36-claims.tsv",
+      "sha256": "04d6b72ec1f8e5d8e541ecf74b1b9bf403db685d42e42868a8e01d390f82ddb3",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F36.tex",
+      "sha256": "bd3ce982ed5ccc9aff33e83c95c67e5003fe6dd18a7ba9a7b8dfa655b5311d4b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/records/baseline.sha256",
+      "sha256": "df9c18a437343766308edd3c69305d0cdd484059f0ab119c9cfac06107a10cdc",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/records/claims.tsv",
+      "sha256": "041322c3bd014a5c92365cce7da1adb225c242a1b7f3c90a9396fbf7f761fbe8",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/records/discovery.md",
+      "sha256": "a001eb6bf1a15d344be4433b86fb0db8c0baeaa39f02612fc1e297abfefe753d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/records/errata.md",
+      "sha256": "42d128cbf4d727736bd7577d1388266a2ab56994ff23afa2f40c1d9783647987",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/records/full-numerical.log",
+      "sha256": "11015dbf84ab4ec086cdaf738367a2477efb03d5888b675ee53339704bc08f66",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/records/general37.md",
+      "sha256": "ddf47847ee8a2c186a6a3593e13e18572094774972c2c2547bf4e84a14d7397c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/records/lineage.tsv",
+      "sha256": "1b56f01adf342590022796b74e4d655c36dd9810607e24f8acb4ad864a088c64",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/records/local37.md",
+      "sha256": "8e52d9e264cca5fa0c83b741341199a66c67f9214ec991b55c19c67413d08e09",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/records/notation.md",
+      "sha256": "4fbb845dc88fa2234a0d9dd60adcd76b225268b0eb548fe434ce4788f8714e75",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/records/progress.md",
+      "sha256": "bfab2216d8f65b50a06530f96b70001b07f9239a120c616dff0c6199b0758afe",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/records/replay.log",
+      "sha256": "1ffa05ab054bc1367ae38b8f912d9105d9bf3a9e24d832a98f8b9cbdf25093ed",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/records/sources.md",
+      "sha256": "c691743d75188fb756e1d74e2b9c92235e605dd7023514174dfcee8be8692992",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/records/tame37.md",
+      "sha256": "99c12ebfa2b01e0c94ed74971d98b8104ec6386ac40c4fe77a63142c3f486562",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/referee/R05.md",
+      "sha256": "6e4f1d7355f6606a57a264da36bfc5abc709dd06f370f56bca5c33d3fdcea552",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/referee/R10.md",
+      "sha256": "093c203a108345fb3948cd8b8af63e0336143d17cab89e6597075d52e20664e2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/referee/R15.md",
+      "sha256": "f3ccb8e9be249d330233e8288d060fe2b10163894edba216407f317699287c43",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/referee/R20.md",
+      "sha256": "c661d7478432e61b3a44fdc4508b45fdf69513afa8f3650bb6d20cdb261c3f4c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/referee/R25.md",
+      "sha256": "10b5b123630010b9ad77fd23bd08828ea3e2b0fd2c7384882c753d3ffcd6bbcf",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/referee/R30.md",
+      "sha256": "b194e082389d5c3e8a42c09b42d603a4258a8a0d6bf5d5d5bfa51f7f94de0ce2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/referee/analytic37.md",
+      "sha256": "1e141b606f8a1757596320c5845d9ecc43f19c09837be6f7bdabe52944f62ebf",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/referee/check-general37.md",
+      "sha256": "92cba47ce996274867a9d59983665ac83e984afb3e5eb481433f46e828a15152",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/referee/check-local37.md",
+      "sha256": "5fba6edb6fe1f5caaeeabe7a14b215a963f076bd4232aa5dbb3be28f4497cc7f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37/referee/check-tame37.md",
+      "sha256": "8abcaa05cee0dde526efe0c6d654b719cb7a11bf796d6bc80cb104b097adbf0d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37-claims.tsv",
+      "sha256": "041322c3bd014a5c92365cce7da1adb225c242a1b7f3c90a9396fbf7f761fbe8",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F37.tex",
+      "sha256": "86c1648a2b996e06f95592a2cfbf307e278850d86ab0988fac2489d1726d5252",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/records/baseline.sha256",
+      "sha256": "7b83c8c13465a7fcd128744c0edb981311b571dc1f56911c25bb6d6731f76280",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/records/claims.tsv",
+      "sha256": "617aec4457e2eed1e67389e7ec57bc218f2549eeed3dcb3c177bb5b37c29bda9",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/records/discovery.md",
+      "sha256": "37235db7ef3201e31048bffc584a10f8b895543411838dc2aab92237ccd1064b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/records/errata.md",
+      "sha256": "55a0c56e66104d3a767d1eaf4d12863856c9be44fd1e97e77f90c77aa43b11ed",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/records/full-numerical.log",
+      "sha256": "6ebb0ca451cd2641a350d2aae935386761adb333cd6e8ee8a0bf082fbd0f59a5",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/records/general38.md",
+      "sha256": "97e944bdcee91dbbe6bb727810b0368a62b93636695ddee3baf6ca2d2a161433",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/records/lineage.tsv",
+      "sha256": "985da57ea3d9bbab94c1d6567e93a5e56b7d908a77f9f8d66ddf97109f17a94b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/records/local38.md",
+      "sha256": "7ad424535ac54ed6a4cad2453de63b9ae83221c836fb1187587217c8215e030a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/records/notation.md",
+      "sha256": "13b863836ab45179973634d6d814f5678d04ae00153f9695e27dda91a7ec915c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/records/progress.md",
+      "sha256": "57a0af8311487e6f507e8f4391564b3248e4099c14050d58496777c9a0cad338",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/records/replay.log",
+      "sha256": "220c4da2575dd959ff4b1ce1703458fbc60b25a53f9084cf69cd0b9798ce69f7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/records/sources.md",
+      "sha256": "a13bed695ee3f4aafb86a3f276effffeba5ffdc4ee5c44612f58de45a9ba268e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/records/tame38.md",
+      "sha256": "ea52997e044d67df418e6076a565fa4b80b79de5a793c560b4777f028d46b491",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/referee/R05.md",
+      "sha256": "522a250e7ba430fb7018c741ab25e8d03a2f4da157dc295f733f811ee1fa3294",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/referee/R10.md",
+      "sha256": "54661086472194981d014b1976389e95da9405fceb42c6b6a72753c98f4c1256",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/referee/R15.md",
+      "sha256": "50bbba76394fc8936ee09a58292d9a174afbe27d88ad855b4d03784bcbeeda54",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/referee/R20.md",
+      "sha256": "75f6f24a0bc0214a6c952127d7f600295791666728f32683803b249e76955044",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/referee/R25.md",
+      "sha256": "7b095670dde50442902b0e5bcbe692152eae4430033b1d0a5071d4157cac8863",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/referee/R30.md",
+      "sha256": "14c7b2a7b03e9b0c180bd14eeb0f3ca218a0fa6fd986d747df9aad422e2f0eae",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/referee/check-fields38.md",
+      "sha256": "5e4405b661ea619c8af3bb298de831706a9a04e3b793d53f1268f798fbce9c4d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/referee/check-general38.md",
+      "sha256": "8adb893ca7f0a2df8eb917a31f861c262bd487e3c9aec214a6f442394ac738c7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38/referee/check-precision38.md",
+      "sha256": "07acfe34d1c8ca5e3f3a2d44b39b2a4b0878a9273d7096e6ce0aec5ac25a9810",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38-claims.tsv",
+      "sha256": "617aec4457e2eed1e67389e7ec57bc218f2549eeed3dcb3c177bb5b37c29bda9",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F38.tex",
+      "sha256": "21acbac62bc0811408132a2be07cb698aa572d23a1cd3940e55eda4da8c649af",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/baseline.sha256",
+      "sha256": "8ab65fd9bb52ebc14cad5248fc9b1881ecf5627c547c609a1a36b458b0b4e66c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/claims.tsv",
+      "sha256": "52863be80fbc789c2f9eebcab5e722996d4b19d1c9ecda6410865441d8417342",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/discovery.md",
+      "sha256": "1a220f5a16c856e6d7d2e99a6cca386624c4c3e7efb4d554981e3a7f8acd9ace",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/errata.md",
+      "sha256": "c359c8562ceb38a65b714f311b97be8227f415c4cbdb400d17bb056a99bd47a5",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/full-numerical.log",
+      "sha256": "b59992a38223a3dc5f96a88e438af5c3fde9b78efb9fb93a489f132797fec104",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/general39.md",
+      "sha256": "6ea8b1e63ce4e89e74a44ebd7e09ee03bdbdbfa7d07916a6a5c33d02aaa7a8ce",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/line-average.md",
+      "sha256": "1cbb1997b6925c73b0103ad981f2acbc981e7c4a2b9bd962a6bb833db84ddb87",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/lineage.tsv",
+      "sha256": "e8a6cb513dd08e8d21553fd650308169e321b8eac3e9a7ff7fe27d410723ca23",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/local39.md",
+      "sha256": "1cf8a8b20c2ec5dc636c05616ab56d045afc8e90bf9a132400aaf6b243143169",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/notation.md",
+      "sha256": "efdba4d25596c7cedcb1883802deb5a302b0fa0bca5bba55cebef2542561f1f0",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/progress.md",
+      "sha256": "af3388d01df1ea0ac755b932741ed38dd77365dc280e29719b2e8714770b5dea",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/replay.log",
+      "sha256": "980e4c1553aa22d3d615fd6d6373222230ebbcf4c95b406011003364d0907952",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/slope.md",
+      "sha256": "8db2ec094eac6b0a2dbc84584d9f1a1ec15519e866224028fc9b5145056d958d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/sources.md",
+      "sha256": "48e99f5220302b0f3e876889c54e8a7eee4d4c5531fea660fa934c20ff84c3b7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/records/tame39.md",
+      "sha256": "5ae39c69f222bbf09e62971fe844e81611332345df1d20967aa3f7189b2c13d2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/referee/R05.md",
+      "sha256": "1ba03354a7d6c9d9b8fea4626ae206b947ae5bd45f78c96409f835dba520ddd1",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/referee/R10.md",
+      "sha256": "191dba9ee936fac1ca5cff6879877ec6f600b1b3a1c08953fb9f79fa707aa19f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/referee/R15.md",
+      "sha256": "4b29333aa643ef704ae65e68653da455bb9bc8f47a7844fc0a4ea1cb82d5e666",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/referee/R20.md",
+      "sha256": "ce58b623fac55d5d98b8cbf7deb822caa78ae8ded3f1405ec44fec671ce6c9e7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/referee/R25.md",
+      "sha256": "5ba8932c0b8ec0bfdbab4d281df15e848eeef4b3d8ecdb5c22a6da86051f815f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/referee/R30.md",
+      "sha256": "d80a31e77377b3c73d7c9efd8e6167e806cc33bbf95a9888ab2286b0ea7d74f4",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/referee/check-fields39.md",
+      "sha256": "ec0f0c449d7cbea7d02d5b6ae7ad48920e61ff58eb00122080ed78a32acc679f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/referee/check-general39.md",
+      "sha256": "f6ea433e6391a00589954386ea790affef0fc67d1544852028b89ae74943df87",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39/referee/check-slope39.md",
+      "sha256": "7873514bcb5dc950823a8089c7d298ef7a9422e1252c562f7ae7182fcc213073",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39-claims.tsv",
+      "sha256": "52863be80fbc789c2f9eebcab5e722996d4b19d1c9ecda6410865441d8417342",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F39.tex",
+      "sha256": "8e65898ea10ac4cc28b039abfcba74533c262381ecd99845d98c2af3b1df6745",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/baseline.sha256",
+      "sha256": "12a1a34fc4a351abb85bef00a3b71b4cd182a2bdbddb575914c14e760bd1cfa7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/claims.tsv",
+      "sha256": "05f0790395db5eeca2f8a1652fbbad558fc4fd2bf263567f5020b777bc860656",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/discovery.md",
+      "sha256": "94f25d7d422340affa058d5c0c781cd194576c799e0b0e5e58557ec02707f6a2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/errata.md",
+      "sha256": "93d47da2a0bdd348a04f563760703c7e1cee500e55a6ad8c8261437f944d6051",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/extension.md",
+      "sha256": "1776e1b66c0e4d858281f333e4d1d33105cc33f3e88384fc03d525865596d2ed",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/full-numerical.log",
+      "sha256": "a33ac87c4c4a6def4266de1a1dfda649904800ee637008df4a3d6f0d625f1a91",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/general40.md",
+      "sha256": "8bf7d4f0904db99f8f839ae480bcd14c62eae8a923021aa59b60312b3c6b07cd",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/lineage.tsv",
+      "sha256": "f5c20ca4e0a119537e17cfbabd42e2115e78eb3fe72121ff55ee16ad398bd77f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/local40.md",
+      "sha256": "5f42c427e61a98f13e483e795553250173a9dc359d1c293ba0d0d4ebf434e5a1",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/notation.md",
+      "sha256": "b4de597d977a25377194f957ac0f6a061a4edd2af0ce9017a4b5e4cdcd5ba174",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/progress.md",
+      "sha256": "207b560bd7bc52dcf3b4b04b7ae76f2e909b2c2f2c1a40eaaf4b0b2035a51ae0",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/replay.log",
+      "sha256": "97e5d8f91a12ecda208007f5409cbcb2008d7164120b3c1f6a8d8607a41b965b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/sources.md",
+      "sha256": "9af2806b5e2389ba1e1518355780b2ce8165eed7335a8d1ce9bbb94f6eb6617d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/records/tame40.md",
+      "sha256": "ea934e6969b83fcc2affc27c07cd510ac26692c92d3e75605179bab74b25bfb2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/referee/R05.md",
+      "sha256": "0112ab6b4dec8a31e6f0cc6aa85d9eeaad2cccbe6c66e039f78409da078fad38",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/referee/R10.md",
+      "sha256": "946c6bb1bb2258c6e21db74a272454e7e1dd95c4e1a359c60e5236d9a74bad27",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/referee/R15.md",
+      "sha256": "954aa4186458e49c0c4b349ad8d8a3fb7ec8f74d7f9fdacfb317a3fd06d45203",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/referee/R20.md",
+      "sha256": "9032013c1cf6142ac1ea4801913cd0fb54f6121ac52221425b5463ee32957456",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/referee/R25.md",
+      "sha256": "9863ae704aefdf00e6b3543fd4346e12d45b848f96d8a82ce4f9858b1fa6aa44",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/referee/R30.md",
+      "sha256": "10c6bdeb4e21667713543990d331dc98b94a525d566afa12d0470bc062d31c7a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/referee/check-general40.md",
+      "sha256": "b4d2314d59fd4de28baf9a2676b54a5d7136efebdc75dd37d9dfa29af030a2ae",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/referee/check-tower40.md",
+      "sha256": "c4a9c9ca804bc4fa0d2a8e104707043bcb5b8d6a5dfe5a4c9ab071f796320c75",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40/referee/check-units40.md",
+      "sha256": "3a8964a082bb793cb15a85ab6af6db8a5d151531d67e3067cee25e4b05f312cd",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40-claims.tsv",
+      "sha256": "05f0790395db5eeca2f8a1652fbbad558fc4fd2bf263567f5020b777bc860656",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F40.tex",
+      "sha256": "cd628a552438e3e903d86a1564aa809a32fc508eadba6689435e99f9c67934b3",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/baseline.sha256",
+      "sha256": "f43d983d28db6e0a8fb78b9376972dbf0168b478065c11e3a4489991555e9a35",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/claims.tsv",
+      "sha256": "a66248ec8dbe1b311007b7961a2f498602147cb1e9220a2618cf47b4938bab59",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/discovery.md",
+      "sha256": "6db1ca880514b2d929b3546e0c0f987b1c4496441e0cb79fb5dcf919e423a98e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/errata.md",
+      "sha256": "1c286142b3b0811a9bdac2418f681372541350a9414954dfa00774b3bdbef011",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/extension.md",
+      "sha256": "724ce9a7952ecefd4a87b5e2d4708ba501eb1b0864f1b3a2dac9fc97699eec75",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/full-numerical.log",
+      "sha256": "8b06cb16ad7b89f6da3a9956d84ed31657ea537e7f6e8fe2ebd987cdedb0b5e3",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/general41.md",
+      "sha256": "543e9fa802d953c921468b20c682ae0fb26d9a68d10f6b7e4c6a0f75a565a307",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/lineage.tsv",
+      "sha256": "4945abcaf91a873caae85cbfa7445ad3e2cea95c0788410d15acf4a69c4540e1",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/local41.md",
+      "sha256": "0d6c05d1aca47cd760ac4d3d044ca45e3af7fda71812c2f8162d959888829da7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/notation.md",
+      "sha256": "765062339f02fbc5ecfc34c0df2752b68fee5b0f238c3b3b8f5aeebff4d787b5",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/progress.md",
+      "sha256": "e3103e91af0fa761e7be7b77cf11d89d6360ab5edfc0b894b3bf3d22b31f1183",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/replay.log",
+      "sha256": "ca9f8278897397b55656edd631664409c7f70448001a64432b2e6534e91c9e76",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/sources.md",
+      "sha256": "0ae6705c588c94a1fc3379c19e7f15171bd7dbdaf1ec1674cc7e2884eebda440",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/records/tame41.md",
+      "sha256": "f608865c263974249adc4451f80fcf8ad79afe6323fac0b626a8878434df5bec",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/referee/R05.md",
+      "sha256": "b79d07cdb2fad58b6838c5cc4f7fd250c81471eb357a1fc29f8916486094de66",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/referee/R10.md",
+      "sha256": "0e83cbab577ad8875f6a52ec14110aaa1e6080297923052bef9c9aabe912f616",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/referee/R15.md",
+      "sha256": "006d019b1cad9ffe3b0b78314292c5367e3ecb1d782b9c4adf179051d77a3d15",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/referee/R20.md",
+      "sha256": "05992d98e89ec082b618d753d6516fdf066d6841ee41019eb7a58421d9ae45a7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/referee/R25.md",
+      "sha256": "3f8a96b206a895c77e3ae2a0f9c516a43cdfd76b764bc37d1e8be2f83b4771eb",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/referee/R30.md",
+      "sha256": "3ccda1aff73fc133a6323e2509eca87222fb8cb2bf3c3a6347c45adf0686f1e2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/referee/check-general41.md",
+      "sha256": "1e5fec59fb1f551f7d4d78bc275be82a89f6690c9da57f40290477dd0034b384",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/referee/check-orbit41.md",
+      "sha256": "0f40fa332fcc4878b46430381b4d3fd1afb02ab78ad41c81bf3f38a2db2c9121",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41/referee/check-units41.md",
+      "sha256": "6569f8b0fd4890b906890d2e7d577babeb8d509d7969b4ebb2c866125ed513ec",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41-claims.tsv",
+      "sha256": "a66248ec8dbe1b311007b7961a2f498602147cb1e9220a2618cf47b4938bab59",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F41.tex",
+      "sha256": "3fd8c1c531aacc103887c845163a609d15eba53bb3e6faebd138eb57eca99fcf",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/baseline.sha256",
+      "sha256": "7148d3e1f3707f618fc6046407bfcee9b5fb8635be5e1006f29dc0f25f728b96",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/claims.tsv",
+      "sha256": "86e823aedf4840da894848aef8884049ad1b7554e443f376397fd24e9902178c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/discovery.md",
+      "sha256": "80457a161981bf302ba71de3c17e6699b6026566b106f45cd270604ba637d662",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/errata.md",
+      "sha256": "1dc1b6892f321d40ed5f46de64f8f32aeb29af4e949ad2fa7754acef77e86867",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/extension.md",
+      "sha256": "2688dc4b648d37d7778e57a83044f2a740e02aa6167486d938e1aa9ef7f3a9c6",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/full-numerical.log",
+      "sha256": "af298302d3f45c958b6dcee1f78425df26482ffe99cd04378df76a4d477000be",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/general42.md",
+      "sha256": "66f399559dd4fe98c9b4890b8009ab22a20087e1a5e6b5610a40ce124e55cae0",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/lineage.tsv",
+      "sha256": "821c65423dc953d4821e8dc2f4dd3aa7da0cd65fc09967c1bd39d84ec4f7e781",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/local42.md",
+      "sha256": "4a099db5ad8687ad0a1ab8cb955d53c7c69287421128070b5d9f170652653eb7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/notation.md",
+      "sha256": "e8b8745b6cedc8d6c202f4daeb098e7b3c7d43e17a2c7deb53f02a1ceb4a4cd1",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/progress.md",
+      "sha256": "37a9ee69ca1f0889c32186bd80fe269ac0c654cc441c41b0918286cd646ae3e3",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/replay.log",
+      "sha256": "463aa005e0754b4448a9d04619bca3664bcf5887dbb7577aa1124d1d78005408",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/sources.md",
+      "sha256": "3f978af8482c2d0a58b2aadea3aebd9ea50df0baf2d93b7725348d71a8a92e39",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/records/tame42.md",
+      "sha256": "6c935fd034df82afa5777becc140bb9f2c409779b60e2d4582593169e7f25a4f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/referee/R05.md",
+      "sha256": "57192eddcac674f3cef6b7805c2e9b9260ddf911898523983c0cfd6358b2c16a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/referee/R10.md",
+      "sha256": "1390c7b6400d7900bda33d3355e42ea05f02aafdad7cd744450203ad7e90d00e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/referee/R15.md",
+      "sha256": "e5b8b557c1c8f9017c9f1162f3375a2dfcc3728fa38cf8133d56ff4ec4433339",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/referee/R20.md",
+      "sha256": "93cc92c1f82ce640f5cce1b4dfe7188cb22290fd95a6934fbd5ba0ba6c7a9c00",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/referee/R25.md",
+      "sha256": "4a2510de5b5c39c3db8458fbec79c2ed54110a692eccee7152896705ba5c87e6",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/referee/R30.md",
+      "sha256": "d5c8ae9b6026c63c25c01ad710db41b6b167ad86c3c7c097fb469bf636dc4b56",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/referee/check-cm42.md",
+      "sha256": "7ef0f1497e87b06060a0985a6ef08c952c944cab3baac4bfa904fc694181a61f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/referee/check-general42.md",
+      "sha256": "e9df1166c9e32dec0c08ec06b6177e0df936d2fef9b062925808e11356ddf5ed",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42/referee/check-units42.md",
+      "sha256": "dba9fff0052120b41fc20894e9e4f589614512d140bc2a5104186e1ccee63e39",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42-claims.tsv",
+      "sha256": "86e823aedf4840da894848aef8884049ad1b7554e443f376397fd24e9902178c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F42.tex",
+      "sha256": "f014e48ec79a4f55b48982b616f18614181e4c2f141c25932134a3fe5f222e3e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/baseline.sha256",
+      "sha256": "e29a4e6e7321a32dcaecffa31269b2d12a4d7cd59b35bcd6524e495d47a1770b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/claims.tsv",
+      "sha256": "472d56cc1d7d91d179a759a6d426ac758f9ca5cf4eabcc3748772d8d71e38d59",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/discovery.md",
+      "sha256": "3816fb65104a8579b1ae20d8e6241eb0a5cb36a039bc05cd8306f41556cb6c10",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/errata.md",
+      "sha256": "8e2090012d9ff9e3998548cb4a15a5a9add345483e57cb43884bf70a320cf5a5",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/extension.md",
+      "sha256": "5d0a348d80f7555ed90206619ba50e1513c556e8e7a347a765d648811513c62d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/full-numerical.log",
+      "sha256": "17cd9b72767dca04c8d95471a811e765aa23ca99d0f2e3ea86cb108ce1e61d93",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/general43.md",
+      "sha256": "5a8a43f097c23ca553492391e182b85cf9c857dc8a621e604a7ad43643366070",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/lineage.tsv",
+      "sha256": "2ef36b3e18fb2c9e584d9b2925ca7ca4e96e8d01a7b4cafc43ba0e97d976a91b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/local43.md",
+      "sha256": "6044b1d07c8930f9735a3dca7a8eef6448366f469af802cccb88476c91855d02",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/notation.md",
+      "sha256": "34b70354fea24d6dbdac1c2b7a433043ef9bd87687ab11ac2b6a925533abdd75",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/progress.md",
+      "sha256": "d26ebd31ce0a23a2b357f70692a43dd5a91942e4b23932b04f50d8fadf80c0f6",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/replay.log",
+      "sha256": "ab475be9ab416e95762e49fc9b0a97a71fbba20ae8abf36ea71af31513e48ce6",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/sources.md",
+      "sha256": "03e32502b93227b9920a8778fc7113a3b863b1358016f031075965bfb16643bd",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/records/tame43.md",
+      "sha256": "e2a2ea894bed916ed072beb33a2e9eff4747340e8bbb9268b5fe6b563764ad05",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/referee/R05.md",
+      "sha256": "bdf2f09a507d0f615cb388891ba9f0f1cded360c00bde6d29e053ce0d0374c7e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/referee/R10.md",
+      "sha256": "cfef387a74e160d6267a536ade4faca041132d55e0854efd25313771cedbcf02",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/referee/R15.md",
+      "sha256": "3d77ebc37a9b9ebe0cbd831598e3e518b2e9a787fb5e94590cee45a9bcbb406f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/referee/R20.md",
+      "sha256": "3a1c0e474cdec4724d96ff7c28f1e3f6c621c5e1a1a3aa406d043f7d9f825f1e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/referee/R25.md",
+      "sha256": "4916e8267e759a6f86439e63f1819f4adf57e7e493204428b9c28b390b06f0c9",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/referee/R30.md",
+      "sha256": "2770ec8488ff3cedfc289c682e80a8de5675bb9b5758faf0137fae911a631d64",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/referee/check-cm43.md",
+      "sha256": "cd3567f3b6bdc8a02cbe703e0c390449143e7ed8e86d52b1b4034dd0c79f91f5",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/referee/check-general43.md",
+      "sha256": "ccf41b25bb0ae05d3cc1b0010737e9499066d72ff2eb7aa3bdf107db910d5374",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43/referee/check-units43.md",
+      "sha256": "6c8472b53011a783e46a1623b8c7be6208ddde927eb528664b25b6f81d81ce43",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43-claims.tsv",
+      "sha256": "472d56cc1d7d91d179a759a6d426ac758f9ca5cf4eabcc3748772d8d71e38d59",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F43.tex",
+      "sha256": "91812a02b4b153522e09019d8e37fca8b51338ee32d3848011c55ba19a1a73d9",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/baseline.sha256",
+      "sha256": "09400818aa5b9c6e56fab6fcdde11af54575b2bf113c2c601899e052133762eb",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/claims.tsv",
+      "sha256": "41fcedc10a435e98e1f18fa097593efa9e907fd8fa90839c713639730958385d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/discovery.md",
+      "sha256": "481dfea403f48601133db49a5e55fa5a43f1f42fec38552411f8f347540e2c23",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/errata.md",
+      "sha256": "20250e8d3af40b27580c3b5a7d071c96bff38948648670c944129b0b1e3c159c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/extension.md",
+      "sha256": "b7bd79d0e7e665fb8a02c6db432b842f46a33016c9bec9205e57c4272b76dc0b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/full-numerical.log",
+      "sha256": "8ea09ee7643a42e19f612db27997daf4d076b75891b25e9e57bfae8ec94c0414",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/general44.md",
+      "sha256": "9e58f221df1a355d55579a7346d5c13589f950659b7dffd24c09a2e64e3459e5",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/lineage.tsv",
+      "sha256": "b3085bf6868f33654d3e986c61bb28ea0e179cd2542eafc81cdf42958ee7da5b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/local44.md",
+      "sha256": "65478c25372107e8e2990bbf9a595054a06778a6c5f953082cf1476a0a0e3683",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/notation.md",
+      "sha256": "91f1fb91e80b469ca2da43d951715b09afd5731173cc437f65f4cec389c2572d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/progress.md",
+      "sha256": "64c5a5c5d6a36a99fee6ecf11cf2551916c1fbf4b6dba91334e2385cb2faa359",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/replay.log",
+      "sha256": "fe929ee47cb683e633abf0b3aa9b9b10194090a36000699065707ed2988b31d2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/sources.md",
+      "sha256": "21b2af29adcd080d997d2a11d392243bfe86d62aa33a2f7ba506e6b91c666943",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/records/tame44.md",
+      "sha256": "b93144fb9d11d45dc35d7ab29bb5a960c9a412b0e6a42e310c2da2ecc501c64c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/referee/R05.md",
+      "sha256": "b47e8a7368e50176974b383dddeac61d80f0259498e91b1974215603ad4ee629",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/referee/R10.md",
+      "sha256": "a01745322e9becf560910e20c9eb33791cc5db27325b276abc6e5728bda52fe7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/referee/R15.md",
+      "sha256": "d07aa30a71ff4ad4290584bc8d8ff517e72a86a0a42e8c1a2e17a000adf83a4c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/referee/R20.md",
+      "sha256": "0916b1850ccf89422b6e749d4a895e25c48160787f9c9f25e6a2d448ce972996",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/referee/R25.md",
+      "sha256": "73fb2280b0204ca613bed862e9baa6a6623270e4790e45621421622d6e2c0920",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/referee/R30.md",
+      "sha256": "4dd77add75c140f762f95a1b45dc66c60ccb4bb2781c7bbe12ae7890eb2970ac",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/referee/check-general44.md",
+      "sha256": "f65a37506a51d5ea05e972059f47c95dc6143297b67cb18eab89393cc7067d3a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/referee/check-local44.md",
+      "sha256": "84a93122c3c3b5f011eafb5679515aadaecea3a5dd199d38a760ec583c170328",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44/referee/check-tame44.md",
+      "sha256": "3647f4396ccea154cfa6e4cada25bd84efd833317fff7ce402c56ba99c2b1ac1",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44-claims.tsv",
+      "sha256": "41fcedc10a435e98e1f18fa097593efa9e907fd8fa90839c713639730958385d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F44.tex",
+      "sha256": "d1d17aa720a45cb3afc1c4310b0e6766d598e583b5a2f5e81030824dc63b8c57",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/anchor45.md",
+      "sha256": "ad9e42b77a0267f63d7f1fff58dcd71dc645a866c8c2a67cac3a774d791bf381",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/baseline.sha256",
+      "sha256": "9731afa8cfd7fd850f8b25aee97e7dc9eea5809c5b06b61dc0ebb6f083d84ffa",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/claims.tsv",
+      "sha256": "f58da1c736d6056c213372f21e0e4648a9d51079015ebac543cd9090ac627821",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/discovery.md",
+      "sha256": "a55059e8a80ef6dbb203624ad14676440e4ce7bdee05cf044a069325b259c7d7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/errata.md",
+      "sha256": "a5b678d2bbcbbbae4a93e1a45118276ff484435833d11f8dddc0cb10f7cbb0a2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/extension.md",
+      "sha256": "9465aa17c7f5158dbb41a3df60a3fa52cd970198a19b9f7f287d5d2681aadc7d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/full-numerical.log",
+      "sha256": "4a7ce942c26475d1af018999e63b0fcfaf2e9607e366e4da16f8c1724492741a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/general45.md",
+      "sha256": "6737318306cda6cc3185f240fff10b29dc5c9620219d0d6b6e1bdd300c907232",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/lineage.tsv",
+      "sha256": "5bd457408471c26820835e1a48b033cb6caa7a1f5d77c780342677b018e8e601",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/notation.md",
+      "sha256": "7933a13ba6cdaf659f12978dc448ada16d3c0cb969f20e944fcf5468b555e8cb",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/progress.md",
+      "sha256": "6ad73fc1bc3de30eef0b26da84e8377121452b4c36b84a9e28e7cce4fa1a71a8",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/replay.log",
+      "sha256": "f3d7cd56809ff4fcd356a8ea77001a599320f47bcf15cd043a26fbb967a3c7ee",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/sources.md",
+      "sha256": "232abf45bce4329b61cbae6e7c0e6fbeb8b40b577db4e81b30c89214381376e6",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/records/tensors45.md",
+      "sha256": "cc5f77c03823d196c8d3b74d7a675db543fe0de052455bbe4bbf3fcc596baa8d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/referee/R05.md",
+      "sha256": "760dc84ef7e3629e3dc83b3f85cd015d82890a9beaed0ddc78e7902d111c4ed4",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/referee/R10.md",
+      "sha256": "b4b7f831c5df8ec92465180ead7d6c7a092471bc62930e78f004faececab311c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/referee/R15.md",
+      "sha256": "c814b03f96a34cb1b89f48ccf512c692ba8aa00cbb986c4f653b3f5fe4a358f7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/referee/R20.md",
+      "sha256": "a798f4060975f2086f60a174eaf08dbe8f96c89bffcd168befe406e6605a3f0d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/referee/R25.md",
+      "sha256": "c245fa5ad6c9b9cb0ffb0b9b3a430a76df38b906950eae3ccb6e5974e772a296",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/referee/R30.md",
+      "sha256": "9b21c602c79040da13aa277eaccd25557685affc20e6537dfb328601393c48ce",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/referee/check-anchor45.md",
+      "sha256": "56ebc7d919a05a2f71b8cd72263a66b1b514f8d587a561609441b80fe6fa377a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/referee/check-general45.md",
+      "sha256": "3d44b1199f57df9db6ef2ce97fade3238a16c5bffa5f1c5ae4a5f9c9bff2cb27",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45/referee/check-tensors45.md",
+      "sha256": "08d0562265f7940003147e03a4022b96fc5957f70b84def0121b1b67f5f3da64",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45-claims.tsv",
+      "sha256": "f58da1c736d6056c213372f21e0e4648a9d51079015ebac543cd9090ac627821",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F45.tex",
+      "sha256": "c7978f2d4e73d217377744d99a43b04525b0f18304f5aa7e228487bf8cd49406",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/checks/blocks46.log",
+      "sha256": "38bb826ed0c70cf7c0ed3583e99ab3dbd1fc84a669aa82ed9a2ac48e7a441925",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/checks/blocks46.py",
+      "sha256": "293b1c7322f0c29d4b2458e6575d2035318c38b67768538210b56c22c4d9fe51",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/anchor46.md",
+      "sha256": "b8b619feddc7c93f46de0c398c31f66740ec9a67a6cc2bdec990a33fdd639bdf",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/baseline.sha256",
+      "sha256": "1457d64065d91dde627de2fe7cffef8eac9c98d13fabeebc4983dab7477f1272",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/claims.tsv",
+      "sha256": "1d9d128fa59bceec22ccceab69047a07cf64a0b457473dd5256735a968df6082",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/discovery.md",
+      "sha256": "fae93c70cf1717ee7d61b0b674d103d64d03c9e8c0c1ed30e3a4d7de3a929439",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/errata.md",
+      "sha256": "9fb09fdb39c4f064b25c6f56ce28dede7a07d72137c6d373595c6679e7a6f864",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/extension.md",
+      "sha256": "e19607363e0e51076f857e05607e190a54863fea985bdb354e9100b58225aa47",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/full-numerical.log",
+      "sha256": "708ef3f2d8a5ea12a222e8a45665227d354bb9522ad895ac74646896e929cbe1",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/general46.md",
+      "sha256": "1a08bb6bd4d3cc523043dd57513630f9349f1ba4d6ed60bb4e8ad8d995689f22",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/high-replay.log",
+      "sha256": "a109739fb156d52ecef994429a33ec1b916258217f9b6b53e89e0c9091c82da8",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/lineage.tsv",
+      "sha256": "eeecb3f7420d3e14be6e15c29feaf1053ae860aa09b98f47462c478f097bc95e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/notation.md",
+      "sha256": "10804269f35ed8d4233d1d5910b353370646a6f5b1361808ed9e7afca01e99ee",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/precision46.md",
+      "sha256": "c981bfcc9efa2d81715daa0bb0376c07e42a1b63d4d7de9830518887da8abb46",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/progress.md",
+      "sha256": "c0bc42a420354e1eec5cb962a40bcc574353afdb285ce95a3e2eba34f1f3164a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/replay.log",
+      "sha256": "477e0b4197b4651bf1fa1311fa1fa44244555a414f416233d26de3d2e4148b10",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/short-tensors46.md",
+      "sha256": "df17dc6b7e4f744ffee873669729dba1debf363f450ac051b0c9ddf192306a09",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/sources.md",
+      "sha256": "56a733e73007b03a9c8990063a9a22d382e5da9614320c5aa99e5c248987ed6f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/records/tensors46.md",
+      "sha256": "1da3c530b66b122d77a0f108685bab3a68ce1a22106487c902d367c01ba5dd99",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/referee/R05.md",
+      "sha256": "61e422d01593f5608de8092929e609871f479809db4a4de89a15ffccddbaf66a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/referee/R10.md",
+      "sha256": "a0106beb958a2a3ea390e8292bce14faff61033508bdda887c66cff30fa65551",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/referee/R15.md",
+      "sha256": "e7db59f50a0a6ff403dc0b38b7192ce428064ad6a21e834b1be41f9af4bb5779",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/referee/R20.md",
+      "sha256": "627e99e0b69f3c54d8c353e5fd1d7b4fd349429d0b224c61c647cf3184148360",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/referee/R25.md",
+      "sha256": "e73952d629a2729d9c47540c047630fd69c74d629fbdfe3cebdb4c4de3d86fc7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/referee/R30.md",
+      "sha256": "a73dd55579e745376fe4438552edbfed34cf09253700fcb0275639beefa1c34d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/referee/check-anchor46.md",
+      "sha256": "07ea20f06ea43ed6cbe388a7dc2629943d7f8a56dbc1f84e851c01b98269ae3a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/referee/check-general46.md",
+      "sha256": "956bf53404e5be5d7d62bbacbae9c704216be9dfd286e06370c11cd561b34e37",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46/referee/check-tensors46.md",
+      "sha256": "cf790967a98b17bf127f3975927c10653aad34ab19f2aa486d51ba58279c9f0f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46-claims.tsv",
+      "sha256": "1d9d128fa59bceec22ccceab69047a07cf64a0b457473dd5256735a968df6082",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F46.tex",
+      "sha256": "f66a5186c8487969466d2a36f46ce46d76df4ccf5209c84d3efb3d8744eee07a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/checks/blocks47.log",
+      "sha256": "258774537a3e59cb72d2a9a445ffa08897b0b980452b09d0c29bd2f8ad3f3712",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/checks/blocks47.py",
+      "sha256": "55dfedb822c91e2eaf7a23a0844068820ed8ad4bb63a8a09907b64888e735f94",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/checks/pair47.log",
+      "sha256": "7bae40665f67c2a415513d9e9fd475c8902c35047b539dc59e7d83028b0e2b6d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/checks/pair47.py",
+      "sha256": "677acf341252d03ae745275d71bfa253a152c27ff6e3776e0828a8f54d5e210c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/records/analytic47.md",
+      "sha256": "4e5190a0e2679f2a06797d8ba4178dd7429942df225614f16e8d3d22161362bf",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/records/anchor47.md",
+      "sha256": "fd8381c31074ea9a91a2f0fba82b049c2cc7d555f13c931c8b6e85acd2271889",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/records/blocks47.md",
+      "sha256": "95da36d726d023069b831ec8470c3bd2bfc73b4f313d3571f83b9977db3c0db2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/records/discovery.md",
+      "sha256": "4ac1efa35d23c13398d6555ecac7cc49cac2b800842b25af775a6f6afea70484",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/records/errata.md",
+      "sha256": "14eff76d074be1c60b027320ad5de306caeeb2a075e5cdb42bd1be462696b1b3",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/records/extension.md",
+      "sha256": "69ed65e64e9d0f3a35276b4c537e6fb6b8fb3ad8178bd02cdbc808364691151f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/records/extra47.md",
+      "sha256": "9767e58dde8df2fcdf0f0e2774986f200d0b5e54e3bdba2a01f8d4877362ae7c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/records/general47.md",
+      "sha256": "8671bd66dfc2edb326888fe9de6ea61d6535fc2266b172b33908a75486017b81",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/records/notation.md",
+      "sha256": "4c2d5e386508fd0beb830fa100c199e1fd1d0bfcda2677c457b7e5470ff49803",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/records/progress.md",
+      "sha256": "2075536a614dae417f76f1f954fe70e4c5f38d931eaa0d6928b7852cdaeea974",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/records/sources.md",
+      "sha256": "67ea9d7f2ed13a07f41a00c84a5a73edf23af1b0003a23b3c442c2c1a1ff3a44",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/referee/R05.md",
+      "sha256": "952e35021fab73bbabcc561438f65bdbc72ba1a5ed3dc45ace5e0485bc2421b7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/referee/R10.md",
+      "sha256": "a2384921ed9a6f1c90a6aba00b91a03937c3c619064d4bd282916f425a7caa01",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/referee/R15.md",
+      "sha256": "b13c6938fd335865be4c66396835ffda2876ae4826f41933d7248f8c2821e69b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/referee/R20.md",
+      "sha256": "08bb1e5ddeef7628acfc1c80e68dcbceb889f3b26263f832d28ada519f14c9c5",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/referee/R25.md",
+      "sha256": "010d529993040abc9ee4a765cdfba930dd66af8eeb98d9751d719888942df48d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/referee/R30.md",
+      "sha256": "7fa4a183b510b8fca422b2f6e097b9885d2669dd21378cc6e4ad072fe9401de8",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/referee/check-analytic47.md",
+      "sha256": "135835ca93ee533257116d235e00a620b12189078c41538609eace795882b189",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/referee/check-anchor47.md",
+      "sha256": "382251f03f81c8a03d2982bd44a95efd2ce9d243ba1ad39598630ec22f7cc20e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47/referee/check-general47.md",
+      "sha256": "922b9e4b9a30554cbb3744f4d3252b1c028d666140899d4c5bc42e0ba75643fd",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47-claims.tsv",
+      "sha256": "90a793e41ba61b2dc76960b73690197749fb9c28c8f6bec75d981808beb2736e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F47.tex",
+      "sha256": "e7e49136a0731197adb462e27ba039125887ae9a1e607ce9d1943da16bc8b3e9",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48/records/analytic48.md",
+      "sha256": "089e36919845e2aba6c54f0b7718de37a039abfb97b07e6ce6630b5372af90df",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48/records/anchor48.md",
+      "sha256": "769066915f759603cc26ba564adf7a0cce71419b3686ba5724e49e2bbe9bb83c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48/records/claims.tsv",
+      "sha256": "7e367d7890753870980ee642146c746fa73dc6b792ccef1b23396e6adec12ac3",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48/records/discovery.md",
+      "sha256": "0f7b58c935ad10707ca63762a101e6febbd7d8e5f08d47c773bd834b3bd22b16",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48/records/endpoint48.md",
+      "sha256": "3327fde848ec3fa1a8da4b5109764f1bec78f0680f7cacda6536cc2162e0646c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48/records/errata.md",
+      "sha256": "386d5d62c14cc6f52324a45f08ae1fd39e3cc87fc6311df3fd5953c1d4bd8cfd",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48/records/general48.md",
+      "sha256": "56ef8db59a30f51db43cc045397230f14275c45d2614fc5ba230652254a3636f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48/records/half48.md",
+      "sha256": "b96e95dbc40048ce50ffd953df089b66d877688ee7b598bcbf3ef4b8ec4fb649",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48/records/notation.md",
+      "sha256": "fcd99f7bff7fa069bf244886873fc50741c515161465fc5acfe3814b7f733c7e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48/records/progress.md",
+      "sha256": "9e6923ee50c6d05ba9855b7b87df6cff98e97995cada034c6b082afccf4e48f0",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48/records/sources.md",
+      "sha256": "e71208a2b96743ae4450966602dbe06b68841106cbaa1e4321fbc27c80b129c0",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48/records/witness48.md",
+      "sha256": "819449ea9987bced4422301d3353408e1fb4fc808d2dbc9abf6294b4cc1bb418",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48-claims.tsv",
+      "sha256": "7e367d7890753870980ee642146c746fa73dc6b792ccef1b23396e6adec12ac3",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F48.tex",
+      "sha256": "8f5655eb979ed262b5648c21bc744b59e3c874ee1ae89269bd02115894eb8ba2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/records/analytic49.md",
+      "sha256": "9fb049e6452673cd7aca9c4d50097ff7a5aa2a7ff1b24f1350a4131c9ae5bfee",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/records/arithmetic49.md",
+      "sha256": "2a915de59983304765ca6098a7130f4963aa9a1ff5c511bf987452d504e645bb",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/records/baseline.sha256",
+      "sha256": "90f8b54d454cec3b9fba7e5ddef87407675ed3c2ebc8625ff513a3bc7a73ba8e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/records/claims.tsv",
+      "sha256": "c8aa572788c03f2fd4333bece0edfea35ec9aeed957ff7c7ff713feb3ba40c8b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/records/discovery.md",
+      "sha256": "b21dd56797b672bfae69c3d04226692a7a4557d6d31c7affabdd11d5932bd0ab",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/records/errata.md",
+      "sha256": "c18eac756a6a372d9a52e9439ad6a3b5c325ab5d61ff55b648d77edf75626929",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/records/finite49.md",
+      "sha256": "a0d4d2cf5ff26b58aefc616fee0fe2cbbcdf7269fff296dc7fc4a34e7d69105c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/records/first.sha256",
+      "sha256": "516fc16eb36e0e0ccda5acdab849d7bc02dbdefe51e5974d2c5d496243f497db",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/records/lineage.jsonl",
+      "sha256": "3799d1c64d1bca3f3b0f06efb9eed2f64b475aa597df16c487d4912cc2641774",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/records/notation.md",
+      "sha256": "715180c77fef7a3c9aa2d3784019c707487ebf4384d3fd36b40c2f3cebb39516",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/records/progress.md",
+      "sha256": "19cee561ec507213f71221da11c57addf0863d4b75e264404d03291f69bb6ce9",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/records/sources.md",
+      "sha256": "e8236f3f0658ca77c007c11ab2dfff156f1d78fb4f3027a54b01e0cc2d656f31",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/records/universal49.md",
+      "sha256": "260c1ec1f9ce230307c4c0379689e79f7ce612e174166e9704e8a91cb246f0fe",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/referee/R05.md",
+      "sha256": "57e43baa4e148a1a2e009d049c6f988742027e6fec83c7456972b4a065519241",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/referee/R10.md",
+      "sha256": "f77dd415a681bcb82ccfd6776d070f970588cd050f81698ab063762161be2f97",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/referee/R15.md",
+      "sha256": "8813d004242bc6ac44210d5d1bb05a561f8a01381bd3258b5a358600c4f408dc",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/referee/R20.md",
+      "sha256": "c1e528ad04562d81a472407ab0539883af3b120681c9af1f2a031d712687236f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/referee/analytic-review.md",
+      "sha256": "cc3311a10dc7cf931480931cc1088d461c7a7e09e82afb41e559e24a77a5c872",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/referee/final-reader.md",
+      "sha256": "0b49ee6c6711059b89c87c5bcc7178a9bbf2480eff0c98090ce6ab20911cd5d9",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/referee/mask-review.md",
+      "sha256": "b6c017f6d61ee4cdf93f0a2ced3e180b02cd49cac1f9fcc803665ad8d16438b1",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/referee/numerical-review.md",
+      "sha256": "1b619e2568b0c4cd01fe0357c2dfdc0904a120c0da9a503b5d6fcd81c0663668",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49/referee/toric-review.md",
+      "sha256": "209c4475440e34fd07fbd2025a00c58f3f947fd9c47d76b438cccb80aed775ab",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F49.tex",
+      "sha256": "766ad5d2c9460ff336ad0812b63a7952ae789afd8121dffb9a11ea20ba06bd3e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/A50.md",
+      "sha256": "c8d1d72892e09779a854a8d3dce985ab8adff4e8cd63a37d20949eb609da5b0e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/B50.md",
+      "sha256": "4f26a18d797d250c3c768662f4b955ea9a83cd6703404bf13de2b9865efdaef2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/C50-addendum.md",
+      "sha256": "b857743beab471d848af831db4af81713bf612c10d836827517d85517a0f8897",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/C50.md",
+      "sha256": "20720064718ed63f091c1238846611217ca74edf18f6aaacb5b8c3d7c3c500f7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/D50.md",
+      "sha256": "f01ac0f944aff1f880469901153036cd295771a521bb28ba9052bee89245bbdd",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/E50.md",
+      "sha256": "5afb0521e8f7c201010b10fae7766f254d82eafa935492351da93cf3b178516f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/F50a.md",
+      "sha256": "a10b91fdcc2ad7f8c9980ad9012a7642649f09405d824e13dc2d07bc02d195b5",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/F50b.md",
+      "sha256": "68f728d7f624c3857c2675b8926decfee1f08a0269de2dea758779070b21af78",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/G50.md",
+      "sha256": "dc12630a4ddb471ef756c59eafe946ec08de18d7717978c9e1907b75d0ce9341",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/H50.md",
+      "sha256": "c20e15db9f97ba0dad0409f1e68f1047bb0a18a5ae99a607360cfdb50d4d062a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/baseline.sha256",
+      "sha256": "d5579e0ccccdd0078e2a8f7a2cbba7d48c6cedb53edc760ac21b31293fd4bec3",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/claims.tsv",
+      "sha256": "c5b15e774f6a5a99a3c561a5f0397d1f6c056a4574f8b4347fbb3fdfdfcbf5b7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/dependencies.md",
+      "sha256": "eeea4903dc34c4bbe8512e8e990379a8e26630e5f583e0b479ccba49c5098b80",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/discovery.md",
+      "sha256": "9151c88495484c7f7e0c9ea2dee7477aee66592f190fa6a491db95db1cdf8830",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/errata.md",
+      "sha256": "73f7332e82e64afee38e42cfa9648dbf55c70f03932155b108774bc79c57f433",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/finite50.md",
+      "sha256": "d9201c57e0bbc2e7a48a72e086e3c816b0f76dafeebc9dc95ce59b4178940e85",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/first.sha256",
+      "sha256": "788803cd7960cbaff3aed4f58d16b2e5213c820c56aec7fb7f815ed8bd82cf70",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/lineage.jsonl",
+      "sha256": "ffeeedb1fee8b4209bf8724d64cd60b6a44acefc07da76fdfed8f1c8ab18ec81",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/notation.md",
+      "sha256": "9a97e1a6c0b57377af54e2dd178f8d6861a1390603096616ef6575de8f74713d",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/plan.txt",
+      "sha256": "f6b6aa485258b4835705c0ff7caab608fcc079e092ad44b958dea26be8cc7fa8",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/progress.md",
+      "sha256": "b81679b39255b5c34a4cc4a4ebe552cbf6fe45d3358c14dc3f4e43431b9a8422",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/records/sources.md",
+      "sha256": "b112f8ea46bdf2639c0b1e960d94fad8f254398de894123daf2147ae6c68a6e6",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/referee/R05.md",
+      "sha256": "4d13fc060ccb2dbb943221055de9993468e6e7c9bfafe8da66075c203648075b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/referee/R10.md",
+      "sha256": "c1f9651bdc53634133603eb3e2dad44fd1f847f603f9af0b38465698042bbadd",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/referee/R15.md",
+      "sha256": "7763b94dcfc6714a63defaa71527ab2ed618db7c238a0f14bc9b105bb11cfae8",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/referee/R20.md",
+      "sha256": "2e1635fcf8922cc3e16aefb68bf1cdb7fa657e864279fd5c7c690b5da4e23846",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/referee/check05.md",
+      "sha256": "99044aa3f03e4eaa11c74b153a98e38b586ffaa2e0b05492b3a82b90d0ddc44a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/referee/check10.md",
+      "sha256": "66d293aa97f21015e9963e4b19913b410aa461ff92867d912c493488f18486cd",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/referee/check15.md",
+      "sha256": "510ef4cab5e858366bbb41cd7edb986023a3856e3a4ba1e5163e534bcf3832c1",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50/referee/check20.md",
+      "sha256": "e8cee4307981f12572e390b3aff5cbbc70b558ebcbdf076a74bb28e9c2a4c0f8",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F50.tex",
+      "sha256": "b1f258c2be96eff58c4b020569729aa118e942393ead81a97c19673831043898",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/A51.md",
+      "sha256": "93b3625a4bee404aa6d1d4786b080888fa3c489e5d7136666e1cb3ac2ff85085",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/B51.md",
+      "sha256": "287846457ab51a2b28fbdcda9d92760ea55a44ba6a9da0f127eb5f5b966efea4",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/C51.md",
+      "sha256": "9f8c6a20ea7d2b1960dbfc77f609e1397fcda96a686a9dd288964954c219495b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/D51.md",
+      "sha256": "3826ce741ec2aaa94ac6d163e58028be767990ea444cf9f5a74352adb21a1071",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/E51.md",
+      "sha256": "b0cf4097de5214b261e6f4338247c54935642b82bc8a3d7357460e469bb0ebf4",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/F51.md",
+      "sha256": "dba9b0226a354869b8cc96114d41eebe68563e196054546b63e4492bdb3788ff",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/G51.md",
+      "sha256": "7ce5f938de6043e9633143683092e557264fe41864558ca377d51ee6775e9f0f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/H51.md",
+      "sha256": "6fc3877e0ee07146499e2a4788ce31fa0b2fd63f25e8b42dc683c075161c96e1",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/baseline.sha256",
+      "sha256": "6a5f79f0ff37a9da605188ddad67e7b6f88f6255198a12c553e70f33afb89961",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/claims.tsv",
+      "sha256": "43786877ec563d29778979c69fc69421203e6d3b78d7f4d084bd913216364d78",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/dependencies.md",
+      "sha256": "0554a8536de191b455ea83879f661d3b1f4d769f96f190e56fc49e5c939a5592",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/discovery.md",
+      "sha256": "2b60610a6fc1c0a1fe2cdc46e9f0f81d0557ad2e168fae0819beae72520ab4e3",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/errata.md",
+      "sha256": "7832f1a268a73c94634d8f2dfa9388b1e10cbff9382b7e5f1994e86c40ced705",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/finite51.md",
+      "sha256": "559177f7225ab8739b637731dc54a347c9ccb89a142529735af5ba32b4093b49",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/first.sha256",
+      "sha256": "1ca42039805111a6ceb2af377c9bed31596c74c29f7b2a732e6eb90afd4b02cd",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/lineage.jsonl",
+      "sha256": "c39910851760de017ca7701052b4baa345c2d0f53d61d071276357200159057a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/notation.md",
+      "sha256": "e9f3ca90c7c7e99fb4daf19f10bc00239705d18d43421c8f19ae997a28f90294",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/plan.txt",
+      "sha256": "18a6f892718dadffb0fb7bae1a1452506421619ffcc245098c224466d83934d7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/progress.md",
+      "sha256": "c70790073b51f932186380a5336483f686e9926166a91b471c55a9f32b34b976",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/records/sources.md",
+      "sha256": "db58c880d81cbd7883c4d2959ddbf54949091c10f9e166308d3afee16b4d8c87",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/referee/R05.md",
+      "sha256": "1f5d588e3943e08d338437ec714c77be8ca0096fdc9e7716a312eeea00451f68",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/referee/R10.md",
+      "sha256": "33d255af6238c8d40e58c37ab684290c3c6898ca6668057bf184cda46e32c843",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/referee/R15.md",
+      "sha256": "9eb6d25c040a08f4f54b0272b493af879333b5c94baf11e1ec53441049569e31",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/referee/R20.md",
+      "sha256": "a42065bb7e80fab09692b9dc9f7221433ea55a9ba6eae4dee273251dd6890e70",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/referee/check05.md",
+      "sha256": "e971d8fec78b3ce228d7bbb59fb7f93fabd070199f5ba5aa7a9eb3d0ac83103a",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/referee/check10.md",
+      "sha256": "d42cb80aeb74f32283c2cf04527c2166f8ec5540c22b3f18e9483b498758ee43",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/referee/check15.md",
+      "sha256": "60368f7ef40dc46973809a3eabf1d5b65e7f69cc79a5eae4aff8e98638df7dd9",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51/referee/check20.md",
+      "sha256": "f711592308cede8ad648afeadfc38e889a73261a1fbfd66d89f892cac9db8fbf",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F51.tex",
+      "sha256": "8044acde1ec7609e4ac63f47f741d153d5bdd2a4bfb0f401e6f6992e8b1ecae7",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/A52.md",
+      "sha256": "d1dd036aa5eb5792f25bcbdeea649c28189d913c3670d7c2a7eafc8fbe9f697f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/B52.md",
+      "sha256": "827eff8e0b32296a4498e3a54152d9669d4b9edfee42d19a8cc724f5114fde6c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/C52.md",
+      "sha256": "c6e2de63d249f4f856cdb673c64184d0bbe6815550dc55e78280d234f6491771",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/D52.md",
+      "sha256": "8f2635b1b8ec410619fdb3d2bb224495082ecf55616674e08c5df290a94bea9b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/E52.md",
+      "sha256": "dac9935f16991836171b18290a8c493326a96239ab0e24325df210107e403a78",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/F52.md",
+      "sha256": "9b1a0022ebb799dd3312a09a6f7825c2523a7b2b80e5dedb72843ef3d925eb5e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/G52.md",
+      "sha256": "8aa6d0af4cb7a6e5611cb06b6d9e414939b85374d1b8da57bdc812806d579c70",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/H52.md",
+      "sha256": "e50b1425ef7c8d3c5daa0832ea98dee902f4ba635ee0ba8f3a94bc6a155225ae",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/baseline.sha256",
+      "sha256": "89b9d952cf1fa97054f1e33bd828a2eb464c71d8003c53fb056b5b6bdf8e1691",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/claims.tsv",
+      "sha256": "4f398bdf22d5946c69ae010c0483a6f1de5379baa516ae2487b62d4b4f7fb56f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/dependencies.md",
+      "sha256": "35dd623a8218c177b1c2dcf553b8a02fc97447f9b7ed241a91bb00a8bb30f3ee",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/discovery.md",
+      "sha256": "57abfdc8125308e42ee3f1a58e06619c1a4f8d71c4031b742a5bf1db880183b8",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/errata.md",
+      "sha256": "ae0b498462dedbde13972b7bda103743a4c15341df46b73c3b235b5ea5010063",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/finite52.md",
+      "sha256": "49d19d60cd8d16ff59b6c3502f1971ca8dd2a91d60946d1c4923c1e56cdf4031",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/first.sha256",
+      "sha256": "7d9287ce68d268eee1a2805c74888b5f4d5ab98c83a1b7f5edb76b9507519c9c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/lineage.jsonl",
+      "sha256": "c9a5e280fffb8aa9bcbde8d68bea0b39aad5be52c48d15b7c8385fb10b1da287",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/notation.md",
+      "sha256": "b3102341f822a9186e9b19222b12fc494094dbce3684d4d5e4a8ceeb2f17cd85",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/plan.txt",
+      "sha256": "cf3bfd17287b0bb143fb64d6b47f8882d69700035adf34ce7f5b972dd43f69f0",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/progress.md",
+      "sha256": "dca0fef1af5ecfb6066fee00d0cc20812456ebf89b9cae3f4e59b848637e6b28",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/records/sources.md",
+      "sha256": "3c4f8c1d2b000cd50a573ea698fd601878d24295560ba5f7bb6b6fe304b646ad",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/referee/R05.md",
+      "sha256": "47e679a095e38a59e1bed5f7667e7b4eb65f7340a4ee91991fccbbdc171874f5",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/referee/R10.md",
+      "sha256": "4356816eb060237d1bd7d10d99ac216326edbba968da2d58cc42459b3ea6352e",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/referee/R15.md",
+      "sha256": "03cd51df6b7da65d04b00ac9e677a860e9636818cf5ed116f19e33f82e00e34b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/referee/R20.md",
+      "sha256": "7d0ee9a0310cbe9fb4b7d59a186f298ba260330ef65b0e6abfc18e64715eb7db",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/referee/check05.md",
+      "sha256": "e75058a02b90090ff6f8e2f379c2778ac2899f12d5e06d1e1697851333f4f87f",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/referee/check10.md",
+      "sha256": "a9721465c8b2f36db0a3fb7503fe3fd1aa15efac5db56131030a811d85d9ed5b",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/referee/check15.md",
+      "sha256": "12db4634e58578210de86ea43bc1c13512944fbf829b491fbcf51926b18421dc",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52/referee/check20.md",
+      "sha256": "c25d9e6dec4cf52e86d0d9c4cbadfadb54e2d28d787b6bbde7ee7174d865ad05",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/F52.tex",
+      "sha256": "037a24dedd327936c98cdd9e3df032ee07899a363b27f560c52eb0bb3c838898",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/anchor48.md",
+      "sha256": "769066915f759603cc26ba564adf7a0cce71419b3686ba5724e49e2bbe9bb83c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/argument48.inc",
+      "sha256": "757d5fceedda6e1ac4463c043eb4472b4b3bd6de4d6504de56842f7401051958",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/argument49.inc",
+      "sha256": "7192246cd3becb8d4aaef2fad6d33ab9ee272acb7f572d3e4112d45a47eaca19",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/argument50.inc",
+      "sha256": "fd70b54c5396d365bc84703be43ba1c084a5e76bccdcea16907756273c4ada84",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/argument51.inc",
+      "sha256": "a02b565bb6401fd74e5bbe016c81894a2bf7eb74bad4e33eb9a6fdebe0ad309c",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/argument52.inc",
+      "sha256": "da15388cc57b931bf73bfcb15db1fa9af7c3cd360dc72928b562de306dbf24ec",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/blocks47.md",
+      "sha256": "95da36d726d023069b831ec8470c3bd2bfc73b4f313d3571f83b9977db3c0db2",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/general47.md",
+      "sha256": "8671bd66dfc2edb326888fe9de6ea61d6535fc2266b172b33908a75486017b81",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/precision46.md",
+      "sha256": "c981bfcc9efa2d81715daa0bb0376c07e42a1b63d4d7de9830518887da8abb46",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/progress.md",
+      "sha256": "9e6923ee50c6d05ba9855b7b87df6cff98e97995cada034c6b082afccf4e48f0",
+      "kind": "evidence"
+    },
+    {
+      "path": "history/witness48.md",
+      "sha256": "819449ea9987bced4422301d3353408e1fb4fc808d2dbc9abf6294b4cc1bb418",
+      "kind": "evidence"
+    },
+    {
+      "path": "main.tex",
+      "sha256": "dd6002403d0b4f9478e06ee8f71c1bab75dd9cb2344177e6de5e1d074a1edc24",
+      "kind": "mathematics"
+    },
+    {
+      "path": "previous/BSD-F52-Checkpoint.zip",
+      "sha256": "430570bdbc1f01b4ad5d5b4cea00d8d10cbbf2cd0a7c46df159a34f02edb42b6",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/A53.md",
+      "sha256": "513d6588b8e06ba0f7ebe678010a67889f2472988f28040d3db893d9a3f535b6",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/B53.md",
+      "sha256": "df3502642e8e908a41f0bccaa5d35af6c07ee804acea6135ac663a77ce06c759",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/C53.md",
+      "sha256": "351de1c02d3efaa0642ebc6442d603968776325028af2dff3ae663cf9afb9f29",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/D53.md",
+      "sha256": "d9b99dc08d15da3e55d05bc32f0b593de1d098fc202151d51b85ce76cb97bb07",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/E53.md",
+      "sha256": "98c0367bd32e9ba1eea58e5f99212be244aad0547e9acd755c8fdba64ad6cec3",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/F53.md",
+      "sha256": "f17856e2739ae76465c7fda44866a6f505a7b7228afd4e8015617696f11ff06d",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/G53.md",
+      "sha256": "f908f86179aaf48eee1fb40e30bf0fb238cd09198c37104995333f3e74349166",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/H53.md",
+      "sha256": "04d94354f5c09f403e606e173f74b0b66b6cde1dc9b63e10a31bd6c197b1236c",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/baseline.sha256",
+      "sha256": "a2268552d80bc673970629ecc787181fa183d3ada8b5a050baeaa91398cb08dd",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/claims.tsv",
+      "sha256": "baa0c790ae3385db8da6b4365560eafcbcb80dfb8b737c67bbf00fbdf52f1ea7",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/dependencies.md",
+      "sha256": "2539d6cd14065c3506022bdc12ff31464e97f3a510bd49ec600809d14b09f2c9",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/discovery.md",
+      "sha256": "991106447dcaadd38b9a6296768f5e0e19b9d734256c84454cabf1889ccb154e",
+      "kind": "discovery"
+    },
+    {
+      "path": "records/errata.md",
+      "sha256": "fa46c8b7140c58fedc657bf47f3076eb00d2aa6324a0b5950a8fbfdd6202e5a8",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/finite53.md",
+      "sha256": "52e154d11cf5f9a67a2e1bb7a48067663a6a2ba22899d77af21816d436e557b0",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/first.sha256",
+      "sha256": "a5ad1cbefd6c380231f3f309f30886c73aa85317661efaccf9790a5929d9fd0a",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/lineage.jsonl",
+      "sha256": "307d187f2e49a4386d72990848d5d360def392cf3bc51e024a46678b48954d66",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/notation.md",
+      "sha256": "093910763b41d5c1dc170da6a4e8a44ecfe2df05b2b92df61f5b3fd807362879",
+      "kind": "notation"
+    },
+    {
+      "path": "records/plan.txt",
+      "sha256": "db3647c495de2f09d77009b79b6d00abee2ae3f33e3862ca65905cf0928a7213",
+      "kind": "evidence"
+    },
+    {
+      "path": "records/progress.md",
+      "sha256": "30bb2664f9bccc33f3888099e0263fb95115afeceae76e5863d9cc7f990d5a28",
+      "kind": "progress"
+    },
+    {
+      "path": "records/sources.md",
+      "sha256": "46e42e44c0ffd22ddd6a72237036e090112e9dfa4be34a97ba445a73cd9fef3b",
+      "kind": "sources"
+    },
+    {
+      "path": "referee/R05.md",
+      "sha256": "b2ba6ea5d2ef9c28cf1692e30fa1d88bd31652a6726a6690bdb8337f08fcb561",
+      "kind": "evidence"
+    },
+    {
+      "path": "referee/R10.md",
+      "sha256": "041a10bed729fef96193eda1c2f68a7fa270aeea7ed4dd0935708c8e6603ca95",
+      "kind": "evidence"
+    },
+    {
+      "path": "referee/R15.md",
+      "sha256": "0d842632bbe9a14a5f2bf04a6572093ccca43a7355a8679c956c83bbe525c05c",
+      "kind": "evidence"
+    },
+    {
+      "path": "referee/R20.md",
+      "sha256": "a8ae6667b0e194b06de4682bdb466e0afa4a0e58c25762ffaa8053d297cf8fcb",
+      "kind": "evidence"
+    },
+    {
+      "path": "referee/check05.md",
+      "sha256": "ccc435debad2ab63b7cabbade880d2457d732b6306e24d922c3b1a44baa79c1d",
+      "kind": "evidence"
+    },
+    {
+      "path": "referee/check10.md",
+      "sha256": "c08825e1120770f1e70dc36ef9de2cc340e85d286549bd839505b6d8df8e5caf",
+      "kind": "evidence"
+    },
+    {
+      "path": "referee/check15.md",
+      "sha256": "6ad15be2dac3edc6b12bb19003fdbd1d19c5eafb1066ede67c60fb0ccb7b046e",
+      "kind": "evidence"
+    },
+    {
+      "path": "referee/check20.md",
+      "sha256": "e9e076a369aa866cb4760a4439756abca9dce555c6c6367bcddf5f50d986a2c1",
+      "kind": "evidence"
+    },
+    {
+      "path": "release/BSD-F53-Validation.pdf",
+      "sha256": "2f07f688e3aa4083b953b4a313bed6b39473279d3bdf79d2028d823def72ec0b",
+      "kind": "evidence"
+    },
+    {
+      "path": "release/overleaf.log",
+      "sha256": "0868925991a7c4a8be154a3fec6415209e3bb340b1fa53e8114a04144edf7cd1",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/a.log",
+      "sha256": "8129c3ce59cf2cdb35d30a62d83f52b5dc0748ffcaeea90c98d200f663cbd728",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/b.log",
+      "sha256": "a519261f76698092ddaf35e1be0708e7ba4c1f5ac4c45034a2a12fd053c92f3a",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geoa/board.svg",
+      "sha256": "7f39a92c06ac33d60616f74e2734c25e2a9ddb65dc8eb54d01a2a00772ab7d1b",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geoa/input.json",
+      "sha256": "2693d84e057e6ba0241ea9c0e8653a3e7fa36b05700485d294626882bf3848c4",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geoa/journal.json",
+      "sha256": "ebf197b5f021183c16de31cf805110e113c9afd944552aba1ec9fd96f05a5cde",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geoa/results.json",
+      "sha256": "3668a79259a79e5e3278d732362b001e99f563f4a57b68c4c869a4b3cca4f474",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geoa/surgery.json",
+      "sha256": "7e22a3542af4dd4d38eb7c4a552cddb067218b5ab2444176830d3adf488b7b88",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geoa/survey.md",
+      "sha256": "f3904e9f503f5dc5a55f3382182a4624d76c3cd2c94174659b3cf43ff3b7261c",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geoa-forecast.json",
+      "sha256": "f09445f4e2d63d3d4e2aa6d2a75e91bd7bf86a25d379fd02fcebd794b749e4ed",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geoa-preview.json",
+      "sha256": "cf42fbcbf16eb882f31fea0ade2cf4e516c333ed95485aca031ea667d3960290",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geoa.json",
+      "sha256": "2693d84e057e6ba0241ea9c0e8653a3e7fa36b05700485d294626882bf3848c4",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geob/board.svg",
+      "sha256": "85b2ffc81a416dbd5085b6798217229c330524e36495a69f6ad20012b10da9f3",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geob/input.json",
+      "sha256": "119b444b2ef6f7fff731ea45865430071e1ef3f57c6a179bdb3a9b670c1bd1f1",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geob/journal.json",
+      "sha256": "763bd69f975ea89531c5d12d6dbc915067ff6198d5eb696afca37143a91a34eb",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geob/results.json",
+      "sha256": "8dcba4a94c9687c56e76104c0243f1a5816eaf65b5ea712c9d9f1d3dfe538f65",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geob/surgery.json",
+      "sha256": "0a34c4371f73a1758476d2571e4ab3a9b9752041559e58fac38b8d68dd6791fa",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geob/survey.md",
+      "sha256": "2c02301425dd1efbd310468afb580e9609c4ca8d1836da03078e04d220961761",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geob-forecast.json",
+      "sha256": "80be1969fa3a54cae7b56f9f4e0eb2b5fb3b322f31d9a3e64b97bdf3d4154fef",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geob-preview.json",
+      "sha256": "efea36c8d47645eb35c50dc30d7ebcc6472ea2e1a1985355076aed369b3b3af8",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/geob.json",
+      "sha256": "119b444b2ef6f7fff731ea45865430071e1ef3f57c6a179bdb3a9b670c1bd1f1",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/i1.json",
+      "sha256": "ccbf2924e2cd5e1be1e3090999f1389f9be822c838a6395485b143420eb28195",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/i2.json",
+      "sha256": "21b67f19414d58051fa8e5f6c1f0ac758bcb96b29bbcdf6d9a5cdba55a756c49",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/i3.json",
+      "sha256": "09dcd40d32a867bce6ea0374539b790a3adf08c30083739ba2f613a9c2f0d8b0",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/i4.json",
+      "sha256": "d450d331776289d66af06bab4eed8ffbd0de36776184fe3ecdc4265c25ebdb34",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/i5.json",
+      "sha256": "ede21dd8eea1b48c35e76bc5e68747f23b9bbcd4d3814a999aec1e7f2ebcc9d5",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/i6.json",
+      "sha256": "c47ba67617563a5a33d8af1f9847e4bc33fafc8c07f0bb6ad6779c2727f404a7",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/initial.md",
+      "sha256": "fd5f8e4f5868af4275b6dbb819d1a37eaafc22ead80e25961a6d1d4821526747",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/run.py",
+      "sha256": "4faa521ac9d0a0d5e64595c5ad1012e6bd8b00e69f8d8b1d3653b338c57a080f",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/second.md",
+      "sha256": "aa22c670691ef0c1739ab3e7390fa68678bc28e86c74dc98662edc1c922d20b6",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensora/board.svg",
+      "sha256": "a782e4503b690f0a28855cc740b6b4502239c019e1350d5739315ac400cfc554",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensora/input.json",
+      "sha256": "2693d84e057e6ba0241ea9c0e8653a3e7fa36b05700485d294626882bf3848c4",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensora/journal.json",
+      "sha256": "0d7bea8af07ad532578e48af5b8fae284fb59414b2333574c4ec094f927f738a",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensora/results.json",
+      "sha256": "eeca0859c59794d8dc691b502c6b054758c2e0665b09da5bd8078a017d1de13d",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensora/surgery.json",
+      "sha256": "7e22a3542af4dd4d38eb7c4a552cddb067218b5ab2444176830d3adf488b7b88",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensora/survey.md",
+      "sha256": "68b53466271b1fe239205da5b525bc477404c0b6c1af4cb9a05f4b00e2f7cfb5",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensora-forecast.json",
+      "sha256": "0fb2cb02b971704ec75920c388f656453574d1ec0fe3b4f17c27ed41379894d5",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensora-preview.json",
+      "sha256": "2c8ceed7518b42f839ba91552fb584f804521331a2d254320201a07201e9ff05",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensora.json",
+      "sha256": "2693d84e057e6ba0241ea9c0e8653a3e7fa36b05700485d294626882bf3848c4",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensorb/board.svg",
+      "sha256": "e8e50b1b2eca634f9941518b347109c8f40a1c1a465119055348cdeec4f68d22",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensorb/input.json",
+      "sha256": "119b444b2ef6f7fff731ea45865430071e1ef3f57c6a179bdb3a9b670c1bd1f1",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensorb/journal.json",
+      "sha256": "809665af81dcacfc44f7dfadb1eac2bc4777a466ab0b5fdf3b9d45b9a520bdb2",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensorb/results.json",
+      "sha256": "433fc4771f63fc6fa547ebcf1667f47409abb637cd79bf9aeac5dec2b5aea706",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensorb/surgery.json",
+      "sha256": "0a34c4371f73a1758476d2571e4ab3a9b9752041559e58fac38b8d68dd6791fa",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensorb/survey.md",
+      "sha256": "754f21587fc8177a8cbad0368e890e36584fe1c228fa23c4e62904f3c3c56e11",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensorb-forecast.json",
+      "sha256": "93d6376afd17ea75609260979f2d1a8fd94b885590752c242d247874f78a85ec",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensorb-preview.json",
+      "sha256": "2105d6a945cb45baada4e01c7ea74ee7872c59aa3b18554d4dbf080dfc150a92",
+      "kind": "evidence"
+    },
+    {
+      "path": "research/tensorb.json",
+      "sha256": "119b444b2ef6f7fff731ea45865430071e1ef3f57c6a179bdb3a9b670c1bd1f1",
+      "kind": "evidence"
+    }
+  ],
+  "missing_artifacts": [],
+  "unresolved_obligations": [
+    "Prove (L) on unbounded marked indices. Resolve the sign of c4 minus Lambda, c2 vanishing independently and support from 4721 onward.",
+    "Prove the reverse upper bound and obtain the all-curve comparison in F52 Step 15.",
+    "Justify all inherited and external arithmetic inputs independently, including the odd-prime family inputs.",
+    "Formalize the actual lattice error, contour, arithmetic transfer and class group computations."
+  ],
+  "checks": {
+    "cross_references": "PASS",
+    "notation_dependencies": "PASS",
+    "record_inventory": "PASS",
+    "latex": "PASS"
+  },
+  "compiled_output_required": true
+}

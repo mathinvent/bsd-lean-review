@@ -1,0 +1,36 @@
+'F53.firstIff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.unboundedLower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.dyadicBase' depends on axioms: [propext]
+'F53.dyadicStep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.lowerGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.upperBudget' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.decreasing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.squeeze' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.noReturn' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.calibratedBase' depends on axioms: [propext]
+'F53.heightCoefficient' depends on axioms: [propext]
+'F53.fourthGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.padded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.lengthTest' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.firstDepth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.depthBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.indistinguishable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.componentGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53.at4649' does not depend on any axioms
+'F53.ratio4649' does not depend on any axioms
+'F53.at4651' does not depend on any axioms
+'F53.ratio4651' does not depend on any axioms
+'F53.at4657' does not depend on any axioms
+'F53.ratio4657' does not depend on any axioms
+'F53.at4663' does not depend on any axioms
+'F53.ratio4663' does not depend on any axioms
+'F53.at4673' does not depend on any axioms
+'F53.ratio4673' does not depend on any axioms
+'F53.at4679' does not depend on any axioms
+'F53.ratio4679' does not depend on any axioms
+'F53.at4691' does not depend on any axioms
+'F53.ratio4691' does not depend on any axioms
+'F53.at4703' does not depend on any axioms
+'F53.ratio4703' does not depend on any axioms

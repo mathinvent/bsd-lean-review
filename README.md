@@ -1,17 +1,19 @@
-# BSD research and Lean verification
+# BSD research and Lean review
 
-Andrew S. Rice · Research record · F52
+Andrew S. Rice · F53 · 24 December 2026
 
-**Full BSD over the rationals remains unresolved by this work.** F52 derives exponential decay in F51 Step 10(I) from external rank, finiteness and zero-free results. Given (I), the second estimate is equivalent to rank equality and the predicted leading value. The new bounds compare two height sums with a common arithmetic interval. Eight new finite comparisons through 4643 have conditional arithmetic consequences. See [external scope](https://github.com/openai/math/blob/main/lean/docs/386.md) and the [independent verification record](https://math.mit.edu/~drew/openai-bsd/index.html).
+**Research in progress. The unbounded lower inequality and full BSD remain open in these notes.**
 
-## F52
+For the marked curve y² = x³ − 7585x, the first inequality in F52 Step 15 holds for 50 ≤ j ≤ 4720 on the inherited analytic enclosures, modular-symbol identification and arithmetic transfer. The new calculations cover eight consecutive primes through 4703. The next prime is 4721. At any fixed remaining prime, Steps 18–19 give two equivalent witness tests on the specified CM inputs.
 
-* [Release and complete checkpoint](https://github.com/mathinvent/bsd-lean-review/releases/tag/F52)
-* [Manuscript with F51 through F48 appendices](BSD-F52-Validation.pdf)
-* [Claim status](F52-claims.tsv) and [remaining mathematical targets](F52-progress.md)
-* [Verification archive](BSD-F52-Review.zip) and [Overleaf source](BSD-F52-Overleaf.zip)
-* [Lean scope and reproduction](F52-formal.md), [combined axioms](F52-Combined.log), [separate type checks](F52-separate.jsonl), [checksums](F52-SHA256SUMS.txt)
+The exact real sign and simultaneous exclusion at every remaining prime are unresolved. The rank-zero twist application is separate and uses an external odd-prime result with unpublished dependencies.
 
-Lean 4.37.1 on Sprites checked 31 selected statements. Fifteen concern real limits, growth implications and supporting algebra. Sixteen check the supplied arrays and congruences. The external results were not rebuilt here. The formal scope excludes the underlying height expansion, general arithmetic estimates, analytic product and local transfer.
+## Current record
 
-Use the extracted archive for the original directory structure, imports and includes. The F52-prefixed files here are review copies. The checkpoint incorporates the previous archive. Earlier rounds remain available in the [release history](https://github.com/mathinvent/bsd-lean-review/releases), including [F51](https://github.com/mathinvent/bsd-lean-review/releases/tag/F51).
+- [F53 manuscript and inherited appendices](BSD-F53-Validation.pdf) · [Scope](F53.md) · [Claim register](F53-claims.tsv) · [Next obligations](F53-progress.md)
+- [Lean scope](F53-formal.md) · [Combined log](F53-Combined.log) · [Individual checks](F53-separate.jsonl) · [Source hashes](F53-sources.sha256)
+- [Review bundle](BSD-F53-Review.zip) · [Overleaf project](BSD-F53-Overleaf.zip) · [Release and complete checkpoint](https://github.com/mathinvent/bsd-lean-review/releases/tag/F53) · [SHA-256](F53-SHA256SUMS.txt)
+
+All 36 selected statements passed in combined and separate runs on Sprites. The available formal proofs cover scalar comparisons, limit implications, length bounds and arithmetic on supplied rows. The analytic and arithmetic inputs and full manuscript are outside this formal coverage. The flat source files are previews. Extract the review archive to run the complete project with its original directory structure.
+
+[Previous round](https://github.com/mathinvent/bsd-lean-review/releases/tag/F52) · [All releases](https://github.com/mathinvent/bsd-lean-review/releases)

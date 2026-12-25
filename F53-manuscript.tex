@@ -1,0 +1,376 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F50}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F53}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 24 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F53. Testing a lower bound for the leading term},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom\pdfbookmark[0]{F53. The first comparison}{fiftythree}
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH NOTES \quad / \quad 24 DECEMBER 2026}\par
+{\LARGE\bfseries Testing a lower bound for the leading term\par}
+\medskip
+\textbf{Partial results.} We give an effective comparison for the original height sum, apply it over an explicit range on a rank-four curve and study a family of twists separately. The inequality at arbitrarily large indices for the marked curve and the general leading-term formula remain open here.
+\smallskip\head{I. From an asymptotic estimate to an explicit one}
+\step{The target and the sign of the error}
+For $E/\Q$ write $G=\Sha(E/\Q)$, $S_d=\#G[d]$, $r=\mathrm{rank}\,E(\Q)$ and $\Lambda=\Omega CR/\tau^2$ as in F51. Let $c_i$ be the coefficient of $z^i$ in $A^z\Gamma(1+z)L(E,1+z)$, $A=\sqrt{N_E}/(2\pi)$. Define
+\[
+ R_j(d)=\frac{\sum_{t=1}^d S_{\gcd(t,d)}^{j+1}}{\sum_{t=1}^d S_{\gcd(t,d)}^j},
+ \qquad Y_n=S_n B_n,\qquad X=\log n .
+\]
+Here $B_n$ is exactly the finite sum of F51 Step 4. F52 Step 15 asks first for
+\[
+             R_j(j!)-1/j\le Y_{2^j}\tag{L}
+\]
+at arbitrarily large positive integers $j$. If the analytic order equals $r$, put $W=c_r/\Lambda$. Then (L) at arbitrarily large $j$ implies $G$ finite and $M=\#G\le W$. Indeed $Y_{2^j}\to W$, and F52 Step 13 gives $R_j(j!)\le S_{j!}\le(1+2^{2-j})R_j(j!)$ for $j\ge3$. The kernels are nested and exhaust $G$. Conversely these two conclusions imply (L) eventually, since the error is $o(1/j)$. We seek a comparison at actual levels, keeping its sign and slack.
+
+Let $q$ be the full canonical abscissa height, $H$ the sum of the two naive logarithmic heights, and $k,K$ the kernels of F51 Step 1, so $K'=-k$. For a lattice point $x$ in the two copies of the free group set $s_x=\pi\|x\|^2/n$ using $q\oplus q$. The continuous integral, multiplied by $n^{-r}$, is
+\[
+ \int_0^\infty K(s-X)\frac{s^{r-1}}{(r-1)!}\,ds
+ =\int_{-X}^\infty k(t)\frac{(X+t)^r}{r!}\,dt\qquad(r>0)
+\]
+by polar coordinates and integration by parts. The Jacobian here is for dimension $2r$. The lattice cell volume is $R$. Indeed $\Lambda Y_n$ is the finite double sum in F51 Step 4 multiplied by $R/(\tau^2 n^r)$, averaging all $\tau^2$ torsion lifts. We make both replacements effective below.
+\step{Average over a centered cell}
+For a bounded lattice cell symmetric about zero of radius $b$, write $u=x+y$ with $y$ in the cell. Let $s=s_u$, $a=s_x$, $\Delta=s-a$. Subtract the linear translation term in the Taylor expansion:
+\[
+ \left| K(s-X)-K(a-X)+k(a-X)\frac{2\pi\langle x,y\rangle}{n}\right|
+ \le |k(a-X)|\frac{\pi b^2}n+
+ \frac{\Delta^2}2\sup_{v\ {\rm between}\ s,a}|k'(v-X)|.
+\]
+The added term integrates to zero on each cell. For $t\ge0$, $z=e^t/A$, the bounds $|a_m|\le2m$, $\sum m e^{-mz}\le z^{-2}$, $mz e^{-mz/2}<1$ give
+\[
+ |k(t)|\le2Ae^{-|t|},\qquad |k'(t)|\le10Ae^{-|t|},
+\]
+also for $t<0$ by reflection. With $\delta=b\sqrt{\pi/n}$ we have $|\Delta|\le2\delta\sqrt{s}+\delta^2$. For fixed $E$ and large $n$ this is at most $1+|s-X|/2$ since $\delta\sqrt X\to0$. The extra shift $\pi H/n-a$ is $O_E(1/n)$. By the mean value theorem the total absolute error after the linear subtraction is
+\[
+ O_E\big(n^{-1}(1+s)e^{-|s-X|/2}\big).
+\]
+Integrate over all tiles against $n^{-r}du$. This costs $O_E(n^{-1}(1+X)^r)$ by the radial formula. The exponential truncations of F51 Steps 3--4 are smaller. For rank zero, all torsion heights are bounded and the error is exponentially small. Thus for every fixed curve
+\[
+ \boxed{\quad \Lambda Y_n=\sum_{i=0}^r\frac{c_i X^{r-i}}{(r-i)!}
+           +O_E\big(n^{-1}(1+X)^r\big).\quad}
+\]
+In particular the signed kernel allows a full power of $n$ in the denominator. A count in a sharp ball alone gave a half power. The proof estimates the residual before summing, without differentiating a counting function.
+\step{A radius and height bound without assuming saturation}
+From here through Step 10 take the marked curve $E:y^2=x^3-Dx$, $D=7585=5\cdot37\cdot41$. Use its inherited rank four, even sign and enclosures from F51. For a reduced abscissa $a/b$ let $h=\max(|a|,|b|)$. The duplication forms are
+\[
+ ((a^2+Db^2)^2,\ 4ab(a^2-Db^2)).
+\]
+Their maximum lies between $h^4$ and $(1+D)^2 h^4$. Their gcd divides $4D^2$: an odd common prime must divide $D$ and $a$, when the first entry has valuation two by squarefreeness. At two a common factor requires both $a,b$ odd and $D\equiv1\bmod4$, so the first entry again has valuation two. This covers the point at infinity as well. Consequently
+$|\log h(2P)-4\log h(P)|<20$. Telescoping gives $|q(P)-\log h(P)|\le20/3<7$.
+
+Use the four marked points with abscissas $-81,-49,-41,-4$ and ordinates $288,504,492,174$. For completeness reduce at good primes and apply the squareclass map at a root $e$ of $f(x)=x^3-Dx$. Use $x-e$, replaced by $f'(e)$ at the root and by one at infinity. This is a homomorphism: substitution of a line into the cubic gives a square for the product of the three differences, with the derivative replacing a vanishing factor. Vertical lines give the identity too. In the indicated order with $(0,0)$ appended, the nonsquare bits are
+\[
+\begin{array}{c|ccccc}
+(p,e)&1&2&3&4&5\\\hline
+(3,0)&1&1&0&1&1\\
+(3,1)&1&0&1&0&1\\
+(7,2)&0&1&1&0&1\\
+(11,0)&1&1&0&1&0\\
+(13,0)&0&0&1&0&1
+\end{array}
+\]
+with binary rank five. The rational torsion modulo twice itself has dimension one since there is just one nonidentity rational point of order two. Thus the first four classes are independent modulo torsion and two. Their images span the real free space and each has length below $\sqrt{\log81+7}<3.5$. Rounding the eight coefficients in the doubled space yields distance at most $14$. The Voronoi cell for the full lattice is centrally symmetric and has radius at most $14$, regardless of index.
+\step{Uniform Taylor cost for the marked curve}
+For $n\ge2^{50}$ we have $X>34$, $\delta\le25/\sqrt n$, $A<7000$. Put $v=|s-X|$. From Step 2,
+\[
+ |\Delta|\le 51\sqrt{1+s}/\sqrt n,\quad
+ |\pi H/n-a|\le44/n,\quad
+ |\Delta|+44/n<.01+v/2 .
+\]
+For the last bound use $\sqrt{1+s}\le\sqrt{1+X}+\sqrt v$, monotonicity of $(1+\log n)/n$, and $\sqrt v\le(1+v)/2$. The exponential along either shift is thus at most $1.02 e^{-v/2}$. The absolute error with the linear term removed is at most
+\[
+ \frac{1.02}{n}\left(14000(625+44)+35000\cdot51^2(1+s)\right)e^{-v/2}
+ <\frac{2\cdot10^8}{n}(1+s)e^{-v/2}.
+\]
+This inequality holds for each torsion lift. Integrating the right side uses
+\[
+ \frac16\int_0^\infty s^3(1+s)e^{-|s-X|/2}\,ds
+ \le\frac{(1+X)^4}{3}\int_0^\infty e^{-(1/2-4/(1+X))v}\,dv
+ <(1+X)^4 .
+\]
+Thus the replacement of the entire lattice sum by the integral costs at most $2\cdot10^8(1+X)^4/n$ after normalization. The linear terms have integral zero tile by tile and are absolutely integrable by the same exponential bound with a polynomial factor.
+\step{Effective estimate for the actual finite sum}
+With $b_0=\pi H/n$ the volume of tiles for centers with $b_0\le z$, divided by $n^4$ and averaged over torsion lifts, is at most $(z+1)^4$ for $z\ge0$. Indeed $\sqrt s\le\sqrt{z+44/n}+25/\sqrt n\le\sqrt{z+1}+.01$, and the radial volume through $s$ is $s^4/24$ in these units. For $b_0>2X$, integrate $|k(t)|$ from $b_0-X$ to infinity. Summing by the preceding volume bound costs at most
+\[
+ 14000\int_X^\infty e^{-t}(1+X+t)^4\,dt
+ \le 3\cdot10^5 (1+X)^4/n ,
+\]
+using $(1+2X+v)^4\le(1+2X)^4 e^{4v/(1+2X)}$ for $v\ge0$. For $b_0\le2X$ the Fourier terms beyond $n^2$ cost at most $2An e^{-n/A}$ per pair by geometric summation, hence together at most $(1+X)^4/n$ since $32An^2e^{-n/A}\le768A^5/n^2<1$ by the fourth exponential term. Extending the integral in Step 1 to $t<-X$ costs at most $14000/n$ by reflection. Evenness and $c_0=0$ now give
+\[
+ \boxed{\quad\big|\Lambda Y_n-c_4-\tfrac12 c_2(\log n)^2\big|
+       \le 10^9 (1+\log n)^4/n\qquad(n\ge2^{50}).\quad}
+\]
+In particular for any integer $i\ge50$, at $n=2^i$ the error after division by $\Lambda>246$ is less than $1/(2i)$. At $i=50$ use $\log2<.7$ to obtain $10^9\cdot36^4/(246\cdot2^{50})<1/100$. After multiplication by $i$ the upper bound decreases with successive ratio at most $(51/50)^5/2<1$. This is an explicit error at the original cutoff. No infinite-level sign conclusion has been taken from it.
+\clearpage\head{II. What the inequality decides at individual indices}
+\step{An explicit range for both comparisons}
+Use the inherited bounds $|c_2|<10^{-1894}/2$ and $|c_4-\Lambda|<10^{-1894}/24$. Then
+\[
+ \boxed{\quad 50\le j\le10^{630}\quad\Longrightarrow\quad
+ \begin{cases}
+ {\rm (L)}\iff S_{j!}=1,\\
+ Y_{2^{2j}}\le (1+2^{2-j})R_j(j!)+1/j .
+ \end{cases}\quad}
+\]
+If the analytic order is four, the upper endpoint can be replaced by $10^{1897}$. Indeed for $i=j,2j$ the absolute difference between the normalized polynomial and one, multiplied by $j$, is below
+\[
+             \frac{10^{-1894}}{246}\left(\frac j{24}+j^3\right)<\frac12 .
+\]
+When $c_2=0$ omit the cubic term, which proves the extended bound. Step 5 supplies the other half. Thus both readings differ from one by less than $1/j$. Now $R_j(j!)\ge1$ and it equals one for a trivial kernel. For a nontrivial kernel it is at least $2/(1+2^{2-j})>3/2$ by F52 Step 13, too large for (L).
+
+In particular, on the F52 support transfer both comparisons are proved at every $50\le j\le4648$. Step 20 updates the right endpoint. In the longer range the analytic estimate alone already proves the upper comparison. The lower comparison in that range requires control over the actual support up to the tested index. These finite conclusions do not require the three recent general conjecture inputs of F52 Step 6.
+\step{Once the lower test fails it cannot recover}
+Assume now $c_2=0$, for example by rank equality for the marked curve. For $i\ge60$, Step 5 improves to
+\[
+ |Y_{2^i}-W|<1/(4i^2),\qquad W=c_4/\Lambda .
+\]
+Use $4\cdot60^2\cdot10^9\cdot43^4<246\cdot2^{60}$ and successive ratio at most $(61/60)^6/2$. Hence $Y_{2^j}+1/j$ strictly decreases for $j\ge60$, since
+$1/(4j^2)+1/(4(j+1)^2)<1/j-1/(j+1)$.
+
+On the arithmetic side $R_j(j!)$ is nondecreasing for $j\ge4$. If the kernel grows, its size at least doubles by divisibility. F52 Step 13 then puts the next ratio strictly above the old size. If it stays fixed, averaging over either period gives the same moments at fixed power: the value at $t$ counts elements of this common kernel killed by $t$. Increasing the power increases the ratio weakly by Cauchy--Schwarz. This proves the assertion even for an infinite group.
+
+Consequently the successes of (L) from 60 on form an initial interval, possibly infinite. Let $p_0$ be the least prime with $G[p_0]\ne0$, or infinity for a trivial group. From index $p_0$ onward (for $j\ge60$) the ratio exceeds $3/2$, whereas $Y_{2^j}+1/j<3/2$ by the narrow bound. Before $p_0$ the ratio is one. If $W\ge1$, all these earlier tests pass. If $W<1$, put $z=(1-W)^{-1}$. All earlier tests with $j\le z-1$ pass, and those with $j\ge z+1$ fail. Indeed $1/j-1/(j+1)>1/(4j^2)$ and $1/(j-1)-1/j>1/(4j^2)$. Thus only integers within one of $z$ require finer information. Neither the sign nor the absence of $p_0$ has been inferred.
+\step{One-sided integrals with a linear Fourier cutoff}
+Write $H_*(x)=\sum a_m e^{-mx}$ and truncate at $K_0=\lceil An\rceil$ to obtain $H_{K_0}$. For $\nu=2,4$ define
+\[
+ I_\nu(H_*;a,b)=\frac{2}{\nu!}\int_a^b\log^\nu(Ax)H_*(x)\,dx .
+\]
+By evenness $c_\nu=I_\nu(H_*;1/A,\infty)$. For $n\ge64$ put
+\[
+ \begin{aligned}
+ L_{\nu,n}&=I_\nu(H_{K_0};1/A,n),\\
+ U_{\nu,n}&=I_\nu(H_{K_0};1/A,n/9)+I_\nu(e^{-x};n/9,\infty),\\
+ B_b^*&=2\log^\nu(An/b)e^{-n}/\nu!\qquad (b=1,9).
+ \end{aligned}
+\]
+Then
+\[
+ .9B_1^*<c_\nu-L_{\nu,n}<1.1B_1^*,\qquad
+ B_9^*/4<U_{\nu,n}-c_\nu<B_9^*/2 .
+\]
+The reductions at 2 and 5 are additive, and the traces at 3 and 7 vanish by pairing opposite abscissas. Thus $a_2=\cdots=a_8=0$ and $a_9=-3$. For $x\ge7$ the terms beyond 9 divided by $e^{-9x}$ have absolute sum below $.021$ by $|a_m|\le2m$. Hence $.99e^{-x}<H_*(x)<e^{-x}$ and
+$2.9e^{-9x}<e^{-x}-H_*(x)<3.1e^{-9x}$.
+
+The Fourier truncation on any interval contained in $[1/A,\infty)$ costs at most
+\[
+ 4A^\nu\sum_{m>K_0}m^{-\nu}e^{-m/A}<4An^{-\nu}e^{-n}<.069 B_9^* ,
+\]
+using $\log(Ax)\le A(x-1/A)$ and $\log(An/9)>10$. For the tail of $e^{-bx}$ substitute $bx=n+v$. Its integral with the displayed weight lies between $B_b^*/b$ and $1.01B_b^*/b$, since the log power grows relative to its endpoint by at most $\exp(\nu v/(n\log(An/b)))$. Combining gives both signs. Each $B_b^*$ contracts by a factor below $3/8$ per step, so the distances contract by less than $3/4$. This replaces the $n^{24}$ cutoff of F52 Step 17 by a linear cutoff with different weights.
+\clearpage\head{III. A contour with an exact cutoff}
+\step{Use the even functional equation before truncating}
+For the marked equation and $\Re z>0$ choose a root of $q+q^{-1}=2z$. Here $q$ is a complex variable. Both roots have positive real part. The function
+\[
+                   D_*(z)=q H_*(q/A)/A
+\]
+is single-valued and holomorphic. Indeed equality under $q\mapsto1/q$ for positive real $q$ follows from evenness of $k$. It extends to the right half-plane by analytic continuation. At the branch point 1 use boundedness to remove the singularity. In particular $D_*(\cosh t)=k(t)$. For estimates choose $|q|\ge1$. Then
+\[
+ \Re q\ge\max(\Re z,2\Re z-1),\qquad |q|\le 2|1+z| .
+\]
+Use the truncated expression $D_K$ only on $\Re z>1$, where the larger root in modulus is holomorphic. The truncated expression need not satisfy any reflection identity.
+
+Take $n\ge64$, $K=\lfloor An\rfloor$, $\delta=1/n$. For $s\ge1$ define on the upward vertical line
+\[
+ J_n(s)=\frac{1}{2\pi i}\int_{\Re z=s+\delta}
+ \frac{(1+s)^3 e^{2n(z-s)}D_K(z)}{(1+z)^3(z-s)}\,dz .
+\]
+It is real by conjugation. Replacing $D_K$ by $D_*$ here costs exactly zero. In fact the integral of the tail moves to the right without crossing a pole. On $\Re z=c\ge2$ the tail is bounded by
+$C_{A,K}|1+z|\exp(-(K+1)(2c-1)/A)$ by geometric summation. Since $(K+1)/A>n$, the integral tends to zero. Horizontal edges vanish by rational decay on each fixed strip. Now shift the full expression to $\Re z=\delta$. The only residue is $D_*(s)$ at $s$. Thus $J_n(s)-D_*(s)$ equals the left integral with the full function. The next estimate justifies the horizontal limits also for this second shift.
+
+We have $|a_m|\le m^{3/4}$. The bad primes have trivial local factors. At the good primes $3\bmod4$ use the trace-zero polynomial. At $p\ge17$ use $(j+1)p^{j/2}\le p^{3j/4}$. At 13 use $a_{13}=-4$ by direct count and $j+1\le13^{j/4}$ for $j\ge2$. By H\"older, $\sum m^{3/4}e^{-mv}\le v^{-7/4}$ for $v>0$, combining the bounds $v^{-2}$ and $v^{-1}$ for the first and zeroth moments. Hence
+\[
+ |D_*(z)|\le2|1+z| A^{3/4}(\Re z)^{-7/4}.
+\]
+This gives integrable vertical decay and vanishing horizontal edges as claimed.
+\step{A nested interval at twice the exponential rate}
+Use $|z-s|\ge s-\delta$ on the left line. Integrating $|1+z|^{-2}$ in the imaginary coordinate gives $\pi/(1+\delta)$, hence
+\[
+ |J_n(s)-D_*(s)|\le
+ \frac{8e^2 A^{3/4}n^{7/4}}{1-\delta^2}s^2e^{-2ns}.
+\]
+For $s=\cosh t$, $s^2e^{-2ns}\le e^{-2n}e^{-(n-1)t^2}$ by $\log s\le s-1$ and $2(s-1)\ge t^2$. Thus
+\[
+ P_{\nu,n}=\frac2{\nu!}\int_0^\infty t^\nu J_n(\cosh t)\,dt,\qquad
+ |P_{\nu,n}-c_\nu|<
+ \begin{cases}
+ E_{2,n}=27A^{3/4}n^{1/4}e^{-2n}&(\nu=2),\\
+ E_{4,n}=\tfrac72 A^{3/4}n^{-3/4}e^{-2n}&(\nu=4).
+ \end{cases}
+\]
+Indeed the Gaussian integral gives the respective factor
+$8 e^2\Gamma((\nu+1)/2)(n/(n-1))^{(\nu+1)/2}/((1-n^{-2})\nu!)$, decreasing from below 26.83 and 3.41 at 64. Each individual Fourier weight converges by $\Re q\ge2s+2\delta-1$ on the right line and the integrable rational decay.
+
+The endpoints $P_{\nu,n}\pm2E_{\nu,n}$ lie strictly on either side, with both distances shrinking by a factor below $.41$ since $3e^{-2}(65/64)^{1/4}<.41$. For the fourth coefficient the width at $n=2184$ satisfies
+\[
+ 4E_{4,2184}<10^{-1894}/24,\qquad \lfloor2184A\rfloor=14\,914\,315 .
+\]
+For comparison, the direct Step 8 bracket attains the same width bound at $4374$ with $29\,869\,606$ coefficients allowed. These are maximum indices. The sums have not been computed at this precision. The oscillatory integrals have no asserted runtime advantage.
+
+With $c_2=0$, (L) at arbitrarily large indices is now equivalent to
+\[
+ \boxed{\qquad P_{4,n}+2E_{4,n}>\Lambda S_{n!}
+                  \quad\text{for arbitrarily large } n.\qquad}
+\]
+In fact the left side decreases strictly to $c_4$ while the right side increases weakly. Boundedness of the kernels gives finiteness and then $W\ge M$, and the reverse follows from the strict error bound. This equivalence prices the real error independently of $G$. It leaves the infinite arithmetic comparison open.
+\clearpage\head{IV. An infinite family where the comparison can be proved on external inputs}
+\step{Preserving the two-primary bound at inert bad primes}
+This section is separate from the marked curve. Let $E$ be optimal and semistable of conductor $N$ with $k\ge2$ prime factors. Assume every multiplicative valuation of the minimal discriminant $\Delta$ is odd and
+\[
+ E(\Q)[2]=0,\qquad\Sel_2(E)=0,\qquad
+ v_2(L(E,1)/\Omega_E)=0.
+\]
+Use the full real N\'eron period. Let $\mathcal P$ consist of primes $p\nmid6N$ acting by a three-cycle on the nonzero points of $E[2]$. Take a positive squarefree $d>1$, $d\equiv1\bmod4$, supported on $\mathcal P$. Denote the twist by $E_d$.
+
+The Manin constant has absolute value one by \v Cesnavi\v cius, Theorem 1.2. The cubic is irreducible and primes in $\mathcal P$ are inert in the cubic field. Zhai, Theorems 1.1 and 1.3, give nonvanishing and valuation zero on the twist in our convention. Indeed the least positive period used there is the full period divided by one or two according as $\Delta<0$ or $\Delta>0$. This makes the input valuations zero or one respectively. The component factor persists on twisting. The analytic rank zero theorem gives rank zero and finite $\Sha$.
+
+Identify the two modules of points of order dividing two. The quadratic field has discriminant $d$. By Mazur--Rubin, Lemma 2.10, the Kummer images agree at every place. The real place splits. At $p\mid d$ the local group has no nonzero rational two-torsion. At a bad prime the extension is unramified and the multiplicative discriminant valuation odd. At every other finite place it is unramified with good reduction. The latter two criteria include 2. Hence $\Sel_2(E_d)=0$. At an old bad place the multiplicative index $m$ is unchanged and the component number is $m$ or $\gcd(m,2)$. Both are odd. At a new bad place Zhai, Lemma 4.5, gives odd component number by the same three-cycle test. There is no rational two-torsion on the twist. Thus $M(E_d)$ is odd and $v_2(W(E_d))=0$. This proves the two-part even with inert multiplicative primes.
+\step{The odd-prime input and the original inequality}
+Assume also $|a_3(E)|\le2$, no rational isogeny of degree $3,5,7$, and for every $p\mid N$ a different $q\mid N$ where $E[p]$ is ramified. Apply Banwait--Huang (BH, ANTS XVII version), Theorem 2.13. Its first three hypotheses follow from $(d,3N)=1$ and Step 11, its next three are just the extra hypotheses. For the last one $\#E(\F_p)$ is odd at $p\mid d$, so $a_p$ is odd and $|a_p|\le2\sqrt p<p$. Thus these primes are ordinary. On this external theorem,
+\[
+                W(E_d)=M(E_d)\quad\text{and (L) holds eventually.}
+\]
+Indeed $R_j(j!)\le M$ and $Y_{2^j}=W+o(1/j)$ by Step 2. Also $S_{j!}=M$ eventually, so F52 Step 13 gives the upper comparison. No base BSD equality is assumed. We explicitly condition the odd part on BH including the inputs flagged in their Remark 2.11 as unpublished. We do not apply a theorem requiring $a_3=0$ to $a_3=1$. These deductions make no implication from rank zero to rank four.
+\clearpage\head{V. A base curve and a positive proportion among prime parameters}
+\step{The period and the residual conditions}
+Take $141{\rm e}1$, given by $y^2+y=x^3+x^2-26x-61$. Then the Weierstrass invariant $c_4^{\rm W}=1264$, $\Delta=141=3\cdot47$, with type $I_1$ at both bad primes. The Tate curve criterion gives the required ramification at the other prime since neither divides one. Counting points gives
+\[
+ (a_2,a_3,a_5,a_{11},a_{47})=(2,1,-1,1,-1).
+\]
+The Frobenius polynomial at 2 has discriminant $-4$, nonsquare modulo 3 and 7. At 11 the discriminant is $-43$, nonsquare modulo 5. This excludes the three isogenies. The two-division cubic in $T=2x$ is $g(T)=T^3+2T^2-104T-486$, Eisenstein at 2. Mazur's semistable theorem excludes prime isogenies of degree at least 11. Hence there is no nontrivial rational torsion. The optimal quotient is isomorphic to this curve since a minimal isogeny to a different curve could contain no full $E[p]$ in its kernel and so would give an invariant line.
+
+By Manin--Drinfeld the cusp 0 maps to the origin under the optimal parametrization taking infinity to the origin. Integrating along the imaginary axis and using the unit Manin constant makes $L(E,1)/\Omega_E^+$ integral, with $\Omega_E^+$ the least positive period. Write $\theta_1<\theta_2<\theta_3$ for the roots of $g$. At $-7,-59/9,-13/2,11,12$ the values are $-3,1/729,-1/8,-57,282$. With $x=\theta_3/2+t^2$,
+\[
+  \Omega_E^+=2\int_0^\infty
+  \frac{dt}{\sqrt{\prod_{i=1,2}(t^2+(\theta_3-\theta_i)/2)}}
+  \ \in\ (\pi/\sqrt{9.5},\pi/\sqrt{8.5})\subset(1,1.1).
+\]
+The sign is $-a_3 a_{47}=1$. The split Mellin integral gives $L(E,1)=2\sum a_m z^m/m$ with $z=\exp(-2\pi/\sqrt{141})\in(.58,.60)$. The first six coefficients are $1,2,1,2,-1,2$. Bounding their positive and negative terms separately at the endpoints, then allowing $4(.60)^7/(1-.60)<.28$ for the tail, gives $1.7<L(E,1)<2.6$. Thus the integer ratio is two and the full-period ratio is one.
+\step{A direct descent}
+For $F=\Q(\theta)$ with $g(\theta)=0$, the polynomial discriminant is $564=4\cdot141$. The ring is $\Z[\theta]$ by Eisenstein at 2 and squarefreeness away from it. Every ideal class has an integral representative of norm at most $2\sqrt{564}/9<5.28$. Above 2 the prime is generated by $20+3\theta$ of norm two. The two primes above 3 from $T(T+1)^2$ are generated by $7+\theta,33+5\theta$, of norms $3,-3$ and distinct residue roots. There is no root modulo 5. This exhausts the possibilities and proves class number one.
+
+The cubic descent identifies $H^1(\Q,E[2])$ with the norm kernel on squareclasses in $F$, by the split norm sequence for the three roots and Kummer theory. The local map on the completed-square model is $x-\theta/2$ (Stamminger, printed p.~10). In each completion choose representatives away from the exceptional points within the open cosets of twice the group. At an odd prime a negative valuation of $x$ is even by the equation, giving even valuations of the image. For integral $x$ at most one prime can divide the image, necessarily of degree one, since $\theta$ must reduce to $2x$ and generates the ring. The square norm forces even valuation there. Above 2 the unique prime has degree one so the norm suffices again. Hence a global Selmer class is a unit modulo squares.
+
+The units $-1,u=-59-9\theta,v=13+2\theta$ have signs $(---),(+--),(--+)$ by the brackets, with norms $-1,1,1$. Independence and the unit theorem distinguish all squareclasses of units. The real image permits only $(+++),(+--)$, leaving $1,u$. At 2 no affine reduction exists, so $v_2(x)=-2h$ for $h\ge1$ by the integral model and its equation. Now
+\[
+ 2^{2h}(x-\theta/2)\equiv1\pmod{2\mathcal O_{F,2}},\qquad
+ u\equiv1+\theta\quad\text{in }\F_2[\theta]/(\theta^3).
+\]
+Every square in this ring has zero linear coefficient, and a square relating local units is a unit square. Thus $u$ is excluded. This proves $\Sel_2(E)=0$.
+\step{Counting the nonsplit cases}
+For this base the splitting field of $g$ has group $S_3$ and unique quadratic subfield $\Q(\sqrt{141})$. Use the three independent characters $\eta=(-1/\cdot)$, $\lambda_3=(\cdot/3)$ and $\lambda_{47}=(\cdot/47)$ away from $282$. The discriminant character is $\lambda_3\lambda_{47}$. The compositum with the character fields thus has order $6\cdot8/2=24$. Specify $(\eta,\lambda_3,\lambda_{47})=(+,-,-)$. Exactly two compatible elements have three-cycle component. By Chebotarev the prime parameters have density $1/12$ among primes. For example $233$ has these signs and $g$ has no root modulo $233$. Neither bad prime splits. This fails the particular splitting test in BH Theorem 2.18(4a).
+
+More generally the count of such squarefree parameters through $x$ is
+\[
+ \frac{x}{4\Gamma(1/3)(\log x)^{2/3}}
+ \prod_p(1-1/p)^{1/3}(1+\mathbf1_{\mathcal P}(p)/p)
+ +O_E(x/(\log x)^{5/3}).
+\]
+Indeed let $f$ indicate squarefree support on $\mathcal P$. For the trivial and discriminant characters $f\chi=f$. Each other character cuts out a field disjoint from the cubic splitting field, giving prime mean zero instead of $1/3$. In both cases fixed-field Chebotarev gives $\sum_{p\le x}(f(p)\chi(p)-\rho)\log p\ll_E x/(\log x)^3$ for the respective mean $\rho$, implying convergence of the product in prime order. Apply de la Bret\`eche--Tenenbaum, Theorems 1.2 and 2.1, with $A=3$, $\sigma=3/4$, majorant $r=1$ in Theorem 1.2 and unsigned prime mean $r=1/3$ in Theorem 2.1. The divisor bound is trivial, higher powers vanish, and Mertens gives their (1.11). The zero-mean coefficients vanish by (1.10), leaving $O_E(x/(\log x)^2)$ there. The two unsigned terms give $2/8$ of the main term by character projection. See records A53 and F53 for sources and the general sign count. For $d=233$ the independent modular period calculation in record F53, section 4, gives $W=1$ with the 9000-term interval reproduced by \texttt{checks/scalars.py}. The count is by twist parameter. The leading equality for them has precisely the dependence of Step 12.
+\clearpage\head{VI. The first inequality at a single prime}
+\step{Finiteness of the auxiliary length}
+Return to the marked curve. At a prime $p\ge4649$ use the CM, index, first-level descent, parity and local inputs of F51 Steps 11--13. In their notation $D$ now denotes the division field, $l=p^f-1$, $\mathcal O$ the unramified coefficient ring with residue field $k$, $e$ the orbit projector and $U=\mathcal O u$ the projected completed unit group. The local eigenuniformizer $t$ has character $\chi$. For the logarithm coordinate $x$ at $t$, the functional $\lambda$ is $x$ when split and $px$ when inert. Put $b=\ell_{\mathcal O}A_0$ for the projected class group, and $\alpha=v_p\lambda(\mathrm{loc}_w u)$ with the logarithm understood as in F51.
+
+In fact $\alpha$ is finite. Fix the embedding at $w$. Inside the group algebra over the algebraic numbers consider
+\[
+ e_\chi=l^{-1}\sum_{\gamma\in{\rm Gal}(D/K)}
+                       \chi(\gamma)^{-1}\gamma .
+\]
+Some ordinary global unit $v$ has nonzero projection over $\overline{\Q}$. Indeed after scalar extension to $\mathbf C_p$ along the chosen embedding of $\mathcal O$ the resulting character line is nonzero by the rank of $U$. It is spanned by projections of ordinary units. The projection matrix has algebraic entries.
+
+The logarithms of fundamental units are rationally independent since a multiplicative relation with vanishing logarithm would give a local root of unity and hence a global one. By Baker--Brumer (Maksoud, Theorem 2.1 and Proposition 2.2), algebraic linear independence follows. Thus
+\[
+ 0\ne l^{-1}\sum_\gamma\chi(\gamma)^{-1}\log_p(\gamma v)
+       =x(\log_p v)t .
+\]
+The last equality follows by the distinct characters of the powers $1,t,\ldots,t^{l-1}$ in the completion. Inert, $t^p$ has different character. So $ev\in U$ has nonzero $\lambda$ and the generator does also. No algebraicity of the coefficients of $u$ was required.
+
+Write $\mathcal B=\mathcal B_\infty$ for the auxiliary kernel of F51. Its exact sequence has a kernel of length $\alpha$ over the class group $A_0$ since the map on $\mathrm{Frac}(\mathcal O)/\mathcal O$ is now surjective. Hence
+\[
+ L=\ell_{\mathcal O}\mathcal B=b+\alpha
+  =\min_\eta v_p\lambda(\log_p(\eta^l))<\infty .
+\]
+Here projection is understood and the whole prescribed family of elliptic units generates $p^bU$. The scalar $l$ is a unit. This is a length of virtual units, with no identification with the length of a primary part of $\Sha$.
+\step{A sharp truncation}
+F51 gives $\mathcal B_n=\mathcal B[p^n]$, with $s=\dim_k\mathcal B_1=4+\dim_{\F_p}G[p]$ even. For $n\ge1$ write
+\[
+ \mathcal B\simeq\bigoplus_{i=1}^s\mathcal O/p^{a_i},\quad
+ a_1\ge\cdots\ge a_s\ge1,\quad t_n=\ell_{\mathcal O}(p\mathcal B_n).
+\]
+Then $L-t_n=s+\sum_i(a_i-n)_+$, by summing the lengths of the truncated summands. In particular
+\[
+ \boxed{\qquad G[p]=0\quad\Longleftrightarrow\quad
+ t_{\max(1,L-4)}\ge L-5 .\qquad}
+\]
+Indeed $s\ge6$ precludes the estimate. For $s=4$ the first successful depth is exactly $\max(a_1-1,a_2)$ since the discarded length must be at most one. This is at most $\max(1,L-4)$ by $a_1\le L-3$ and $2a_2\le L-2$, treating $L=4,5$ directly. For $L\ge6$ the partitions $(L-3,1,1,1)$ and $(L-5,1,1,1,1,1)$ have identical $t_n$ through $L-5$. Sharpness here concerns only the data $L,t_1,\ldots,t_n$. Knowing the complete first layer already gives $s$.
+\step{At most four lifts}
+In fact $G[p]=0$ if and only if there exist at most four $z_i\in\mathcal B_{d_i+1}$, $d_i\ge1$, reducing independently over $k$ to $\mathcal B_1$, and a permitted elliptic unit $\eta$ with
+\[
+ T=\sum_i d_i,\qquad
+ \lambda(\log_p(\eta^l))\not\equiv0\pmod {p^{6+T}} .
+\]
+The list may be empty. Reduction is multiplication by $p^{d_i}$ in the limit. Thus independence embeds the sum of cyclic modules of lengths $d_i+1$, since every nonzero kernel would contain nonzero $p$-torsion. It follows that $T\le L-s$ and $L\le5+T$, forcing $s=4$ by parity. Conversely take $T=\max(0,L-5)$, allocate it among the four capacities $\min(a_i,\max(1,L-4))-1$ from Step 17 and omit zero allocations. Take generators of the resulting submodules and a minimizing unit in Step 16. These meet the test.
+
+With unrestricted depth the minimum number of lifts for this $T$ is the number of $a_i\ge2$ minus one if some $a_i=2$, and otherwise that number. In fact the submodule of $p\mathcal B$ generated by the $j$ multiples $pz_i$ has length at most $\sum_{i\le j}(a_i-1)$ by summing the dimensions of the $p$-torsion of its successive multiples, each at most $j$ and at most the corresponding ambient dimension. The loss allowed is at most one. Taking largest summands attains the bound. Thus even four can be necessary, as in the abstract module with lengths $(3,3,3,3)$.
+\clearpage\step{A certificate without local logarithms}
+Use instead only the inherited global inputs of F40 for $A_0$, $U$, $s$ and the elliptic-unit index. Write $d=\dim_k A_0[p]$, so $d\le s\le d+1$ and $\dim_k C_1=d+1$ by the unit sequence. Thus $G[p]=0$ exactly for $d\le4$. This is equivalent to the following data.
+
+Choose $j$ positive $r_i$ with $0\le j\le4$ and put $T=\sum_i r_i$. Take $1\le m\le4+T$, an integral group-ring lift $P_m$ of $e$ modulo $p^m$, a permitted elliptic unit $\eta$, an ordinary unit $v$, fractional ideals $\mathfrak a_i$ and $x_i\in D^\times$ with
+\[
+ \eta^{P_m}=v^{p^m},\qquad (x_i)=\mathfrak a_i^{p^{r_i+1}},\qquad
+ e[v],e[x_1],\ldots,e[x_j]\ \text{independent over }k\text{ in } C_1 .
+\]
+The exponent denotes the product of Galois translates to the indicated powers. By independence $e[v]$ spans the unit line. The operator $P_m$ on $U$ is a unit, so the exact projected divisibility of $\eta$ is $m$ and $b\le m$. The images $p^{r_i}e[\mathfrak a_i]$ in $A_0[p]$ are independent. As in Step 18 this gives $T\le b-d$ and $d\le4$.
+
+Conversely $d=3$ or 4 on the vanishing branch. Set $m=b\ge3$, $T=\max(0,b-4)$ and choose a minimizing unit for divisibility in $U$. Its image under $P_b$ vanishes in the full completed unit quotient modulo $p^b$. By finite generation this gives an ordinary $p^b$-th root. Its projection is primitive. Choose the $r_i$ in the positive excess lengths of cyclic factors of $A_0$ since these sum to $b-d\ge T$. Taking ideal representatives of generators of submodules of lengths $r_i+1$ gives the required principal powers and independence modulo the unit line.
+
+For the opposite conclusion, six independent projected classes with $(x_i)=\mathfrak a_i^p$ certify nonvanishing, and exist whenever $G[p]\ne0$, by $\dim_k C_1=d+1$. For either test independence of $j'$ vectors $z_b$ can be witnessed by $j'$ primes $v_a$ of $D(\mu_p)$ away from $p$ and their divisors. For each basis element $c$ of $k/\F_p$ take representatives $y_{cb}$ of $cz_b$ and require
+\[
+ y_{cb}^{(Nv_a-1)/p}\equiv\zeta_p^{\delta_{ab}\mathrm{Tr}(c)}\pmod {v_a}.
+\]
+A relation multiplied by arbitrary scalars now vanishes under every trace pairing, forcing all coefficients zero. Conversely restriction is injective by the prime-to-$p$ degree. Kummer theory realizes these linear functionals on the independent classes and Chebotarev supplies the primes. The cost of finding the inputs is unbounded here.
+\clearpage\head{VII. The lower bound on the original sequence}
+\step{Eight more primes and the finite theorem}
+Take the next eight consecutive primes after 4643. Choose the least prime $q\equiv1\bmod p$. In the notation of F51, $m_j$ is the sum of the rounded vector entries weighted by $\binom nj$ at index $n$, reduced modulo $p$. The matrix $H_q$ is computed separately by half-polarization using the four points and their six pair sums, as specified in \texttt{records/finite53.md}. For every row,
+\[
+ m_0=m_1=m_2=m_3=0,\qquad m_4=4(a_q-2)\det H_q\ne0\pmod p .
+\]
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr@{\quad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+4649&111577&-582&2479&2210&4673&65423&0&2034&914\\
+4651&46511&0&4275&47&4679&56149&-460&2334&1685\\
+4657&27943&0&717&2821&4691&37529&296&2709&4442\\
+4663&74609&50&1188&3212&4703&28219&0&4391&39\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The worst rational grid allowance was below $0.000004133$, against a fixed ceiling of $0.000022$. Every row was retained. Lean verifies the supplied reduced vectors and determinant congruences. The Gaussian identification, period and grid assumptions, arithmetic transfer and earlier exclusions are separate inputs.
+
+\textbf{Conditional finite theorem.} For the identified modular symbols F31 Steps 1--5, equation (1), give $m_4\ne0\Rightarrow G[p^\infty]=0$ under their hypotheses. Determinant agreement is a separate check. With the exclusions and grid inputs of F48--F52 the tested interval contains 464 consecutive primes from 1021 through 4703. Thus $G[p]=0$ for $p<4721$, including the earlier small primes. A finite nontrivial group has size at least $4721^2=22\,287\,841$ by pairing. In particular $S_{j!}=1$ through $4720$. Step 6 now proves
+\[
+ \boxed{\qquad R_j(j!)-1/j\le Y_{2^j}\quad(50\le j\le4720).\qquad}
+\]
+This uses the inherited marked enclosures. It does not require $c_2=0$.
+
+\textbf{What remains.} With $c_2=0$, by Steps 1 and 7, (L) at arbitrarily large indices is equivalent to the conjunction
+\[
+       c_4\ge\Lambda,\qquad G[p]=0\quad\text{for every prime }p\ge4721
+\]
+on these same inputs. Steps 18 and 19 give two ways to witness the second condition at each prime. A uniform construction and the first sign remain missing. The upper comparison would still have to give $c_4\le\Lambda$ after vanishing. Full BSD remains open in these notes.
+
+\smallskip{\small Further results in records G53 and H53 compare the first failures of the contour and height tests and bound group order using a weighted sum of prime-power kernels. The upper estimate for that sum is open. See the claims table and sources in the accompanying archive for the proof dependencies.}
+\clearpage
+\fancyhead[L]{\small\color{sea}APPENDIX\quad / \quad F52 AS RECORDED}
+\setcounter{itemno}{0}
+\input{history/argument52.inc}
+\end{document}

@@ -1,0 +1,21 @@
+step	claim	classification	Lean scope	argument	evidence	restriction
+1	The target and the sign of the error	Conditional equivalence	firstIff, unboundedLower	main.tex Step 1	F51 1–4 and F52 13	Requires rank equality for W and proof of convergence
+2	Average over a centered cell	Height estimate	none	main.tex Step 2	initial.md and F51 1–4	Fixed curve, modularity and canonical height
+3	A radius and height bound without assuming saturation	Marked lattice radius	none	main.tex Step 3	scalars.py	Inherited rank four and elementary reduction
+4	Uniform Taylor cost for the marked curve	Taylor bound	heightCoefficient	main.tex Step 4	Steps 2–3	Scalar cost alone formalized
+5	Effective estimate for the actual finite sum	Effective truncation error	dyadicBase, dyadicStep	main.tex Step 5	scalars.py and F51	Marked analytic inputs
+6	An explicit range for both comparisons	Finite equivalence and upper inequality	budget, lowerGap, upperBudget, squeeze	main.tex Step 6	Steps 1–5 and F49 enclosures	Support still required for lower success
+7	Once the lower test fails it cannot recover	No return and thresholds	decreasing, calibratedBase, noReturn, threshold	main.tex Step 7	Steps 5–6	Requires c2 zero
+8	One-sided integrals with a linear Fourier cutoff	Signed brackets	fourthGap	main.tex Step 8	C53 and scalars.py	No direct sum at large cutoff
+9	Use the even functional equation before truncating	Contour identity	none	main.tex Step 9	D53	Full functional equation before shift
+10	A nested interval at twice the exponential rate	Improved widths and equivalent criterion	padded	main.tex Step 10	D53 and constants.log	Comparison assumes c2 zero, no quadrature claimed
+11	Preserving the two-primary bound at inert bad primes	Two-part via twist conditions	none	main.tex Step 11	A53 and F53	External nonvanishing and local conditions
+12	The odd-prime input and the original inequality	Restricted conditional comparison	none	main.tex Step 12	BH 2.13 and Remark 2.11	Includes unpublished external inputs
+13	The period and the residual conditions	Base period and irreducibility	none	main.tex Step 13	A53 and scalars.py	Optimal curve and Manin constant theorem
+14	A direct descent	Direct two-descent	none	main.tex Step 14	A53 and F53	Cubic descent and local maps
+15	Counting the nonsplit cases	Parameter count and example	none	main.tex Step 15	A53, F53 and scalars.py	Count independent of odd part
+16	Finiteness of the auxiliary length	Finite length	none	main.tex Step 16	B53, E53 and F51 11–13	Inherited CM, full index and Baker–Brumer
+17	A sharp truncation	Sharp depth in restricted model	lengthTest, firstDepth, depthBound, indistinguishable	main.tex Step 17	B53 and E53	Abstract lengths, parity and descent
+18	At most four lifts	Short lift test	lengthTest	main.tex Step 18	E53 and scalars.py	Individual prime, no uniform witness
+19	A certificate without local logarithms	Ideal certificate	none	main.tex Step 19	E53	Global assumptions from F40
+20	Eight more primes and the finite theorem	Conditional finite theorem	at and ratio for eight primes, componentGap	main.tex Step 20	finite53.md and F31 1–5	Modular symbol identification and arithmetic transfer remain inputs
