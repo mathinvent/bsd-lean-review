@@ -1,0 +1,327 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F50}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F53B}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 24 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F53B. Bounded ideal relations and the leading coefficient},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom\pdfbookmark[0]{F53B. Bounded relations}{fiftythreeb}
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH NOTES \quad / \quad 24 DECEMBER 2026}\par
+{\LARGE\bfseries Bounded ideal relations and the leading coefficient\par}
+\medskip
+\textbf{F53 continuation.} We construct a bounded, unit-free presentation for the ideal question in F53 Step 19. The rank bound for all primes and the sign of $c_4-4\Omega R$ remain open. We prove $c_4>0$. Identifying it as the leading coefficient still requires $c_2=0$. The original F53 paper follows this supplement.
+
+\head{I. Small relations for the entire class group}
+\step{What the unit index forgets}
+For $E:y^2=x^3-7585x$ and prime $p\ge4721$ use the global inputs of F53 Step 19. Put $K=\Q(i)$, $\mathfrak p\mid p$, $D=K(E[\mathfrak p])$, $\Delta=\mathrm{Gal}(D/K)$, $k=\mathcal O_K/\mathfrak p$, $Q=\# k$, $\mathcal O=\mathcal O_{K_{\mathfrak p}}$. The CM character identifies $\Delta$ with $k^\times$. Write $A_0=e\mathrm{Cl}(D)[p^\infty]$ for the orbit component and
+\[
+ d=\dim_k A_0/pA_0,\quad b=\ell_{\mathcal O}A_0,\quad
+ d\le s=4+\dim_{\F_p}\Sha(E/\Q)[p]\le d+1,\quad s\ {\rm even}.
+\]
+Thus vanishing is equivalent to $d\le4$. The elementary divisors give $\dim_k A_0[p]=d$. For any $b\ge5$, lengths $(b-2,1,1)$ and $(b-4,1,1,1,1)$ have the same total, admitting $s=4$ and $s=6$ respectively. An elliptic-unit lattice $p^b U$ alone cannot separate them. The excess two permits an alternating plane. These are abstract modules. We will replace the root at unknown depth by a finite matrix determined by the field, using neither a unit system nor a class number.
+\step{A representative at every shape}
+Let $D$ for now be any totally imaginary field of degree $n=2g$, with one embedding $\sigma_i$ from each conjugate pair. Write $B=1+\lfloor\sqrt{|\operatorname{disc} D|}\rfloor$, $\rho=B^{1/n}$. Norms of nonzero ideals are positive and multiplicative. For a fractional ideal $P$ and real vector $u$ of sum zero choose $0\ne a\in P$ with
+\[
+ |\sigma_i a|\le \rho (NP)^{1/n}\exp(u_i)\quad(1\le i\le g).
+\]
+Indeed the product of the complex discs has volume $\pi^g B NP$, strictly larger than $2^{2g}$ times the covolume $2^{-g}\sqrt{|\operatorname{disc}D|}\,NP$ of $P$. Minkowski's convex body theorem applies. Hence $I=(a)P^{-1}$ is integral with $NI\le B$. Applying this to inverse ideals shows that the primes of norm at most $B$ generate the class group. For the normalized radii $h_i=|\sigma_i a|/((NP)^{1/n}\exp(u_i))$,
+\[
+ \prod h_i^2=NI,\qquad h_i\ge\sqrt{NI}\,\rho^{1-g}.
+\]
+Keeping $NI$ will prevent denominator growth in a change of representatives.
+\step{A bounded transition}
+Let $P'=P\mathfrak q$ with $\mathfrak q$ either a prime of norm at most $B$ or the unit ideal. Change shape by $\max_i|u'_i-u_i|\le\log 2$. For any two choices in Step 2, marked by primes for the second choice, set $z=a'/a$. Then
+\[
+ (z)I=\mathfrak q I',\qquad
+ |\sigma_i z|\le 2\sqrt{B/NI}\,(N\mathfrak q)^{1/n}.
+\]
+Divide the upper bound for $a'$ by the lower bound for $a$. Since $(NI)\subset I$, the element $x=(NI)z$ is integral and
+\[
+              |\sigma_i x|\le2B^{1+1/n}.
+\]
+The divisor of $z$ is supported on primes of norm at most $B$, even when $z$ is not integral. The integer $NI$ may itself have prime divisors of larger ideal norm in a general field. Keep the denominator until the Galois projection.
+\step{Closing every relation}
+Write $S$ for the primes of norm at most $B$ and $V=\Z^S$ for their divisor group. Form a finite list $\mathcal R$ of the vectors
+\[
+             \mathrm{div}(x/h),\qquad
+ 0\ne x\in\mathcal O_D,\quad
+ \max_i|\sigma_i x|\le 2B^{1+1/n},\quad
+ 1\le h\le B,\quad h\in\Z,
+\]
+keeping only divisors supported on $S$. Finiteness follows by discreteness in all embeddings. The constraints are algebraic. Then
+\[
+             \boxed{\quad V/\langle\mathcal R\rangle_{\Z}
+                    \simeq\mathrm{Cl}(D).\quad}
+\]
+First consider an integral principal product $P=\mathfrak q_1\cdots\mathfrak q_m=(a)$ over $S$. Start with the unit ideal, shape zero and representative 1. Multiply by the letters in order, choosing a representative by Step 2 at shape zero each time. At the end keep $P$ fixed and interpolate from zero to
+\[
+ u_i=\log|\sigma_i a|-n^{-1}\log NP .
+\]
+The sum is zero. Divide the segment into finitely many pieces of maximum coordinate change at most $\log 2$. Include a final stationary step if necessary. At the endpoint $a$ itself is admissible since its normalized radii are one. The residual ideal is now the unit ideal. The product of all successive quotients is $a$ and every quotient appears in the list by Step 3. This proves the assertion on integral principal products.
+
+For signed exponents add sufficiently many copies of a positive principal power of each negatively occurring prime, using class group finiteness from Step 2. The added divisors and the resulting divisor are integral principal products over $S$. Subtracting proves the assertion. No bound on the length of the interpolating path is needed to enumerate $\mathcal R$.
+\step{Keep only split primes}
+Return to the division field $D=K(E[\mathfrak p])$. Let $\chi:\Delta\to k^\times$ be the faithful character on $E[\mathfrak p]$. Use the quotient on which $\gamma v=\chi(\gamma)v$ after tensoring over $\Z$ with $k$. This quotient is exact on $k[\Delta]$-modules since $p\nmid|\Delta|$. Only right exactness over $\Z$ is needed for the presentation. On the class group we obtain $A_0/pA_0$ with the chosen embedding of the orbit component. Inert, take one of the two conjugate embeddings, without doubling $d$.
+
+Every orbit with nontrivial stabilizer vanishes by applying a nonidentity stabilizer element. The remaining orbits correspond to primes of $K$ splitting completely in $D$ with norm at most $B$. Choose one $\mathfrak Q_i$ above each, $1\le i\le m$. Each surviving orbit gives one basis vector and a divisor has coordinates
+\[
+ r_i(x)=\sum_{\gamma\in\Delta}\chi(\gamma)
+                   v_{\gamma\mathfrak Q_i}(x)\quad\text{in }k .
+\]
+Rational denominators give zero in every such coordinate since the character sum is zero. Let $H$ have columns $r(x)$ for every numerator retained in Step 4. Then
+\[
+ \boxed{\qquad d=m-\mathrm{rank}_k H,\qquad
+  \text{F53 Step 19 certificate exists}\ \Longleftrightarrow\
+                       \mathrm{rank}_k H\ge m-4 .\qquad}
+\]
+The equivalence uses the inherited global inputs. Changing a chosen prime scales a row by a nonzero scalar. The uniform box bound does not establish the rank inequality for every $p$.
+\clearpage\head{II. From generators to the exact witness}
+\step{An integral bound without computing a regulator}
+In Step 4 keep only fractions for which the total positive divisor and total negative divisor have norms at most $B^2$ and $B$ respectively. Step 3 has these bounds, since cancellation can only decrease the norms of $\mathfrak q I'$ and $I$. Keep all retained fractions, including those with equal or zero divisors. This smaller list has the same divisor span. Henceforth use its projected matrix as $H$. In fact its fractions generate the entire group of $S$-units multiplicatively. The path for an integral product ends at the \emph{chosen} generator, even for the empty word. For a signed product first multiply by chosen generators of the correcting principal powers and then divide by them. This recovers the original element including its unit factor.
+
+Lift the entries of Step 5 by replacing the character values in the divisor formula by their Teichm\"uller lifts, using the actual signed divisors of the retained fractions. Over $\mathcal O$ the resulting matrix presents $A_0$ by the same orbit argument. Every column has sum of absolute values at most $3\log_2 B$ at every complex embedding, since each prime costs at least $\log 2$ in the logarithmic norm and character values lift to roots of unity. Write $l=Q-1$, $f=[k:\F_p]$. Then
+\[
+ \boxed{\quad p^{fb}\le (3\log_2 B)^{m\varphi(l)}.\quad}
+\]
+Indeed the cokernel is finite, so an $m$-rowed nonzero maximal minor exists. Its valuation is at least $b$ by Smith form. Its entries lie in $\Z[\zeta_l]$ under the chosen lift, where the chosen prime above $p$ has residue degree $f$ since $\ord_l(p)=f$. Its nonzero integral norm is divisible by $p^{fb}$ and is bounded above in absolute value by the right side by Hadamard. The empty determinant is one. This is a bound on precision for each field, far too large to imply $d\le4$.
+\step{Constructing the ordinary roots and ideals}
+If $d\le4$, the presentation produces the data of F53 Step 19 as follows. Compute Smith form on the \emph{integral} list of Step 6 in $\Z^S$, tracking the integer column operations. This gives the finite class group and the Galois action on it by permuting prime generators before reduction. Find its projected $p$-primary group by the orbit projector modulo a power annihilating this primary group. Compute its elementary divisors over $\mathcal O$ by finite enumeration if necessary. This gives $b$ without elliptic-unit logarithms.
+
+Choose positive $r_i$ of total $\max(0,b-4)$ from the capacities $a_i-1$ of the factors of lengths $a_i$, omitting zeros. This is possible since $d\le4$. Choose ideals $\mathfrak a_i$ representing the corresponding classes of exact lengths $r_i+1$, scaled inside distinct cyclic factors. These are represented by signed words over $S$ by the presentation. Express $p^{r_i+1}\mathrm{div}(\mathfrak a_i)$ in the integral relation columns. Multiplying the corresponding fractions gives $x_i$ with $(x_i)=\mathfrak a_i^{p^{r_i+1}}$. Their projected order-$p$ ends are independent.
+
+For an integral lift $P_b$ of $e$ modulo $p^b$, take a generating family of the prescribed elliptic units in the index hypothesis. For each such $\eta$, $\eta^{P_b}$ is a $p^b$-th power in the ordinary units, by finite generation and $e\eta\in p^bU$. Solve $X^{p^b}=\eta^{P_b}$ over $D$. At least one root has primitive projection by the full index hypothesis. This can be tested by reduction modulo powers in the unit group, which itself is generated by products from an integer kernel basis of the full integer divisor matrix before projection. Equivalently test nontriviality modulo $p$ by a further power test after projecting. The unit class and the $x_i$ are independent by the unit sequence. Conversely F53 Step 19 supplies $d\le4$ from any successful certificate. This is a uniform construction conditional on a rank inequality, with no asserted practical cost.
+\step{Select pivots from strict point evaluations}
+Use now the stronger strict descent inputs of F40--F41 as specified in record A. Let $\mathcal H$ be the $\mathfrak p$-Selmer space over $K$ of dimension $s$ and $R\subset\mathcal H$ the independent four-dimensional point space. Assume the local target at $\mathfrak p$ is a line and
+\[
+ \mathcal H_0=\ker(\mathrm{loc}_{\mathfrak p}|\mathcal H)
+                 \simeq (A_0/pA_0)^\vee
+\]
+with evaluation given by unramified Artin symbols. This is stronger than the dimension inequalities. Write $\delta,\epsilon$ for the localization ranks on $R,\mathcal H$, $R_0=R\cap\mathcal H_0$, $h=4-\delta$ and $t=\dim_{\F_p}\Sha[p]$. Then
+\[
+ d-h=t-(\epsilon-\delta),\qquad 0\le\delta\le\epsilon\le1.
+\]
+Since $R_0\subset\mathcal H_0$ gives $h\le d$ and $t$ is even, $d=h$ exactly for $t=0$. If $\delta=1$ then $d-h=t$ is even. There is no assumption that point localization is always nonzero.
+
+Evaluate a basis of $R_0$ on the $m$ primes of Step 5. The resulting $h\times m$ matrix $P$ has rank $h$ because those classes span. Pick \emph{any} $h$ independent columns $T$, using only point evaluations. They always exist in the bounded list. These evaluations use strict unramified classes, so no additional splitting in a roots-of-unity extension is required. No appeal to independence on the unknown full space is allowed.
+\step{Elimination and the remaining defect}
+Let $J_T:k^h\to k^m$ insert into the selected coordinates. Replace $P$ by $(PJ_T)^{-1}P$. Then $PJ_T=1$ and $PH=0$. If $H'$ is $H$ with the rows in $T$ deleted, then
+\[
+ \boxed{\quad \dim_k\operatorname{coker} H'=d-h,\qquad
+        \Sha[p]=0\iff H'\text{ is onto}.\quad}
+\]
+Indeed deletion is an isomorphism from $\ker P$ to the remaining coordinates. Its inverse inserts zeros then applies $1-J_TP$. This works for every permitted choice of pivots. For a direct test choose arbitrary lifting columns $Y$ for the $m$ columns of $1-J_TP$. The condition is precisely solvability of $HY=1-J_TP$. Dropping $PH=0$ would invalidate the dimension calculation.
+
+Let $A_T$ be the quotient of $A_0$ by the $\mathcal O$-span of the selected primes. Deleting the same rows in the lifted matrix presents $A_T$, so its length is at least $d-h$. In particular when $\delta=1$, \emph{one} nonzero full-row minor of this deleted matrix of valuation at most one already forces vanishing, even without a prior value of $b$. The case $\delta=0$ permits $t=2,\epsilon=1,d-h=1$ numerically, so the same shortcut does not follow there. At either localization rank, full row rank modulo $p$ is necessary and sufficient.
+\step{A sharp tolerance for an approximate construction}
+Put $V=k^m$, $W=V/\operatorname{im}H$ and $J=J_T$. An algorithm may return arbitrary, even nonlinear, coefficients $y(v)$ for each sampled $v$. If it satisfies
+\[
+          Hy(v)=v-JPv
+       \quad\text{on a fraction greater than } Q^{-1}
+       \text{ of uniformly distributed } v\in V ,
+\]
+then the vanishing certificate of F53 Step 19 exists at this prime. When $\delta=1$ the threshold can be lowered to $Q^{-2}$. In fact $v\mapsto[v-JPv]$ maps onto $\ker(W\to k^h)$, of dimension $d-h$. Thus the \emph{maximum} success fraction is exactly $Q^{-(d-h)}$ by counting fibers. On vanishing it is one, with a linear choice of $y$. A complementary subspace of codimension one or two in $\ker P$ as the image of $H$ attains the respective nonvanishing thresholds in the abstract model. A nonuniform sampler may be entirely supported on successes even with nonzero defect.
+
+More generally if a distribution has total variation distance at most $\eta$ from uniform, a success probability above the applicable threshold plus $\eta$ suffices. This follows by applying the defining supremum to the success set. The proof needs a true probability bound, not an observed sample proportion. It supplies a sufficient target for a probabilistic construction but no coverage estimate for the arithmetic matrix.
+\medskip\head{III. Short integral generators in the division field}
+\step{Two complementary choices of convex body}
+Now write $\mathcal D=|\operatorname{disc} D|$, $n=2g$, and choose rational $a=3.14<\pi$. Set
+\[
+ M=(2/a)^g\sqrt{\mathcal D},\qquad
+ T=(4/a)^g(n!/n^n)\sqrt{\mathcal D},\qquad
+ 1\le T\le M\le B .
+\]
+The notation $M,T$ is local to this section. Put $S_X=\{\mathfrak q:N\mathfrak q\le X\}$. The polydisc of Step 2 works with $M$ in place of $B$ by the volume inequality. In a fractional ideal $L$ there also exists a nonzero element of norm at most $T NL$. Indeed the region
+$\sum|\sigma_i x|\le g(T NL)^{1/n}$
+has volume $(2\pi)^g g^n T NL/n!$ by integration over the radius simplex. This exceeds the Minkowski threshold. The arithmetic-geometric mean inequality gives the norm bound. Applying it to the unit ideal gives $T\ge1$, and $T/M=2^g n!/n^n\le1$ by bounding the first $g$ factors by $n/2$. This second body controls the ideal norm but does not have the uniform coordinate bound of a polydisc.
+\step{A common multiplier}
+Use the house $H_\infty(x)=\max|\sigma_i x|$. Suppose $a_0,a_1\in L$ are nonzero of absolute norm at most $M NL$. Both are admissible in some shaped polydisc for $L$ with threshold $M$, by taking shape coordinates $\log|\sigma_i a_j|-n^{-1}\log|N_{D/\Q}a_j|$. Connect the shapes by a segment. Only finitely many nonzero lattice points appear along it, since the union is bounded. Their closed sets of admissible parameters cover the segment. The intersection graph is connected, since any disconnection would partition the interval into two disjoint nonempty closed sets. Thus one can pass from $a_0$ to $a_1$ through a finite chain of pairs $u,v$ admissible at a common shape.
+
+For each pair choose $0\ne c\in L^{-1}$ by the polydisc at the opposite shape. Then
+\[
+        cu,cv\in\mathcal O_D,\qquad
+        \max(H_\infty(cu),H_\infty(cv))\le M^{2/n}.
+\]
+Their ideals are products of two integral ideals of norms at most $M$, for instance $(cu)=((c)L)((u)L^{-1})$. The product of the ratios $cv/cu$ is $a_1/a_0$. The common multiplier preserves the ratio exactly and removes the denominator loss of Step 3.
+
+It follows that ideal classes are the components of the following graph. Vertices are the integral ideals of norm at most $M$. Join $I,I'$ when a vertex $C$ makes both $IC,I'C$ principal with generators of house at most $M^{2/n}$. An edge preserves class. Conversely take $L=I^{-1}$, endpoints $1,z$ with $(z)I=I'$. Their norms meet the bound. Each common multiplier along the chain supplies a connecting vertex $(c)L$ for the residual ideals. Every class occurs by Step 11.
+\step{A uniform bound on the generators}
+The group of $S_B$-units is generated by nonzero \emph{integral} $S_B$-units $x$ satisfying
+\[
+       H_\infty(x)^n\le\max(MB,M^2 T),\qquad
+       (x)=I_1 I_2 I_3,\quad NI_i\le B
+\]
+with integral factors, including the unit ideal. To see this, first follow a signed prime word for an $S_T$-unit. At each prefix $L$ use a shape-zero polydisc representative $u$ with threshold $M$, starting at 1. For a forward step to $L\mathfrak q$ with representative $v$ take $c\in L^{-1}$ by the same rule. The elements $cu,cv$ are integral with houses to the $n$th power bounded by $M^2$ and $M^2 N\mathfrak q$. The latter ideal is $((c)L)\mathfrak q((v)/(L\mathfrak q))$. Use the reciprocal quotient on a backward step. At the end close to the original unit by Step 12. The intermediate elements need only have support in $S_B$.
+
+For each $\mathfrak q\in S_B\setminus S_T$ take $\beta\in\mathfrak q$ by the second body, so $(\beta)=\mathfrak q I$ with $NI\le T$. A polydisc representative of $\mathfrak q$ has house to the $n$th power at most $MB$. Connect it to $\beta$ by Step 12. The element $\beta$ is thereby generated even when its own house is large. These elements remove all valuations outside $S_T$ independently. This proves the assertion, including ordinary units by the empty word. Thus the integral list can replace the fractions in Steps 5--10. Drop the earlier positive norm cutoff $B^2$ on individual elements. Keep distinct elements even for identical divisors, including ordinary units. The new norm bound $B^3$ preserves the column estimate. The projected images agree and the lifts have the same cokernel.
+\step{Reducing both ideal factors}
+In fact replace $M^2T$ in Step 13 by $MT^2$. For the $S_T$ word keep integral representatives $I,I'$ of norm at most $T$ for the two endpoint classes of each edge with $N\mathfrak q\le T$, using the same choice at a common vertex and $\mathcal O_D$ at the ends. Orient so $[I']=[I\mathfrak q]$. Apply the polydisc to $I\mathfrak q$ to get
+\[
+ (x)=I\mathfrak q C,\quad NC\le M,\quad H_\infty(x)^n\le MT^2 .
+\]
+Choose $w$ with $(w)=I'C$, possible by the class equality. Choose a polydisc representative $y$ in $C$ with $H_\infty(y)^n\le M^2$. Step 12 generates $w/y$ inside this latter bound because $|Nw|\le T NC$. Thus $x/w$ is generated and has divisor $I\mathfrak q/I'$. Telescope, taking reciprocals when necessary, then use Step 12 for the remaining ordinary unit. Since $M^2\le MB$, the result follows with no change to removal of the other primes. The choices in the proof require no principality tests to enumerate the resulting list.
+
+For the marked fields put $D_0=7585$, $g=Q-1$. Assume the conductor and inertia inputs of F40 and F42, with conductor $(1+i)^3D_0\mathfrak p$. Then
+\[
+ \mathcal D=16^g D_0^{3g/2} Q^{g-1},\qquad
+ \boxed{\ H_\infty(x)<26000\,Q^{3/4}\ } .
+\]
+Indeed the base contributes $4^g$, total tame ramification at $\mathfrak p$ contributes $Q^{g-1}$, and inertia four at each of the two primes over each odd divisor of $D_0$ gives the middle factor. At $1+i$ the unit quotient modulo its cube is cyclic of order four generated by $i$. Conductor exponent three forces full image, as the quadratic quotient factors modulo the square. Its four characters have exponents $0,3,2,3$, each repeated $g/4$ times. This supplies $2^{2g}$ by the conductor--discriminant formula (Milne, \emph{Class Field Theory}, Theorem 3.27 in the edition cited in record E).
+
+Here $M^{3/n}\le ((8/a)D_0^{3/4})^{3/2}Q^{3/4}<95000 Q^{3/4}$ and $(MB)^{1/n}\le 2^{1/n}\sqrt{2/a}\,4D_0^{3/4}Q^{1/2}<6000 Q^{1/2}$. Integration of $\log t$ up to $n$ gives $\log(n!)\le n\log n-n+1+\log n$, so
+\[
+ (T/M)^{1/n}\le(\sqrt2/e)(en)^{1/n}<0.523 .
+\]
+The final factor decreases for $n\ge9440$ and is at most $\exp(11/9440)<1.002$. Use $\sqrt2<1.415$, $e>2.718$ and $95000(0.523)^2<26000$. Hence the asserted house bound on the elements generating the group. Keep the support and factor tests. The count by disjoint open polydiscs of radius $1/2$ is at most $(1+52000 Q^{3/4})^n$, since a nonzero integral difference has nonzero integer norm. The exponent grows with $Q$.
+\step{A graph certificate and a failed shortcut}
+In the graph of Step 12 collapse the components. Translation by any $\mathfrak q\in S_T$ is computable on the resulting set. Choose $I$ of norm at most $T$ in a component, then $x,C$ as in Step 14. A polydisc representative in $C$ gives an ideal $(y)/C$ of class $[I\mathfrak q]$. This determines the result independently of all choices. Take $\gamma$ generating $\Delta$ and let $F$ lift to $\Z[X]$ the minimal polynomial of the chosen character value at $\gamma$ over $\F_p$. Join each class by translations by
+\[
+ p[\mathfrak q],\quad F(\gamma)[\mathfrak q]\quad(\mathfrak q\in S_T),
+ \qquad \gamma^j[\mathfrak q_i]\quad(0\le j<[k:\F_p],\ 1\le i\le h)
+\]
+using point pivots within $S_T$, possible by Step 11. The first two families leave precisely the cosets of the kernel of projection to $A_0/pA_0$. Indeed $S_T$ generates the class group and $X^g-1$ is squarefree modulo $p$, so quotient by $F$ selects the required orbit. The last family spans the $h$ pivot lines over $k$. Thus this graph has exactly $Q^{d-h}$ components. A spanning tree suffices. We have no uniform construction of such a tree.
+
+Even full rank does not guarantee elimination by a single short element at a time. For a test outside the marked family use $\Q(\sqrt{-191})$, $B=14$, conjugation sign over $\F_{17}$. The element $(153+7\sqrt{-191})/2$ has norm $2^{13}$ and odd trace. Its ideal is $P^{13}$ for one prime over the split prime 2. Norm two is impossible by the norm form $(a^2+191b^2)/4$. Thus $[P]$ has order 13. The Minkowski bound is below 9 and the counts of ideals at norms 1 through 8 are $1,2,2,3,2,4,0,4$ by splitting at $2,3,5$ and inertia at 7. The class number is at most 18, hence 13. The projection therefore vanishes on classes, giving full row rank of relations. Yet each listed integral element has norm at most $B^3<2^{12}$. A conjugate valuation difference zero modulo 17 is already zero. If only the row over 2 survives, principality makes its difference a multiple of 13 and its size is at most 11. It too vanishes. Every split prime of norm below 15 is likewise nonprincipal by the norm form, hence has order 13. Thus no singleton pivot can start, in any order. For a direct check put $\omega=(1+\sqrt{-191})/2$. At $2,3,5,13$ use the roots $0,0,2,6$ of its polynomial to orient the rows. The elements $13+3\omega,3+\omega,8+3\omega,2+\omega$ give
+\[
+ \begin{pmatrix}-7&-2&3&1\\0&1&0&-3\\-1&1&-1&0\\0&0&1&0\end{pmatrix}
+ \qquad(\det=26).
+\]
+Their norms $640,60,520,54$ lie below $M^3$ and split respectively into $8\cdot8\cdot10,3\cdot4\cdot5,5\cdot8\cdot13,3\cdot3\cdot6$. Combinations therefore work.
+\clearpage\head{IV. An independent analysis of the sign}
+\step{Strict domination at all higher even orders}
+Return to the marked newform $f=\sum a_n q^n$, $N=32D_0^2$, $A=\sqrt N/(2\pi)$. Use the even completion $F(z)=A^z\Gamma(1+z)L(E,1+z)=\sum c_j z^j$ and $\Lambda=4\Omega R$ of F53. Let $g=\eta(4\tau)^2\eta(8\tau)^2$ be the level-32 newform (Martin--Ono, \emph{Eta-quotients and elliptic curves}, Theorem 2), and $b_n=g_n{\bf1}_{(n,N)=1}$. For even $\nu\ge4$ put
+\[
+ w_\nu(n)=\frac{2}{\nu!}\int_{1/A}^\infty e^{-nx}\log^\nu(Ax)\,dx .
+\]
+By splitting the Mellin integral and using even symmetry, $c_\nu=\sum a_n w_\nu(n)$. We claim
+\[
+ \sum_{n>1}|a_n|w_\nu(n)<0.90w_\nu(1),\qquad
+ \sum_{n>1}|b_n|w_\nu(n)<0.98w_\nu(1).
+\]
+In particular $c_\nu>0.10 w_\nu(1)>0$. To reduce to four, use probability density proportional to $e^{-x}\log^\nu(Ax)$ on the integration interval. The covariance of $e^{-(n-1)x}$ with $\log^2(Ax)$ is nonpositive, by integrating the product of opposite differences against two independent copies. Thus each ratio $w_\nu(n)/w_\nu(1)$ decreases with $\nu$ for $n>1$.
+
+Let $J_n=12w_4(n)$. Jensen for the fourth power of the positive part under the unit exponential law gives $J_1\ge(\log A-\gamma)^4>8.22^4>4565$, using $6820<A<6850$, $\log6820>8.82$ and $\gamma<H_{25}-\log25<0.60$. The bound $t_+^4\le(4/(es))^4 e^{st}$ gives
+\[
+ J_n\le (4/(es))^4 A^s\Gamma(1+s)n^{-1-s},\qquad
+ J_n<\min\{5550n^{-3/2},32200n^{-2},27700000n^{-3}\}
+\]
+by $s=1/2,1,2$. In both series only $n\equiv1\bmod4$ coprime to $N$ occur. At good primes $p\equiv3\bmod4$ odd exponents kill the term and even exponents contribute modulus $p^{j/2}$. For the remaining terms use the integral cap
+\[
+ M_n=\left\lfloor\sqrt n\prod_{p^j\parallel n,\ p\equiv1\bmod4}(j+1)\right\rfloor
+\]
+from the local roots, replacing $M_{13}$ by $4$ for $f$ by point count. The product for $g$ gives $g_{13}=6$. The bound $n^{3/4}$ for both sequences follows as in F53 Step 9 (at 13 use $6^4<13^3$ for the first power).
+
+On $9\le n\le4097$ sum the least of the three majorants times the cap, rounded strictly upwards to the next thousandth. The totals for $a,b$ are $3937.950,4293.172$. The exact integer loop and exponential bounds are in \texttt{checks/scalars.py}. For each subsequent allowed index integrate the decreasing majorant over the preceding four units. The cost is at most
+\[
+ \frac{27700000}{4}\int_{4096}^\infty x^{-9/4}\,dx<170 .
+\]
+Adding gives the two strict margins. These bounds allow arbitrary changes of phase of the tail when bounding its absolute size.
+\step{Two Hecke eigenlines and a negative remainder}
+On the span of $f$ and $D_0g(D_0\tau)$ take the classical weight-two operators
+\[
+ H=\sum_{(n,N)=1}w_4(n)T_n,\qquad P=(16I-T_{13})/20 .
+\]
+Good Hecke operators commute with dilation, so their eigenvalues on the second line are $g_n$, even though its initial Fourier coefficient is zero. In this basis $P$ has eigenvalues $1,1/2$ since $a_{13}=-4$. The series is absolutely convergent by Step 16, and $H$ has eigenvalues $c_4,h_0=\sum b_n w_4(n)$. The second is a depleted sum at scale $A$, distinct in definition from the completed coefficient of the dilation.
+
+Use the inherited enclosures (F51, section IV and F53, Steps 5--6) $246<c_4<247$, $246<\Lambda<248$ and $|c_4-\Lambda|<\varepsilon/24$, $\varepsilon=10^{-1894}$. By $380<w_4(1)<463$, the second eigenvalue $u=h_0/256$ of $P^8H$ satisfies $\Lambda/10000<u<4$. Consequently for $j\ge1$
+\[
+ T(j)=\operatorname{Tr}((P^8 H)^{2j})=c_4^{2j}+u^{2j},\quad
+ c_4\ge\Lambda\ \Longleftrightarrow\
+ T(j)\ge\Lambda^{2j}\ \text{for unbounded }j .
+\]
+Indeed otherwise both ratios to $\Lambda$ decay under powering. The forward implication holds strictly for every $j$. Even without the sign one has
+$T(j)/\Lambda^{2j}>1-2j\varepsilon/5904+10^{-8j}$ by Bernoulli, enough through $j=236$.
+
+Taking just $n=1$ in every factor of $H$ gives at least $w_4(1)^{2j}$, which exceeds the entire trace since $247^2+4^2<380^2$. The sum of the remaining terms is strictly negative at every such power. Positivity of the two operators therefore does not permit dropping those terms for a lower bound.
+\clearpage
+\step{Opposite signs with the same prime powers}
+Here $\Lambda$ is fixed externally. At level $N$ one can keep the even functional equation, all coefficients through 1024, every prime power, the bound $|a_n|\le n^{3/4}$ and support $1\bmod4$, and arrange either
+\[
+ \widetilde c_0=\widetilde c_2=0,\qquad
+ \widetilde c_4=\Lambda\pm\varepsilon/48,\qquad
+ \widetilde c_{2j}>c_{2j}\quad(j\ge3).
+\]
+These are real cusp forms, with no assertion of an elliptic curve for either sign.
+
+Put $a_*=\sqrt{32}/(2\pi)$ and $G(z)=a_*^z\Gamma(1+z)L(g,1+z)=G(0)\sum m_j z^{2j}$. Eta inversion gives $g(-1/(32\tau))=-32\tau^2g(\tau)$ and evenness. For $x\ge1$ one has $.95e^{-x}<g(ix/(2\pi))\le e^{-x}$ since the product loss is at most $2/(e^4-1)+2/(e^8-1)$. Splitting at $1/a_*\in(1,2)$ gives $1/5<G(0)<1$, $m_0=1$ and $0<m_{j+1}<2m_j$. Indeed with $x=e^t/a_*$ integrate $t^h x e^{-x}$ on $t\ge0$ by parts for $h\ge1$. The result is the integral of $h t^{h-1}e^{-x}$, at most that of $h t^{h-1}x e^{-x}$. Iterate twice and divide by factorials. The product comparison costs at most $1/.95$.
+
+Let $r_i=41/37,5,37/5$ in order, $x_i=(\log r_i)^2$. The nodes are in $(.01,.02),(2.56,2.89),(4,4.41)$. Each $d g(d\tau)$ for $d\mid D_0^2$ contributes $(D_0/d)^zG(z)$ at scale $A$. Use $d=D_0$ and opposite pairs $(6845,8405),(1517,37925),(1025,56129)$ corresponding to $D_0/r_i,D_0r_i$.
+
+Put $b=-c_2$, $e_*=\Lambda\pm\varepsilon/48-c_4$, $v=12(e_*-bm_1)$. By the F53 bounds $|b|,|e_*|<\varepsilon$, $|v|<36\varepsilon$. Define using ordinary divided differences
+\[
+ L(h)=b h(x_0)+(v-bx_0)[x_0,x_1]h+10^5\varepsilon[x_0,x_1,x_2]h
+     =\sum_i\beta_i h(x_i).
+\]
+Then $L(1)=b$, $L(X)=v$, $|\beta_i|<2\cdot10^5\varepsilon$ by node separation. For $k\ge2$ the second difference of $X^k$ sums all monomials of degree $k-2$ in the three nodes by the geometric series. The first difference is below $5x_2^{k-2}$. Hence $L(X^k)>90000\varepsilon x_2^{k-2}$. Set $\alpha_i=\beta_i/(x_iG(0))$. Then
+\[
+ \widetilde F-F=\sum_i\alpha_i(r_i^z+r_i^{-z}-2)G(z)
+ =\Big(\sum_{j\ge0}m_j z^{2j}\Big)
+   \sum_{k\ge0}\frac{2L(X^k)z^{2k+2}}{(2k+2)!}.
+\]
+The changes at orders two and four are $b,e_*$. At order $2j\ge6$ the $k=2$ term exceeds $250\varepsilon m_{j-3}$ against losses at most $10\varepsilon m_{j-3}$.
+
+All dilations are $1\bmod4$ and contain at least two distinct bad primes. Changed coefficients were originally zero by additive reduction. For $g$ itself the bound of Step 16 extends over the omitted odd primes, using $g_5,g_{25},g_{125}=-2,-1,12$ and $j+1\le5^{j/4}$ for $j\ge4$. Each dilation costs $d^{1/4}<16$ after normalization by $n^{3/4}$. Thus $12\cdot16\cdot10^8\varepsilon<1$ bounds the change.
+
+The coefficient at 1025 is $1025\alpha_2\ne0$ despite vanishing at its constituent prime powers. Multiplicativity fails. Also $(6I-T_{13})/10$ removes the entire perturbation. The example isolates the need for additional information when using the listed properties. It supplies no alternative sign for the genuine eigenform.
+\step{A quantitative arithmetic requirement for the sign}
+For $W=c_4/\Lambda$ one has $|W-1|<\varepsilon/5904$. If a nonzero integral polynomial vanishes at $W$, strip \emph{all} factors $X-1$, obtaining $q=\sum b_j X^j$. Then
+\[
+ \sum_{j\ge1}j|b_j|(1+\varepsilon/5904)^{j-1}\le5904/\varepsilon
+ \quad\Longrightarrow\quad W=1.
+\]
+Otherwise $q(W)=0$, $1\le|q(1)|\le|1-W|$ times that sum, a contradiction. Thus a distinct rational value would have reduced denominator above $5904/\varepsilon$. No such polynomial with controlled coefficients has been found.
+
+To include the rank question write $\ell_i=[z^i]L(E,1+z)$ and $v_0=\log A-\gamma$. By $c_0=0$ and evenness,
+\[
+ \ell_2=c_2,\quad\ell_3=-v_0c_2,\quad c_4=\ell_4-B_*c_2,
+ \qquad B_*=(v_0^2-\zeta(2))/2\in(0,41).
+\]
+This follows by expanding the gamma factor through degree two after the central zero. Both $\ell_4/\Lambda$ and $(\ell_4+\ell_2)/\Lambda$ are within $\varepsilon/10$ of one since $(1/24+42/2)/246<1/10$. Applying the test with $10$ replacing $5904$ to each would give $c_2=0$ and $c_4=\Lambda$. Equality for the first ratio alone would give $c_4-\Lambda=-B_*c_2$. A proof of either required relation remains missing.
+\clearpage\head{V. The arithmetic interval}
+\step{Twelve additional primes}
+Use the next twelve consecutive primes after 4703. For the least prime $q\equiv1\bmod p$, $m_j$ denotes the sum of rounded vector entries weighted by $\binom nj$ at index $n$, reduced modulo $p$. The four point and six pair evaluations determine the separate matrix $H_q$ by half-polarization. See \texttt{records/finite53b.md}. In each case
+\[
+ m_0=m_1=m_2=m_3=0,\qquad m_4=4(a_q-2)\det H_q\ne0\pmod p .
+\]
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr@{\quad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+4721&84979&0&1760&4501&4783&57397&302&175&2292\\
+4723&160583&0&642&3462&4787&28723&0&3615&2540\\
+4729&18917&268&2749&3536&4789&19157&212&1269&908\\
+4733&9467&0&1686&3339&4793&9587&0&2416&4491\\
+4751&95021&-230&1748&1534&4799&38393&184&3381&2358\\
+4759&19037&-188&645&3224&4801&28807&0&850&1094\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The worst rational allowance was below $0.000008426$ grid units, against a fixed ceiling $0.000022$. Every row was retained. Lean checks the supplied reduced vectors and the determinant congruences. Identification with modular symbols uses the inherited Gaussian, period and grid hypotheses. The transfer in F31 Steps 1--5, equation (1), uses the nonzero fourth residue. Determinant agreement is a separate test.
+
+\textbf{Conditional consequence.} With those inputs and the previous exclusions, the interval contains 476 consecutive primes from 1021 to 4801. Thus $G=\Sha(E/\Q)$ satisfies $G[p]=0$ for $p<4813$, including the earlier small primes. If $G$ is finite and nontrivial, pairing gives $\#G\ge4813^2=23\,164\,969$. In particular $S_{j!}=1$ through $4812$, so F53 Step 6 gives
+\[
+ \boxed{\quad R_j(j!)-1/j\le Y_{2^j}\qquad(50\le j\le4812).\quad}
+\]
+No vanishing of $c_2$ is needed for this finite range.
+
+\textbf{Remaining work.} With the extra hypothesis $c_2=0$, F53 Steps 1 and 7 reduce the unbounded lower comparison to
+\[
+    c_4\ge\Lambda\qquad\text{and}\qquad
+    G[p]=0\quad\text{for every prime }p\ge4813 .
+\]
+Under strict descent the second condition asks for connectivity in Step 15 for all such primes. The bounded list is uniform. Its required rank is open. The sign comparison must still overcome the negative remainder of Step 17 or obtain an independent height comparison. Neither the unbounded reverse comparison nor the rank identity for every elliptic curve follows. See the accompanying records for the independent investigations and the exact scope of formal verification.
+\clearpage
+\fancyhead[L]{\small\color{sea}APPENDIX\quad / \quad F53 AS RECORDED}
+\setcounter{itemno}{0}
+\input{history/argument53.inc}
+\end{document}

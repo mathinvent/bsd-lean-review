@@ -1,0 +1,48 @@
+'F53B.strictGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.pivotGuard' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.pivotContrast' depends on axioms: [propext]
+'F53B.transition' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.telescope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.correction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.dualSplit' depends on axioms: [propext, Quot.sound]
+'F53B.probGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.defectCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.sparseDivisor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.ratioBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.traceSign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.domination' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.traceRemainder' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.oldformGap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.dividedMargin' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.removeOld' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.archProduct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.shortColumns' does not depend on any axioms
+'F53B.oldformLoss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.at4721' does not depend on any axioms
+'F53B.ratio4721' does not depend on any axioms
+'F53B.at4723' does not depend on any axioms
+'F53B.ratio4723' does not depend on any axioms
+'F53B.at4729' does not depend on any axioms
+'F53B.ratio4729' does not depend on any axioms
+'F53B.at4733' does not depend on any axioms
+'F53B.ratio4733' does not depend on any axioms
+'F53B.at4751' does not depend on any axioms
+'F53B.ratio4751' does not depend on any axioms
+'F53B.at4759' does not depend on any axioms
+'F53B.ratio4759' does not depend on any axioms
+'F53B.at4783' does not depend on any axioms
+'F53B.ratio4783' does not depend on any axioms
+'F53B.at4787' does not depend on any axioms
+'F53B.ratio4787' does not depend on any axioms
+'F53B.at4789' does not depend on any axioms
+'F53B.ratio4789' does not depend on any axioms
+'F53B.at4793' does not depend on any axioms
+'F53B.ratio4793' does not depend on any axioms
+'F53B.at4799' does not depend on any axioms
+'F53B.ratio4799' does not depend on any axioms
+'F53B.at4801' does not depend on any axioms
+'F53B.ratio4801' does not depend on any axioms
+'F53B.reach' depends on axioms: [propext]
+'F53B.connected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F53B.chain' depends on axioms: [propext]
+'F53B.closeWord' depends on axioms: [propext]
