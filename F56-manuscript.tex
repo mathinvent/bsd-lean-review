@@ -1,0 +1,458 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F50}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F56}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 25 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F56. Order counts and signed averages},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom\pdfbookmark[0]{F56. Order counts and signed averages}{fiftysix}
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH NOTES \quad / \quad 25 DECEMBER 2026}\par
+{\LARGE\bfseries Order counts and signed averages in BSD\par}
+\smallskip
+For elliptic curves over $\Q$ we isolate a quadratic growth threshold for finiteness, then replace a test at factorials by signed linear combinations of counts at ordinary levels. The main missing estimate compares these combinations to point sums. The results below do not prove full Birch--Swinnerton-Dyer. Earlier papers follow with their original qualifications.
+\head{I. A growth threshold for the arithmetic side}
+\step{Counts at ordinary levels}
+Fix $E/\Q$. Keep F55 Steps 1--5, writing $r$ for the arithmetic rank, $G=\Sha(E/\Q)$, $s_n=\#G[n]$ and
+\[
+ D_n=\frac{\#\Sel_n(E)}{\#E(\Q)[n]}=n^r s_n,\qquad D_1=s_1=1,\quad b=\log_2 D_2.
+\]
+The Kummer sequence gives this identity. For each integer $X\ge2$ the rational readings of F55 satisfy
+\[
+ t_{X,j}=X^{r+1}u_j+O_E(X^{-1}),\qquad
+ u_j=U_r(X_j)/\Lambda,\qquad 0\le j\le b+1.                 \tag{1}
+\]
+The level $X$ is distinct from the fixed shifts $X_j$. Full BSD for $E$ means that $G$ is finite and all $u_j=\#G$, by the reflected Mellin argument of F55. A common strictly positive value forces analytic rank $r$ and fixes the leading coefficient.
+
+In F56 only, let $a_d$ count the elements of exact order $d$. For every torsion abelian group with finite kernels, $s_n=\sum_{d\mid n}a_d$ gives
+\[
+ X^{-1}\sum_{n\le X}s_n
+ =\sum_{d\le X}a_d\lfloor X/d\rfloor/X
+ \ \longrightarrow\ \sum_{d\ge1}a_d/d.
+\]
+This holds even for an infinite limit by truncating below at a fixed range and using $1/d$ for the upper bound. An infinite group realizes infinitely many prime-power orders since otherwise a fixed finite kernel contains it. Each realized $p^a$ contributes at least $\varphi(p^a)/p^a\ge1/2$ from one cyclic subgroup. Hence bounded liminf of this first moment suffices for finiteness.
+\step{Two counts without a supplied rank}
+For integers $R_0\ge1$ put $N(R_0)=\#\{P\in E(\Q):h(P)\le2^{R_0^2}\}$, counting the origin. Then
+\[
+          N(R_0)=\kappa_E R_0^r(1+O_E(R_0^{-1})),\qquad\kappa_E>0 .
+\]
+The bounded difference between logarithmic and canonical heights sandwiches the count between lattice counts of squared radii $R_0^2\log 2\pm O_E(1)$, with torsion multiplicity. Tiling by a bounded fundamental domain changes radii by $O_E(1)$. At rank zero the count is eventually the torsion order. This is the one-copy argument of F51 Step 2.
+
+Take $R_0=\lfloor\sqrt{\log_2 X}\rfloor$ and let $k_X$ minimize $|N(2R_0)/N(R_0)-2^k|$ for integers $0\le k\le b$, ties going to the smaller index. The ratio converges to $2^r$ and $r\le b$. Hence $k_X=r$ eventually, simultaneously for every use at level $X$. The largest naive height here is at most $X^4$. There is no known index of stabilization from this argument. Arithmetic counts alone cannot make the same distinction for abstract groups. Rank two with trivial group and rank zero with $(\Q/\Z)^2$ both give $D_n=n^2$.
+\step{A common parity at every prime}
+Write $\epsilon$ for the functional equation sign. Define $\delta\in\{0,1\}$ by $(-1)^{r+\delta}=\epsilon$. For every $n\ge1$,
+\[
+                         s_n=n^\delta h_n^2,\qquad h_n\in\Z_{\ge1}.       \tag{2}
+\]
+For each prime $p$, finite $G[p]$ gives $G[p^\infty]\simeq(\Q_p/\Z_p)^{e_p}\oplus B_p$ with $B_p$ finite. Indeed the compact pro-$p$ dual modulo $p$ is finite, so topological Nakayama gives a finitely generated $\Z_p$-module. Cassels--Tate duality modulo divisible groups and alternation for elliptic curves pair the cyclic summands of $B_p$ with equal exponents, also at two. The $p^\infty$-Selmer corank is $r+e_p$ by Kummer. T. and V. Dokchitser, \emph{On the Birch--Swinnerton-Dyer quotients modulo squares}, Theorem 1.4, gives $(-1)^{r+e_p}=\epsilon$ for every $E/\Q$ and every $p$. Therefore
+\[
+ \#G[p^a]=p^{a e_p}\#B_p[p^a],\qquad e_p\equiv\delta\pmod 2,
+\]
+which proves (2) by primary decomposition. In fact $h_n$ counts the $n$-kernel of a torsion group, taking $(e_p-\delta)/2$ divisible copies and one member of each finite pair. We have not assumed parity of the Mordell--Weil rank alone.
+\step{The quadratic threshold}
+Set
+\[
+ C_E(X)=X^{-2}\sum_{n\le X}D_n/n^{k_X},\qquad
+ L_E=\limsup_{X\to\infty} C_E(X).
+\]
+By Step 2 we may use $s_n$ throughout this limit. There are only three possibilities:
+\[
+ \begin{array}{c|c}
+ G\ \text{finite}& L_E=0\\
+ G\simeq\Q/\Z& L_E=1/2\\
+ \text{every other infinite case}& L_E>1.
+ \end{array}                                                     \tag{3}
+\]
+The first case follows by boundedness. If $\delta=1$ in (2) then $s_n\ge n$. Either every $h_n=1$, which gives precisely $\Q/\Z$ by the decomposition, or $h_p\ge p$ for some $p$. In the latter case $s_n\ge p^2 n$ at every multiple of $p$, so even the lower limit is at least $(1+(p^2-1)/p)/2>1$.
+
+Suppose $\delta=0$ and $G$ infinite. If any $e_p>0$, then $e_p\ge2$ and at $X=p^a$ the last term and the term at $X/p$ alone contribute at least $1+p^{-2}$ after normalization. Otherwise infinitely many primes have $s_p\ge p^2$. Fix one $q$ and take $X=pq$ for others $p\to\infty$. The terms at $pq$ and $p$ give at least $1+q^{-2}$. Thus $L_E<1/2$ suffices for finiteness on every curve. If $(-1)^r=\epsilon$, even $L_E\le1$ suffices. This latter parity is available on the marked inputs. No realization of the middle abstract group by a curve is claimed.
+\step{Propagation of every finite peak}
+Write $C(Y)=Y^{-2}\sum_{n\le Y}s_n$ using the true arithmetic rank. When $\delta=0$ and $G$ is infinite, for each fixed positive integer $Y$ there are arbitrarily large $m$ with
+\[
+           s_{mn}\ge m^2 s_n\quad(1\le n\le Y),
+            \qquad C(mY)\ge C(Y).
+\]
+Use powers of a prime with $e_p\ge2$, or fresh support primes greater than $Y$. Consequently
+\[
+ \boxed{\quad L_E=\sup_{Y\ge1} C(Y)\quad(\delta=0,\ G\ \mathrm{infinite}).\quad}       \tag{4}
+\]
+In particular, on this parity branch it suffices to bound the limsup strictly below \emph{any one} correctly normalized finite peak. A known nontrivial primary component can thus relax the upper bound one needs.
+
+The limsup is essential. Recursively choose increasing primes $p_i$ and let $H_i=\prod_{t\le i}p_t^2$. Take $p_{i+1}>i^2 H_i^2$ and $G=\bigoplus_i(\Z/p_i)^2$. At $X=iH_i$ the normalized sum is at most $1/i$. Nevertheless (4) holds. This abstract paired example also shows why agreement on long initial ranges cannot prove the needed upper bound. Neither (3) nor (4) uses the complex leading coefficient.
+\step{Sharpness and the bounded quadratic case}
+Assume $\delta=0$. Use the auxiliary group of Step 3, with kernel sizes $h_n$, and let $\mathcal D$ be the set of orders of its elements. The following are equivalent:
+\[
+ \sum_{n\le X}s_n=O(X^2)
+ \quad\Longleftrightarrow\quad
+ \sup_{d\in\mathcal D}h_d/d<\infty\quad\text{and}\quad
+ \sup_{Y\ge1}\#(\mathcal D\cap(Y/2,Y])<\infty.                  \tag{5}
+\]
+Indeed in two copies of the auxiliary group the kernel counts are $s_n$, hence the exact order counts are $a_d$ by inversion. The orders are still $\mathcal D$ by primary decomposition. For $d\in\mathcal D$, two cyclic subgroups of order $d$ give
+\[
+       d^2/\zeta(2)\le d^2\prod_{p\mid d}(1-p^{-2})\le a_d\le h_d^2.
+\]
+The lower count excludes simultaneous divisibility by each $p\mid d$ in the two coordinates. Individual terms and summation over the last dyadic interval give necessity in (5). Conversely the sum is at most $X\sum_{d\in\mathcal D,\ d\le X}h_d^2/d=O(X^2)$ by dyadic subdivision. In the infinite bounded case the normalized sums have oscillation at least one, by comparing $C(d)$ and $C(d-1)$ at unbounded orders $d$. The new term contributes at least one and renormalizing the previous total costs $O(1/d)$.
+
+The threshold one is sharp for paired groups. For any $\eta>0$ take the model of Step 5, requiring also $H_{i-1}/p_i<2^{-i}\eta$, with $H_0=1$. For the truncation at $i$, its unnormalized sum $S_i(X)$ equals
+\[
+       S_{i-1}(X)+(p_i^2-1)S_{i-1}(\lfloor X/p_i\rfloor)
+\]
+by multiplicativity. At $X\ge p_i$ the first term divided by $X^2$ is below $2^{-i}\eta$, the second is bounded by the previous supremum. Below $p_i$ there is no change. Thus $1<L_E\le1+\eta$ in this model with true-rank normalization. Neither boundedness alone nor sparse prime support supplies the desired estimate.
+\clearpage\head{II. A single moving shift and a linear arithmetic comparison}
+\step{Recovering the exact total}
+For an arbitrary torsion abelian group $H$ with finite kernels $s_c(H)$ put $M(y)=\sum_{d\le y}\mu(d)$ and
+\[
+ B_X(H)=\#\{x\in H:\ord(x)\le X\}
+       =\sum_{c\le X} M(X/c)s_c(H).                           \tag{6}
+\]
+Indeed sum the exact-order inversion $\sum_{c\mid d}\mu(d/c)s_c(H)$ over $d\le X$. The coefficient of an element of order $d$ is one for $d\le X$, since $\sum_{a\le X/d}M(X/(ad))=1$, and zero otherwise. This is a monotone exhaustion even though the coefficients have both signs. For a finite group the sum is exact from the exponent onward. If each input incurs relative error at most $\eta$, the absolute output error is at most
+\[
+         \eta B_X(H)X(1+\log X),                              \tag{7}
+\]
+since $s_c(H)\le B_X(H)$ for $c\le X$ and $|M(X/c)|\le X/c$. In particular no bound on growth of the kernels is needed for relative accuracy. An alternative positive average is $X^{-1}\sum_{n\le X}\sum_{x\in H[n]}\ord(x)$. Each order $d\le X$ receives weight $d\lfloor X/d\rfloor/X$ between $1/2$ and one, tending to one for each fixed $d$. It has the same limit but can have a floor error on finite groups.
+\step{One shift with a slow drift}
+Put $X_*=\log(1+5A)$ as in F55, $v_X=X_*+1/\log X$ and
+$u(v)=U_r(v)/\Lambda$. Use a rational $t_m(v)$ within $1/m$ of $mT_m(v)$ in F55 Step 4. Its error from $m^{r+1}u(v)$ is $O_E(1/m)$ uniformly on our compact range of shifts. In the matching parity case $u$ is a polynomial of degree at most $r$. Otherwise $u^{(r+1)}(X_*)=2(-1)^{r+1}k(X_*)/\Lambda\ne0$ by F55 (1).
+
+For any constant $H_0$ either $u$ is identically $H_0$ or, for some $0\le j\le r+1$ and nonzero real $\gamma$,
+\[
+          u(v_X)-H_0=\gamma(\log X)^{-j}(1+O_E(1/\log X)).       \tag{8}
+\]
+Here the constant in the error may also depend on $H_0$. Taylor's theorem at $X_*$ proves this in both cases. The same leading equivalent holds for an average over $X<m\le2X$ with $v_m$ in place of $v_X$. Thus a passing comparison at just one moving shift can force the full fixed-shift conclusion. A fixed single sample at a zero of a nonconstant polynomial would fail. In the abstract even polynomial model at $r=2$ take $u(v)-H_0=v^2-X_*^2$. A shift $X_*+X^{-2}$ then leaves just $O_E(X^{-2})$ discrepancy, below $1/X$. This illustrates the need to control the drift, without asserting elliptic realization.
+\step{A signed comparison with no success indicators}
+The following rational number uses only levels at most $2X$, with one analytic shift at each level:
+\[
+ \mathcal E_X=\frac1X\sum_{X<m\le2X}\frac{t_m(v_m)}{m^{k_X+1}}
+          -\sum_{c\le X} M(X/c)\frac{D_c}{c^{k_X}} .
+\]
+Here $k_X$ uses only the two point counts of Step 2. For every $E/\Q$,
+\[
+ \boxed{\quad\text{full BSD}\quad\Longleftrightarrow\quad
+            |\mathcal E_X|\le X^{-1}\ \text{for arbitrarily large integers }X.\quad}       \tag{9}
+\]
+Indeed the first term is bounded eventually. The second is eventually $B_X(G)$, so infinite $G$ forces $\mathcal E_X\to-\infty$. When $G$ is finite, put $H_0=\#G$. The second term is eventually $H_0$. The error from replacing the first term by the average of $u(v_m)$ is $O_E(X^{-r-2})$. Thus (8) gives an eventual constant sign with magnitude $\gg_E(\log X)^{-r-1}$ unless $u\equiv H_0$. The latter identity gives full BSD by F55 Step 2 and is implied by it. In that case $\mathcal E_X=O_E(X^{-r-2})$.
+
+In particular the two sides of the estimate can be proved on separate unbounded subsequences. Only the lower estimate is needed to force finiteness. No comparison of absolute errors term by term has been assumed.
+\step{A rational variant with only two analytic readings}
+Fix the same $v_X$ for $t=t_X(v_X)$ and $t'=t_{2X}(v_X)$. Set
+\[
+ y=\frac{2+tt'}{2(1+t^2)},\quad
+ w_i=\prod_{\substack{0\le h\le b\\h\ne i}}(y-2^h)^2,\qquad
+ Q_c=\frac{\sum_{i=0}^b w_i c^{-i}}{\sum_{i=0}^b w_i}.
+\]
+At most one node equals $y$, so the denominator is positive. Then (9) also holds with
+\[
+                \mathcal E'_X=Q_X t/X-\sum_{c\le X} M(X/c)D_c Q_c.        \tag{10}
+\]
+Indeed write $\rho=r$ unless $u$ is identically zero, in which case put $\rho=0$. In the first case (8) with $H_0=0$ gives $|t|\gg_E X^{r+1}(\log X)^{-r-1}$ and $t'-2^{r+1}t=O_E(1/X)$. In the zero case both readings are $O_E(1/X)$. Thus in both cases
+\[
+ |y-2^\rho|\ll_E X^{-\rho-2}(\log X)^{2b+2},\qquad
+ \max_{c\le X}|c^\rho Q_c-1|\ll_E X^{-\rho-4}(\log X)^{4b+4}.
+\]
+For the latter bound use $w_i/w_\rho=(y-2^\rho)^2/(y-2^i)^2$ for $i\ne\rho$ at large $X$, then $|c^{\rho-i}-1|\le X^\rho$. The underlying counts $D_c c^{-\rho}$ are those of $H=G\oplus(\Q/\Z)^{r-\rho}$. By (7) the arithmetic term is $B_X(H)(1+o(X^{-2}))$ while $Q_Xt/X=u(v_X)+O_E(X^{-2})$. When $u\equiv0$ the arithmetic term is bounded away from zero. Otherwise $H=G$ and (8) proves the assertion. The weights in (10) use analytic data on both sides, whereas (9) keeps the two constructions separate. Neither gives the missing estimate.
+\clearpage\head{III. A vanishing threshold at ordinary integers}
+\step{Independent prime valuations}
+Use the rational weights \(w(n)=1/\operatorname{rad}(n)\), including \(w(1)=1\). Normalize them on \(2\le n\le X\) to a probability \(P_X\). All logarithms below are natural unless a base is shown. For $X\ge3$ write
+\[
+ L=\log X,\qquad \lambda_X=\sqrt{2/(L\log L)}.
+\]
+For every fixed integer \(d>1\),
+\[
+ P_X(d\nmid n)\sim \lambda_X\sum_{p^a\parallel d}(p+a-1)\log p. \tag{11a}
+\]
+In fact for any fixed finite set of primes, the joint probability of prescribed \emph{exact} valuations \(i_p\ge0\) is
+\[
+ (1+o(1))\lambda_X^k\prod_p c(p,i_p),
+ \qquad c(p,0)=p\log p,\quad c(p,i)=\log p\ (i\ge1), \tag{11b}
+\]
+where \(k\) is the number prescribed. One may simultaneously require any fixed lower bounds on valuations at other fixed primes.
+
+ For \(t>1\) put probability proportional to \(w(n)n^{-1/t}\) on all positive integers. The Euler product converges since its local increments are \(1/[p(p^{1/t}-1)]\). Write \(h_p=\log p/t\). Prime valuations are independent. Their probabilities of being positive are
+\[
+ b_p=1/[1+p(e^{h_p}-1)].
+\]
+Conditional on positivity the valuation has law \(\lceil E_p/h_p\rceil\), for independent mean-one exponential variables \(E_p\). Take these variables independent of all positivity indicators. Write \(Y=\log n/t\), \(N=t/\log t\). As \(t\to\infty\),
+\[
+ \mathbb E Y\sim N,\qquad \operatorname{Var}Y\ll N,\qquad
+ \sum_{t\le p\le t^2} b_p\sim N/2. \tag{11c}
+\]
+
+Here are details to make the estimates elementary. The bound \(\psi(x)\ll x\) follows by bounding \(\psi(2m)-\psi(m)\) by \(\log\binom{2m}{m}\le2m\log2\) and summing dyadically. It gives \(\pi(x)\ll x/\log x\) by separating primes below \(\sqrt x\). Counting prime-power multiples in \(\log(\lfloor x\rfloor!)\) gives \(\sum_{p\le x}\log p/p=\log x+O(1)\), since higher powers give a bounded sum after division by \(x\). Partial summation yields
+\[
+ \sum_{p\ge y}\frac1{p\log p}=\frac1{\log y}+O((\log y)^{-2}).
+\]
+For \(p<t\), the first two moments of \(h_p v_p(n)\) are \(O(b_p)\) since \(h_p\le1\). Their sum is \(o(N)\) by splitting at \(t/\log t\), using the prime-count bound below and \(b_p\le t/(p\log p)\) above. For \(p\ge t\) the first moment is \(b_ph_p/(1-e^{-h_p})\), and the second is \(b_ph_p^2(1+e^{-h_p})/(1-e^{-h_p})^2\). Both are \(O(t/(p\log p))\) since the corresponding ratios are bounded at zero and decay at infinity. The first moment is asymptotic to \(t/(p\log p)\) uniformly up to \(e^{\sqrt t}\) from \(t\), with the remaining tail \(O(\sqrt t)\). The same asymptotic for \(b_p\) holds on \([t,t^2]\). This proves (11c). Quantitatively the contribution from \(p<t\) is \(O(N\log\log t/\log t)\) by the same split, while the uniform first-moment approximation on \([t,e^{\sqrt t}]\) has relative error \(O(1/\log t)\) by expanding the exponentials and using \(ph_p\ge\log t\).
+
+Choose \(t\) by \(\mathbb E\log n=L\). This expectation is continuous and strictly increasing in \(t\) by differentiation of the absolutely convergent series (derivative \(\operatorname{Var}(\log n)/t^2\)). By (11c) the solution exists for large \(X\), and
+\[
+ L\sim t^2/\log t,\qquad 1/t\sim\lambda_X.
+\]
+More precisely \(L=(t^2/\log t)(1+O(\log\log t/\log t))\), so \(\log t=(\log L)/2+O(\log\log L)\), giving the relative error \(O(\log\log L/\log L)\) in the replacement of \(1/t\) by \(\lambda_X\).
+\step{Removing the extra weight}
+Put \(m=L/t\), \(f(x)=e^x\mathbf 1_{x\le0}\). Removing the temporary weight and restricting to \(n\le X\) changes the probability of any event \(A\) of positive temporary probability by the factor
+\[
+ \frac{\mathbb E[f(Y-m)\mid A]}{\mathbb E f(Y-m)}. \tag{12a}
+\]
+
+Fix the finite set of primes in the conditions. Let \(U\) be their contribution to \(Y\), and \(T=Y-U\). Then \(\mathbb E U=O(1)\), also conditional on any fixed exact valuations and lower bounds, by the geometric law. These conditions leave \(T\) independent. We prove for \(F(z)=\mathbb E f(T+z-m)\) that
+\[
+ F(0)\gg N^{-1/2},\qquad
+ |F(z)-F(0)|\ll |z|/N+N^{-2/3}. \tag{12b}
+\]
+The implied constants may depend on the fixed primes. This gives \(1+O(N^{-1/6})\) in (12a) by taking expectations at \(z=U\), both conditionally and unconditionally.
+
+In the block \([t,t^2]\), disjoint from the fixed primes eventually, reveal only which primes in the block have positive valuation, a set of size \(K\), and reveal the entire contribution to \(T\) from outside the block. By (11c) and Chebyshev, \(N/4\le K\le N\) except with probability \(O(N^{-1})\). For all revelations write
+\[
+ T=B+Z+R,\quad Z=\sum_{p\ \mathrm{active}} E_p,
+\]
+where \(B\) is the revealed outside contribution plus the sum of the means of the rounding errors \(h_p\lceil E_p/h_p\rceil-E_p\), and \(R\) is the centered sum of these errors. Thus $B+K$ is the conditional mean for all revelations. Restrict now to the good range. Each error lies in \([0,2/N]\), so \(\mathbb E R^2\le4/N\). No independence of \(R\) and \(Z\) is used.
+
+By convolution \(Z\) has density \(g_K(x)=e^{-x}x^{K-1}/(K-1)!\) for \(x>0\), zero otherwise. Stirling's bounds give \(\|g_K\|_\infty\ll N^{-1/2}\) and \(g_K(x)\gg_C N^{-1/2}\) for \(|x-K|\le C\sqrt N\), by expanding \(\log(1+v)=v+O(v^2)\) near the mode. Also \(\|g_K'\|_\infty\ll N^{-1}\), by splitting the convolution into two halves and using that the derivative's integral absolute value for each unimodal half is twice its maximum.
+
+Replacing \(T\) by \(B+Z\) in the conditional average defining \(F(z)\) costs \(O(N^{-2/3})\) uniformly in \(z\). Indeed \(|R|>N^{-1/6}\) has probability \(O(N^{-2/3})\). On the complementary event a crossing of the discontinuity lies in an interval of width \(2N^{-1/6}\) for \(Z\), costing \(O(N^{-2/3})\). Away from crossings the difference is bounded by \((e^{N^{-1/6}}-1) f(B+Z+z-m)\), whose expectation is \(O(N^{-2/3})\) by the density bound and \(\int f=1\). The smoothed conditional mean varies by \(O(|z|/N)\) using the density derivative bound. The exceptional range of \(K\) costs \(O(N^{-1})\), proving the second estimate in (12b).
+
+Finally \(B+K\) is the conditional mean of \(T\), of unconditional mean \(m-O(1)\) and variance at most \(\operatorname{Var}T\ll N\) by total variance. Thus with probability bounded below, \(K\) is good and \(|B+K-m|\le C\sqrt N\) for a sufficiently large absolute \(C\). Integrating over \(-1\le B+Z-m\le0\) gives a lower bound \(\gg N^{-1/2}\) there. The replacement error is smaller. This proves (12b).
+
+Under the independent law, for fixed \(p\) the probability of valuation zero is \(1-b_p\sim p\log p/t\), and that of valuation \(i\ge1\) fixed is \(b_p(1-e^{-h_p})e^{-(i-1)h_p}\sim\log p/t\). These local expansions have relative error \(O_p(1/t)\) for fixed valuations, and fixed lower bounds have probability \(1-O(1/t)\). Equations (12a)--(12b) prove (11b) first on \(1\le n\le X\). Removing finitely many integers has negligible cost at every fixed power of \(\lambda_X\). Indeed the total weight is \(\gg_k L^k\) for each fixed \(k\), by taking the first \(k\) primes with independently chosen exponents from 1 through \(\lfloor L/(k\log p_k)\rfloor\). Finally sum the deficient valuations for each prime of \(d\). Pairwise intersections cost \(O_d(\lambda_X^2)\), giving (11a).
+\step{The remaining lower bound}
+Let $V_X$ denote the $P_X$ probability of F55 (4), that $\max_j|t_{n,j}-nD_n|<1/2$. Then
+\[
+ \boxed{\quad\text{Full BSD for } E\ \Longleftrightarrow\
+ V_X>1/\lfloor\sqrt{\log_2 X}\rfloor\ \text{for arbitrarily large integers }X.\quad} \tag{13}
+\]
+Indeed by (1) the only way infinitely many levels can pass is for all $u_j$ to equal a common positive integer $s$, attained by some $s_n$. Then for large $n$ passing means precisely $s_n=s$. For finite $G$ with $s=\#G$, this holds on multiples of its exponent, giving $1-V_X=O_E(\lambda_X)$, including the trivial case. Otherwise there is a fixed $d$ with $s_d>s$ by taking a finite collection of more than $s$ elements and their common annihilator. No multiple of $d$ can pass eventually. Thus failure gives $V_X=O_E(\lambda_X)$, also if only finitely many levels pass. This is little-oh of the threshold in (13). For abstract paired kernels $(\Z/p)^2$ both $1-V_X$ at the true target $p^2$ and $V_X$ at the false target one have order $\lambda_X$ by (11a).
+
+The same concentration on multiples sends the weighted means of the signed scores of F55 Step 10 to $\operatorname{sgn}(u_j-\#G)$ for finite $G$, and to $-1$ for infinite $G$. The weights here differ from F55. All constants can depend on the curve. No bound from below on the actual passing mass has been proved.
+\head{IV. One complex evaluation}
+\step{A finite Euler polynomial}
+Let $\xi=2+i$, $t_n=\xi/n$, $X=2^{12n}$ for integers $n\ge2$. With $A_m$ the classical Dirichlet coefficients of $L(E,s)$ including the actual bad factors, set
+\[
+ P_n(t)=\sum_{m\le X}\frac{A_m}{m^2}
+ \sum_{j=0}^n\frac{((1-t)\log m)^j}{j!}.
+\]
+For $|1-t|\le1$ (in particular $t=t_n$) we have
+\[
+ |P_n(t)-L(E,1+t)|\le(M_E+961)2^{-n},
+ \quad M_E=\max_{|x|=2}|L(E,2-x)|.                             \tag{14}
+\]
+Indeed by modularity the function is entire. Cauchy's bound controls its Taylor tail past degree $n$ by $M_E2^{-n}$. Absolute convergence gives the coefficients at 2 by differentiation. The inner polynomial is bounded by $6^nm^{1/6}$, so using $|A_m|\le d(m)\sqrt m$ with divisor function $d$ the omitted polynomial terms cost at most
+\[
+ 6^n X^{-3/10}\sum_m d(m)m^{-31/30}
+ \le 961\cdot2^{-n},
+\]
+since $\zeta(31/30)\le31$ and $12^5<2^{18}$. There is no assumption on zeros or direct convergence at the evaluation point.
+\step{Positive normalization and the phase}
+Let $a$ be the analytic order and $c_a$ its first nonzero coefficient, real and unchanged by completion here. With $k=k_X$, $R_0$ as in Step 2 and $v_k$ the volume of the Euclidean unit ball ($v_0=1$), put
+\[
+ \Lambda_n=\frac{\Omega C v_k^2(R_0^2\log 2)^k}{N(R_0)^2},\quad
+ W_n=(n/\xi)^k P_n(t_n),\quad
+ B=\sum_{c\le X}M(\lfloor X/c\rfloor)D_c c^{-k},
+\]
+where $M$ sums the M\"obius function as in Step 7. If $B\le0$ reject. Otherwise choose any $z_n\in\Q(i)$ within $1/n$ of $W_n/(\Lambda_n B)$. Then
+\[
+ \boxed{\quad\text{Full BSD for } E\ \Longleftrightarrow\
+               n|z_n-1|^4\le1\ \text{for arbitrarily large }n\text{ with }B>0.\quad} \tag{15}
+\]
+Indeed $k=r$ eventually, and lattice volume gives $\kappa_E=\tau v_r(\log 2)^{r/2}/\sqrt R$ with the full abscissa height convention. Hence $\Lambda_n=\Lambda(1+O_E(n^{-1/2}))>0$. Eventually $B=B_X(G)$ counts elements of order at most $X$ and is at least one. By (14)
+\[
+ W_n=c_a\xi^{a-r}n^{r-a}(1+O_E(1/n)).
+\]
+If $a>r$ the quotient tends to zero. If $a<r$ its limiting direction is nonreal, regardless of the growth of $B$. No nonzero integral power of $\xi$ is real since $\xi/\bar\xi=(3+4i)/5$ is not a Gaussian integer and thus cannot be a root of unity. If $a=r$, convergence to one on a subsequence forces $B$ bounded there, hence $G$ finite by exhaustion and $c_r=\Lambda\#G$. Conversely full BSD gives $z_n=1+O_E(n^{-1/2})$, enough for (15).
+
+One can also use a single varying arithmetic level per comparison after fixing $b$. Keep $X=2^{12n}$ for the two height counts and replace $B$ by $D_n n^{-k}$. For these modified tests take the probability in Steps 11--13 on $2\le n\le Y$ with threshold $1/\lfloor\sqrt{\log_2 Y}\rfloor$. The same equivalence holds. Wrong rank excludes all late passes by phase or size. At equal rank, a pass forces $s_n$ eventually to equal the fixed positive integer $c_r/\Lambda$ if this exists, with no late passes otherwise. On equality the error suffices. Step 13 applies. These are unbounded recurrence problems. Neither supplies a recurrence proof.
+\clearpage\head{V. The marked curve}
+\step{A single determinant of size at most five}
+Retain the marked hypotheses of F53B Steps 1 and 8 and F55 Steps 13--14. Fix $p\ge5113$, $K=\Q(i)$, $\mathfrak p\mid p$, $D=K(E[\mathfrak p])$ and $\Delta=\mathrm{Gal}(D/K)$. Use the tautological orbit projector $e$, the unramified discrete valuation ring $O=e\Z_p[\Delta]$ and
+\[
+ A_0=e\mathrm{Cl}(D)[p^\infty]\simeq\bigoplus_{i=1}^d O/p^{a_i},
+ \qquad a_1\ge\cdots\ge a_d>0,\qquad b_0=\sum_i a_i.
+\]
+Pad by zeros. Here $d\ge h$, the dimension of the strict point forms, $h=3$ or 4, with $d-h$ even when $h=3$. Project the divisor sequence after algebraic tensor with $\Z_p$:
+\[
+ 0\longrightarrow U\longrightarrow E_0
+ \xrightarrow{\mathrm{div}} V\longrightarrow A_0\longrightarrow0
+\]
+where $E_0=e(D^\times\otimes\Z_p)$, $U$ the projected units and $V$ the projected finite divisors. On the stated hypotheses $U$ is free of rank one and $V$ free on the split prime orbits. Indeed a nontrivial decomposition group has no invariants for the faithful orbit. Use a projected unit $y\in U$.
+
+Choose $0\le j\le4$, $r_1\ge\cdots\ge r_j\ge1$, $T=\sum r_i$, $M_0=T+5$. Require $y\in p^{\min(M_0,b_0)}U$. For the initial projected elliptic unit the depth bound in F55 Step 14 supplies this inclusion under its local hypotheses at precision $M_0$, since $U$ is saturated in $E_0$. If $b_0\ge M_0$ the first column vanishes modulo $p^{M_0}$. In the remaining case $y\in p^{b_0}U$. Let $z_i\in E_0$ have $\mathrm{div}(z_i)\in p^{r_i+1}V$. For any $O$-linear map $J:E_0\to(O/p^{M_0})^{j+1}$, with valuation truncated at $M_0$,
+\[
+ \begin{split}
+ v_p\det J(y,z_1,\ldots,z_j)
+ &\ge\min\left(M_0,b_0+\sum_{i=1}^j(r_i+1-a_i)_+\right)\\
+ &\ge\min(M_0,d+T).                                             
+ \end{split}\tag{16}
+\]
+For the proof take a finite subset of the divisor basis surjecting collectively onto $A_0$ and subtract a lift in that span from every remaining basis element to kill its class. Smith reduction on the finite part gives a basis $f_l$ of $V$ with $p^{a_l}f_l$ a basis of the principal image. Lift the latter to $t_l\in E_0$ and adjoin a generator $u_0$ of $U$. The $t_l$ coefficient of $z_i$ is divisible by $p^{(r_i+1-a_l)_+}$. In the determinant expansion only distinct indices can contribute since $y$ already uses $u_0$. Pairing the largest $r_i$ with the largest $a_l$ minimizes total cost by interchange, as $(s-a)_+-(s-a')_+$ is nonincreasing in $s$ for $a\ge a'$. Finally the cost is at least $T-\sum_{l\le d}(a_l-1)=T-b_0+d$.
+
+Thus one nonzero determinant implies $d\le4$, hence $d=h$ and $G[p]=0$ under the marked transfer. This includes the one-entry case. No column independence assumption was needed.
+\step{Attainability at minimal precision}
+Now suppose additionally that $y$ has exact depth $b_0$. This is an index hypothesis on the specified unit lattice. If $d\le4$, allocate
+\[
+ T=(b_0-4)_+\le\sum_{i=1}^d(a_i-1),\qquad M_0=\max(5,b_0+1)       \tag{17}
+\]
+among the capacities $a_i-1$, longest first. Omit zeros. Set $z_i=t_i$ for the retained indices. They satisfy the required divisor conditions. Rows invertible modulo $p$ on $u_0,t_1,\ldots,t_j$ give valuation exactly $b_0<M_0$. No lower $T$ can work by (16).
+
+Such rows exist even among the residue tests. Take a prime of $K$ split completely in $D(\mu_{p^{M_0}})$ and a prime over it. Take residues at its translates modulo $p^{M_0}$-th powers in common cyclic coordinates, removing valuations with a base uniformizer if needed. The orbit map is equivariant, so projection gives one $O$-linear row. On a fixed finite-dimensional subspace modulo $p$ these rows span the dual. Indeed every nonzero vector remains nonzero over the cyclotomic extension by the inflation argument of F55 Step 14. A nontrivial Frobenius on its $p$th root detects it. Chebotarev applied in the normal closure gives a split base prime outside any prescribed finite exclusions by choosing the Frobenius element over the identity of $D(\mu_{p^{M_0}})$. Projecting preserves detection on the $e$-part. Thus there is no common kernel.
+
+One can use actual ideals. Choose representatives $\mathfrak a_i$ of generators of the specified cyclic factors in the $p$-primary class group, with $(x_i)=\mathfrak a_i^{p^{a_i}}$. Then $ex_i$ in additive tensor notation have independent reductions modulo $U$ and $pE_0$. The map taking a projected divisor divisible by $p$ to the class of its quotient by $p$ sends these elements to $p^{a_i-1}e[\mathfrak a_i]$ in $A_0[p]$. It kills $U+pE_0$. The same row argument therefore works for these columns.
+
+The supplied $r_i$ fix the required precision without knowing $b_0$ whenever the local hypotheses certify the truncated depth. A zero determinant for one list is inconclusive. The exact-depth hypothesis and existence of suitable witnesses for all remaining primes have not been established.
+\clearpage\step{A finite prime sum and an absolute error}
+Use $A=\sqrt{N_E}/(2\pi)$, $F(z)=A^z\Gamma(1+z)L(E,1+z)=z^2(z^2-u)h(z^2)$ and $g(w)=(w-u)h(w)$. On the analytic inputs of F54 Steps 16--17 and F55 Step 16, $u$ is real with $|u|<2.04\cdot10^{-1897}$, $h(0)>246$ and $h(w)=h(0)\prod_\lambda(1+w/\lambda)$. The first three $\lambda$ are real and exceed $1.13$. All others satisfy $s=|\lambda|>3.5$, $\Re\lambda\ge s-1/2$. Hence $|a-\lambda|^2\le(s-a)^2+a$ for positive $a$ in the tail. Symbols here are local to Steps 18--19. For \(T\ge1\), put \(a=25/16,\ b=\sqrt a=5/4\) and
+
+\[
+C_T(x)=\cosh(T\sqrt{a+x}),\qquad
+K_T(z)=\int_0^4\frac{1-C_T(z^2)/C_T(w)}{w-z^2}\,dw,\qquad I_T=K_T(0).
+\]
+
+The divided difference is entire. Use the even transform \(K_T(z)=\int_{-T}^T\phi_T(y)e^{zy}dy\), extending \(\phi_T\) by zero outside. For \(|y|\le T\) it is explicitly
+
+\[
+\phi_T(y)=\frac12\int_0^4\int_{|y|}^T
+\frac{C_{T-v}(w)}{C_T(w)}
+I_0\!\left(b\sqrt{v^2-y^2}\right)dv\,dw\ge0.
+\]
+
+Here \(I_0\) is the modified Bessel function. Indeed the transform of \(\tfrac12 I_0(b\sqrt{v^2-y^2})\) on \([-v,v]\) is \(\sinh(v\sqrt{a+z^2})/\sqrt{a+z^2}\) by the power series and the beta integral. Convolution in \(v\) with \(C_{T-v}(w)\) gives \((C_T(w)-C_T(z^2))/(w-z^2)\), by differentiating twice in \(T\) with zero initial value and velocity.
+
+Set \(W_T(y)=e^{-2y}+y\phi_T(y)\) for \(y\ge0\). For \(q=p^m\) let \(c(q)=\sum_j\alpha_{pj}^m\) use the actual classical local roots. Form
+
+\[
+\begin{split}
+\mathcal A_T&=(\log A-\gamma)\phi_T(0)
+  +\int_0^T\frac{\phi_T(0)-\phi_T(y)}{e^y-1}\,dy
+  -\phi_T(0)\log(1-e^{-T}),\\
+U_T&=2\log A-3\log2+2I_T-\mathcal A_T+
+\sum_{q\le e^T}\frac{c(q)}{m q}W_T(\log q).
+\end{split}
+\]
+
+The prime powers use finitely many local factors. The archimedean integrals have finite intervals. With \(\psi=\Gamma'/\Gamma\), Fourier inversion and the integral for \(\psi\) identify \(\mathcal A_T\) with
+\(\frac1{2\pi i}\int_{(1)}K_T(z)(\log A+\psi(1+z))dz\).
+Indeed the digamma difference integrates \(1-e^{-zy}\) against \(dy/(e^y-1)\). The interchange follows from \(K_T(1+it)=O_T((1+|t|)^{-2})\) and the \(O(\log(2+|t|))\) absolute bound on that difference integral.
+
+By the evenness of \(F,K_T\), shifting the integral from \(1\) to \(-1\) gives
+
+\[
+I_T+K_T(\sqrt u)+\sum_\lambda K_T(\sqrt{-\lambda})
+=\frac1{2\pi i}\int_{(1)}K_T(z)\frac{F'}{F}(z)\,dz
+=\mathcal A_T-\sum_{q\le e^T}\frac{c(q)\log p}{q}\phi_T(\log q).
+\]
+
+This counts half the zeros in the \(z\)-plane with multiplicity, also for \(u=0\). To justify the shift, the order bound in F54 gives \(O(R^{7/6})\) zeros up to \(6R\). Choose a height in \([R,2R]\) avoiding their ordinates and negatives by \(R^{-1/3}\). Their logarithmic derivative terms on the two horizontal segments are \(O(R^{3/2})\) in total. The remaining paired terms are \(O(R\sum|\lambda|^{-1})\) by the product. The horizontal integrals vanish since \(K_T=O_T(R^{-2})\) there. On the right line the Euler logarithmic derivative converges absolutely.
+
+In the arithmetic expression, the \(e^{-2y}\) part supplies \(\log L(E,3)\) with absolute error at most
+\(2\sum_{n>e^T}n^{-5/2}<4e^{-3T/2}\).
+As \(\log F(2)-4\log2=2\log A-3\log2+\log L(E,3)\), this evaluates \(U_T\) up to the stated error as \(\log(F(2)/16)+2I_T\) minus the zero sum on the left.
+
+\textbf{Error estimate.}
+
+For every residual zero,
+
+\[
+|\Re\sqrt{a-\lambda}|<.66.
+\]
+
+For the three real zeros use \(a-1.13<.66^2\). For \(s=|\lambda|>3.5\) the square of the left side is at most
+\((\sqrt{(s-a)^2+a}-(s-a)+1/2)/2\), decreasing in \(s\). Its value at \(3.5\) is \((\sqrt{1361}-23)/32<.66^2\).
+Thus \(|C_T(-\lambda)|\le e^{.66T}\). Also \(1/C_T(w)\le 2e^{-bT-wT/(\sqrt{a+4}+b)}\). In each \(K_T(\sqrt{-\lambda})\) the main integral is \(\log(1+4/\lambda)\), with error at most
+\(2(\sqrt{a+4}+b)e^{-.59T}/(T|\lambda|)\) since \(\Re\lambda>0\).
+Use $\sum|\lambda|^{-1}<(7/6)3.72$ from F55. By conjugate pairing the main logarithms sum to the real logarithm of $h(4)/h(0)$. The main integrals cancel the residual product at \(4\) exactly. This proves
+
+\[
+\boxed{\left|U_T-\log((1-u/4)h(0))-I_T+K_T(\sqrt u)\right|
+ \le 32e^{-.59T}/T+4e^{-3T/2}.}\tag{18}
+\]
+
+For \(u=0\) the two kernel terms cancel. For \(u<0\), \(K_T(\sqrt u)\to\log(1+4/|u|)\), whereas \(I_T=\log T+O(1)\). For the latter estimate split the integral at \(1/T\), use \((\log C_T)'(w)\le T/(2b)\) below it and integrate the exponentially decreasing ratio above it. For \(u>0\) the integrand of \(K_T(\sqrt u)\) is everywhere positive and its integral over \([0,u/2]\) is at least \(\tfrac14 e^{T(\sqrt{a+u}-\sqrt{a+u/2})}-\tfrac12\).
+
+Consequently \(U_T\) tends to a finite value, \(+\infty\), or \(-\infty\) according as \(u=0,\ u<0,\ u>0\). Both targets \(u=0,\ g'(0)=4\Omega R\) hold iff the boxed tolerance about \(\log(4\Omega R)\) is met for unbounded \(T\). With \(T=N\log2\), \(N\ge2\), the cutoff is \(2^N\) and \(.59\log2>\log(3/2)\). When $u=0$, $g'(0)=h(0)$ is the fourth Taylor coefficient. This comparison requires the absolute period and regulator.
+\step{Three slopes from good primes}
+Let
+\[
+P_T=\sum_{\substack{p\le e^T\\p\ \mathrm{good}}}\frac{a_p}{p}W_T(\log p).
+\]
+Then, under these analytic inputs, without requiring all remaining zeros to lie on the critical line,
+
+\[
+\boxed{\displaystyle\lim_{T\to\infty}\frac{P_T}{\log T}
+=\begin{cases}
+-7/4&u=0,\\
+-3/4&u<0,\\
+-\infty&u>0 .
+\end{cases}}\tag{19}
+\]
+
+Thus even separate unbounded sequences with \(P_T>-2\log T\) and \(P_T<-\log T\) would prove rank four. Here are details for the constants.
+
+First, \(\mathcal A_T=O(1)\). Shift its integral to \(\Re z=0\) and use \(|K_T(it)|\le2\log(1+4/t^2)\), integrable with the digamma growth. The transform of \(\log(1+4/t^2)\) under inverse Fourier normalization \(1/(2\pi)\) is \(\phi_\infty(y)=(1-e^{-2|y|})/|y|\), by integrating \(1/(w+t^2)\) in \(w\). Inverting the difference gives
+
+\[
+\|\phi_T-\phi_\infty\|_\infty\le
+\int_0^4 w^{-1/2} e^{-Tw/(\sqrt{a+4}+b)}dw\ll T^{-1/2}.
+\]
+
+This uses \(|C_T(-t^2)|\le e^{bT}\) and \(\int_{\mathbb R} dt/(w+t^2)=\pi/\sqrt w\). Hence \(W_T(y)=1+O(y/\sqrt T)\). Moreover \(0\le\phi_T(y)\le2\phi_\infty(y)\), by replacing the ratio in the positive Bessel integral by \(2e^{-v\sqrt{a+w}}\) and extending to infinity. The corresponding integral with factor 1 is \(\phi_\infty\) by the same transform. For $w>0$ first invert $1/(w+t^2)$ to $e^{-|y|\sqrt w}/(2\sqrt w)$ and then integrate in $w$ down to zero, taking $\phi_\infty(0)=2$ by continuity.
+
+For \(0\le y\le T\) one also has \(y\phi_T(y)\ll e^{-b y^2/(8T)}\). Indeed compare the integrand to that for \(y/\sqrt2\). The Bessel arguments differ by at least \(b y^2/(4T)\) at \(v\le T\), and \(I_0(x)\ll e^{-d/2}I_0(x+d)\) for \(x,d\ge0\). The latter follows by restricting the angular integral to \(\cos\theta\ge1/2\), carrying at least a third of the mass since \(e^{x\cos\theta}\) increases with \(\cos\theta\). Apply the preceding bound to \(\phi_T(y/\sqrt2)\). Thus \(W_T\) is bounded, and
+
+\[
+\sum_{p\le e^{T/2}}\frac{a_p^2/p-2}{2p}W_T(2\log p)
+=\frac12\sum_{\log p\le\sqrt T}\frac{a_p^2/p-2}{p}+O(1)
+\]
+
+with good primes understood, for \(T\ge4\). Below the split use \(\sum_{p\le X}\log p/p\ll\log X\). Above it use the Gaussian bound and bounded reciprocal prime mass on each doubling interval in \(\log p\). Both facts follow from Chebyshev's bound. All \(m\ge3\) together contribute \(O(1)\) by absolute convergence, and the bad primes contribute \(O(1)\).
+
+For completeness the good-prime moment needed here is
+\(\sum_{p\le X}a_p^2/p^2=\log\log X+O_E(1)\).
+One can use just the real-axis pole order, as follows. For the marked normalized weight-two newform \(f\), put \(D(s)=\sum_{n\ge1}a_n^2/n^{1+s}\) with real coefficients in the classical normalization. As \(s\downarrow1\),
+\(D(s)\asymp_E(s-1)^{-1}\). Indeed integrate \(y^2|f(z)|^2 y^s\) on the width-one strip with measure \(dx\,dy/y^2\). Fourier orthogonality gives \(\Gamma(s+1)(4\pi)^{-s-1}D(s)\). The upper bound uses the boundedness of \(y^2|f(z)|^2\) and cusp decay at infinity. For a lower bound take a compact disk inside a fundamental region where the invariant factor is bounded below positively. Its disjoint translates modulo translations are indexed by primitive bottom rows \((c,d)\) with \(N_E\mid c\), up to sign. Their contributions dominate a fixed multiple of \((c^2+d^2)^{-s}\) each. There are \(\gg_E H^2\) such rows in each large dyadic box \(H<c,d\le2H\). For example take \(c=N_E k,\ d\equiv1\bmod N_E\), and impose \((k,d)=1\) by M\"obius inversion, yielding a positive density with product \(\prod_{\ell\nmid N_E}(1-\ell^{-2})\) and \(O_E(H\log H)\) error. The resulting geometric sum gives the lower bound.
+
+Taking the Euler logarithm of \(D(s)\) leaves \(\sum_p(a_p^2/p)p^{-s}\) up to \(O_E(1)\), since the normalized prime-power coefficients of the form have modulus at most \(m+1\). At \(s=1+1/\log X\) replacing the smoothed sum by the sharp sum changes it by \(O(1)\), using the same Chebyshev bounds below \(X\) and on successive doublings of \(\log p\) above \(X\). Applying this also to \(\log\zeta(s)\) gives \(\sum_{p\le X}1/p=\log\log X+O(1)\). Therefore the square contribution is \(-\tfrac14\log T+O(1)\).
+
+Altogether \(U_T=P_T+\tfrac74\log T+O_E(1)\). Substitution proves the slope alternatives. The estimates determine the exact alternatives and the size of the allowed error for the prime test. They do not establish the needed signed cancellation on any unbounded sequence. The marked finite Selmer exclusions in F55 do not, by themselves, give either prime inequality or the absolute real normalization.
+\clearpage\head{VI. The arithmetic interval}
+\step{Twelve additional primes}
+Use the next twelve consecutive primes after 5009. For the least prime $q\equiv1\bmod p$, $m_j$ denotes the sum of rounded vector entries weighted by $\binom nj$ at index $n$, reduced modulo $p$. The four point and six pair evaluations determine the separate matrix $H_q$ by half-polarization. See \texttt{records/finite56.md}. In each case
+\[
+ m_0=m_1=m_2=m_3=0,\qquad m_4=4(a_q-2)\det H_q\ne0\pmod p .
+\]
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr@{\quad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+5011&50111&0&3644&2050&5077&81233&-536&1257&2880\\
+5021&40169&-26&3383&4408&5081&10163&0&1592&4882\\
+5023&30139&0&688&4937&5087&40697&-272&859&468\\
+5039&10079&0&2619&2822&5099&71387&0&2397&4162\\
+5051&10103&0&1049&1763&5101&112223&0&416&5049\\
+5059&50591&0&1512&4870&5107&30643&0&3639&2737\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The worst rational allowance was below $0.000003811$ grid units, against a fixed ceiling $0.000022$. Every row was retained. Lean checks the supplied reduced vectors and the determinant congruences. Identification with modular symbols uses the inherited Gaussian, period and grid hypotheses. The transfer in F31 Steps 1--5, equation (1), uses the nonzero fourth residue. Determinant agreement is a separate test.
+
+\textbf{Conditional consequence.} With those inputs and the previous exclusions, the interval contains 512 consecutive primes from 1021 to 5107. Thus $G=\Sha(E/\Q)$ satisfies $G[p]=0$ for $p<5113$, including the earlier small primes. If $G$ is finite and nontrivial, pairing gives $\#G\ge5113^2=26\,142\,769$. Returning to F53 notation $S_n=\#G[n]$, we have $S_{j!}=1$ through $5112$, so F53 Step 6 gives
+\[
+ \boxed{\quad R_j(j!)-1/j\le Y_{2^j}\qquad(50\le j\le5112).\quad}
+\]
+No vanishing of $c_2$ is needed for this finite range.
+
+\textbf{Outstanding estimates.} F54 covers adjacent starts $4\le i\le11$ on its inputs. The next start $i=12$ needs $J_{13}=8192$, beyond this finite range. For the marked route seek a nonzero determinant of (16) with independent depth control at every remaining prime. Separately, Step 18's absolute tolerance about $\log(4\Omega R)$ on an unbounded sequence would give both analytic equalities. Alternatively prove both prime inequalities of Step 19 on unbounded sequences, then establish $h(0)=4\Omega R$. No finite accuracy here implies the two exact analytic equalities.
+
+For every $E/\Q$ the primary problem remains to prove (9) directly from the arithmetic and analytic sums. One may start with just $\mathcal E_X\ge-1/X$ on an unbounded sequence to force finiteness. The opposite inequality is independently necessary to get the equality by this method. Alternatively one needs a lower bound on the weighted frequency in (13) or recurrence in (15). These are equivalent targets, without a proof that they hold. Full BSD remains open in this work.
+\clearpage
+\fancyhead[L]{\small\color{sea}APPENDIX\quad / \quad F55 AS RECORDED}
+\setcounter{itemno}{0}
+\input{history/argument55.inc}
+\end{document}

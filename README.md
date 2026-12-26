@@ -1,14 +1,14 @@
 # BSD research and Lean review
 
-Andrew S. Rice · [F55 release](https://github.com/mathinvent/bsd-lean-review/releases/tag/F55) · 25 December 2026
+Andrew S. Rice · Private working record
 
-**The proof of full BSD remains open in this project.** F55 gives a criterion using one arithmetic count per level. For any fixed curve the limiting weighted proportion of passing levels exceeds 90% on full BSD and is at most 1/17 on failure. Proving that the proportion exceeds 1/17 independently for every curve is the missing step.
+**[F56 · Order counts and signed averages](https://github.com/mathinvent/bsd-lean-review/releases/tag/F56)** is the latest research round. Full Birch–Swinnerton-Dyer remains unproved here.
 
-* [Scope and replay](F55.md) · [Progress](F55-progress.md) · [Claim inventory](F55-claims.tsv)
-* [Validation PDF](BSD-F55-Validation.pdf) · [Overleaf](BSD-F55-Overleaf.zip) · [Review archive](BSD-F55-Review.zip)
-* [Lean coverage](F55-formal.md) · [Joint axioms](F55-Combined.log) · [Individual results](F55-separate.jsonl) · [Checksums](F55-SHA256SUMS.txt)
-* [Previous F54 release](https://github.com/mathinvent/bsd-lean-review/releases/tag/F54) · [Earlier releases](https://github.com/mathinvent/bsd-lean-review/releases)
+* [Research summary](F56-progress.md) and [F56 guide](F56.md)
+* [Claims ledger](F56-claims.tsv) and [Lean scope](F56-formal.md)
+* [Cumulative paper](BSD-F56-Validation.pdf) and [source project](BSD-F56-Overleaf.zip)
+* [Review archive](BSD-F56-Review.zip) and [release digests](F56-SHA256SUMS.txt)
 
-The 40 Lean declarations cover an abstract criterion, selected inequalities and supplied finite calculations. With the inherited marked-curve hypotheses the first uncovered prime is 5011. The new analytic widths do not establish either central equality.
+The release holds the complete checkpoint, including the earlier archive. Download the project for the actual directory structure and pinned Lean dependencies. The flattened root files are reading copies. Lean checked 38 declarations including 24 finite checks for twelve additional primes. The arithmetic and analytic reductions still require independent estimates.
 
-The release archives preserve project paths, source, reports and reproducible evidence. The flat files are review copies. Earlier records retain their original qualifications.
+[Previous release F55](https://github.com/mathinvent/bsd-lean-review/releases/tag/F55) · [All releases](https://github.com/mathinvent/bsd-lean-review/releases)
