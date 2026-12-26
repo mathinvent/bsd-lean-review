@@ -1,0 +1,11 @@
+# F57 · Lean scope
+
+Lean 4.37.1, pinned Lake manifest, Sprites execution. Setup and build information are in setup.log, rows.log and build57.log. From a working copy of this directory with the pinned dependencies and compiled Mathlib cache, run `bash run.sh` and verify the exit status. Use a fresh copy since the command rewrites the logs. The final project build and the separate checks passed.
+
+* Pair proves six statements, including rigidity for real pairs, and convergence implying rigidity when the inequalities hold on possibly different subsequences. The slack lemma uses at most 1/2.
+* Layers proves twelve statements. They cover cyclic summands, order and parity arithmetic, a sum on [x,2x) with abstract peaks, and the contradiction of eventual dominance. For Step 16, tailGrid propagates membership in a real multiple of the integers backwards under vanishing finite differences. smallGrid and pinned force zero at the bounded indices. They do not infer vanishing differences from elliptic data.
+* RowsA57 through RowsC57 use Moments and supplied reduced arrays. Each row checks low moments, the fourth value and an explicit determinant congruence including nonvanishing. The checker does not derive the arrays or matrix entries from the curve.
+
+Combined.lean requests each axiom list. tools/isolate.py uses the stored expected types in separate imports, with warnings fatal, and records the full text, output, exit status and accepted flag in separate.jsonl. Types were transcribed programmatically from the statements and compared with the intended applications by inspection. They detect drift and are not independent formalizations. Two unused binder names in the pairLimit type were prefixed with underscores after warnings in the harness. All 42 passed on rerun. The 24 row checks report no axioms. The others use a subset of propext, Classical.choice and Quot.sound. No added axiom, proof placeholder or native decision procedure is used. sources.sha256 binds the tested inputs. A recorded PASS file alone is insufficient.
+
+Unformalized parts include Kummer and Selmer identifications, parity theorems, analytic estimates, the full equivalences, all marked kernel and class group arguments, and the connection to BSD. See records/claims.tsv in the parent directory.

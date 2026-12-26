@@ -1,0 +1,362 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F50}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F57}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 25 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F57. Prime powers and the leading coefficient},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom\pdfbookmark[0]{F57. Prime powers and the leading coefficient}{fiftyseven}
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH NOTES \quad / \quad 25 DECEMBER 2026}\par
+{\LARGE\bfseries Prime powers and the leading coefficient in BSD\par}
+\smallskip
+We separate finite cyclic factors from divisible ones at prime powers and compare them with the signed test of F56. We also examine the normalization question after rank and finiteness are granted. Full Birch--Swinnerton-Dyer remains unproved here. Earlier papers are appended with their original qualifications.
+\head{I. Arithmetic information at one prime at a time}
+\step{What the Selmer counts determine}
+Fix $E/\Q$ with Mordell--Weil rank $r$, $G=\Sha(E/\Q)$ and the conventions of F56. Write
+\[
+ D_n=\#\Sel_n(E)/\#E(\Q)[n]=n^r s_n,\qquad s_n=\#G[n],\quad D_1=1 .
+\]
+For each prime $p$ use $G[p^\infty]\simeq(\Q_p/\Z_p)^{e_p}\oplus B_p$ with $B_p$ finite. Let $m_{p,i}$ count cyclic factors of exact length $i$ in $B_p$ (order $p^i$). Kummer and F56 Step 3 give integer slopes
+\[
+ l_{p,j}=\log_p(D_{p^j}/D_{p^{j-1}})=r+e_p+\sum_{i\ge j}m_{p,i},
+ \qquad j\ge1.                                                   \tag{1}
+\]
+Thus $l_{p,j}-l_{p,j+1}=m_{p,j}$. Put $m_X=\min_{p^j\le X}l_{p,j}$ for integers $X\ge2$. Then $m_X$ is eventually $m=r+\min_p e_p$ since a prime attaining the minimum reaches its terminal slope. The array determines $m$, the excesses $e_p-\min_\ell e_\ell$ and every $B_p$. Conversely these determine the array by (1) and multiplicativity. A common shift from $r$ into every $e_p$ is invisible. For example $(r,G)=(2,0)$ and $(0,(\Q/\Z)^2)$ agree on all $D_n$. These are abstract data only.
+
+Cassels--Tate alternation and Selmer parity give even $m_{p,i}$ and a common parity of all $l_{p,j}$ on the inputs of F56 Step 3. We indicate when those extra facts are needed.
+\step{The maximal certified reduced order}
+Write $J_p=\lfloor\log_p X\rfloor$ for $p\le X$. Define the positive integer $R_X$ and group $B_{\rm red}$ by
+\[
+ R_X=\prod_{p\le X}\frac{D_{p^{J_p}}}{p^{J_p l_{p,J_p}}}
+     =\prod_{p\le X}p^{\sum_{i<J_p}i m_{p,i}},\qquad
+ B_{\rm red}=\bigoplus_p B_p .                                    \tag{2}
+\]
+Subtract the last slope from each preceding one. Hence $R_X\mid R_{X+1}$, $R_X$ increases weakly to $\#B_{\rm red}$ in the extended sense and stabilizes if the reduced group is finite. This uses no rank or pairing. It is optimal for the finite array through $X$ among abstract models with the same $r$ and common slope parity. At each observed prime retain the factors of lengths below $J_p$ and take $e_p=l_{p,J_p}-r$. At unobserved primes choose zero reduced group and divisible multiplicity of the required parity. This realizes exactly the observed counts, including composite levels, and has reduced order $R_X$. Conversely all retained lengths are forced by (1).
+
+In particular a single paired factor of length $a$ at $p$ contributes nothing to (2) until $X=p^{a+1}$ and then contributes $p^{2a}$. If every $e_p=0$ is known separately, the optimal lower bound changes to $\prod_{p\le X}s_{p^{J_p}}$. Indeed one can truncate each unknown length at $J_p$ without changing the observed counts.
+\step{A second product separates unequal divisible ranks}
+Let $L_X=\operatorname{lcm}(1,\ldots,X)$. Use only prime powers up to $X$ in
+\[
+ P_X=\prod_{p\le X}D_{p^{J_p}}p^{-m_X J_p}
+     =R_X\prod_{p\le X}p^{J_p(l_{p,J_p}-m_X)}.                     \tag{3}
+\]
+This is a positive integer. It divides its successor since the old slopes stay in the product, new increments are nonnegative after subtracting the new minimum and the minimum cannot increase. For $X$ sufficiently large, (1) gives
+\[
+ P_X=\#H[L_X],\qquad H=B_{\rm red}\oplus
+ \bigoplus_p(\Q_p/\Z_p)^{e_p-\min_\ell e_\ell}.
+\]
+Consequently a bounded subsequence of $P_X$ is equivalent to a finite reduced group and constant $e_p$. On this branch $P_X=R_X$ eventually. Conversely eventual equality forces this branch. After stabilization, any larger divisible multiplicity gives permanent slack, while infinitely many nonzero $B_p$ give slack at arbitrarily large fresh primes. Equality along a subsequence is weaker. Put $e_p=0$ everywhere with a pair of length one at primes $p_i$ satisfying $p_{i+1}>p_i^2$ and no other factors. At $X=p_i^2$ equality holds eventually despite unbounded $R_X$.
+
+Let $k_X$ be the height estimate in F56 Step 2, eventually $r$. Then $G$ is finite exactly when $P_X$ stays bounded and $m_X=k_X$ for arbitrarily large $X$. In fact
+\[
+ H_X=P_X L_X^{m_X-k_X}
+   =\prod_{p\le X}D_{p^{J_p}}p^{-J_p k_X}=s_{L_X}
+       \qquad\text{eventually}.
+\]
+The first two expressions agree always. Until stabilization $H_X$ can be rational. This construction requires no descent at $L_X$ itself.
+\step{A critical sum at prime powers}
+Let $\mathcal Q(X)=\{p^j\le X:j\ge1\}$, including each prime power once. For $0<\alpha<1$ put
+\[
+ T_\alpha(X)=\sum_{q\in\mathcal Q(X)}
+                    ((D_q/q^{k_X})^\alpha-1).
+\]
+On the parity and pairing inputs,
+\[
+ G\ \text{finite}\quad\Longleftrightarrow\quad
+ T_\alpha(X)<X^{2\alpha}\quad\text{for all sufficiently large integers }X.       \tag{4}
+\]
+A finite group contributes only at finitely many base primes, hence $O_E(\log X)$ after stabilization. If $e_p$ is odd at one prime then $s_q\ge q$ at all prime powers. The primes between $X/2$ and $X$ alone contribute $\gg X^{1+\alpha}/\log X$ by the prime number theorem. This exceeds $X^{2\alpha}$ eventually. Otherwise any infinite component gives $s_{p^j}\ge p^{2j}$ for all $j$. Infinite support gives $s_p\ge p^2$ at infinitely many primes. In both cases take $X=q$ at these peaks. Its contribution is at least $X^{2\alpha}-1$ and previous terms eventually supply more than one. This proves (4), also with a non-strict upper test.
+
+The same equivalence holds with $k_X$ replaced everywhere by an integer lower bound $\rho\le r$ if the left side additionally requires $\rho=r$. Indeed any deficit gives the same prime lower bound as odd parity. With $\alpha=1/2$ no centering is needed, since $\#\mathcal Q(X)=O(X/\log X)$ by the prime number theorem and the elementary bound $\sqrt X\log_2 X$ for proper powers. The endpoint $\alpha=1$ fails in the abstract model $\Q/\Z$, where $s_q=q$ and the sum is $o(X^2)$.
+\step{Sharp constant and a family version}
+For every fixed $0<\alpha<1$, the constant one in (4) cannot be increased uniformly on abstract paired groups. Choose increasing primes $p_i$ and $G=\bigoplus_i(\Z/p_i)^2$. With $\rho=r$ the sum is
+\[
+ T_\alpha(X)=\sum_{p_i\le X}(p_i^{2\alpha}-1)\lfloor\log_{p_i}X\rfloor .
+\]
+Choose $p_i$ so large that the previous terms together are at most $X^{2\alpha}/i$ for every $X\ge p_i$, possible since their number is then fixed before the choice. For $p_i\le X<p_{i+1}$ the new term divided by $X^{2\alpha}$ is at most $j p_i^{-2\alpha(j-1)}$ with $j=\lfloor\log_{p_i}X\rfloor$, at most one for large $i$. The limsup is therefore exactly one by taking $X=p_i$.
+
+Enumerate rational elliptic curves, giving each a fixed certified integer lower rank bound $\rho_E$. Use this bound in $T_{\alpha,E}$. A sufficient simultaneous input, for any integer function $f(X)\to\infty$, is
+\[
+       \sum_{i\le f(X)}T_{\alpha,E_i}(X)\le X^{2\alpha}
+                \quad\text{for all sufficiently large }X .             \tag{5}
+\]
+Every term is nonnegative at every cutoff. Every fixed curve therefore satisfies (4) with the correct rank conclusion. This avoids assuming uniform stabilization of height estimates across a growing list. It is essential to bound possible negative terms before exchanging a curve and a cutoff. If $f(X)=\lfloor X^{1/8}\rfloor$ and $\alpha=1/2$, a mean excess per pair of $o(X^{-1/8}\log X)$ suffices. No such bound is proved. The critical sum addresses only finiteness and rank certification. Even its value zero does not determine the leading coefficient from abstract data.
+\clearpage\head{II. Endpoint tests and the signed inequalities}
+\step{A nonnegative lower rank estimate at every cutoff}
+Instead of estimating a volume, take the dimension $d_X$ of the span of the points of naive height at most $X$ in $E(\Q)/2E(\Q)$. Define
+\[
+ \rho_X=\max(0,d_X-\dim_{\F_2} E(\Q)[2]).
+\]
+All relations reduce to finitely many rational half-point tests, since the multiplication-by-two fibers are finite and can be solved algebraically. The full quotient has dimension $r+\dim_{\F_2}E(\Q)[2]$, and finitely many representatives span it. Hence $0\le\rho_X\le r$ always, with monotone eventual equality. This permits using $\rho_X$ in the family sum for finiteness, without claiming a common stabilization index. The lower estimate itself need not be strictly positive.
+
+For an integer $X\ge2$ put $b_{p,j}=l_{p,j}-\rho_X$ and
+\[
+ I(X)=\sum_{X\le p^j<2X}\frac{p^{b_{p,j}}-1}{p^2-1}.              \tag{6}
+\]
+All terms are nonnegative. The test is rational, uses only consecutive levels at each prime and has zero background. A finite $G$ gives $I(X)=0$ eventually. On even parity of $e_p$, after stabilization, all terms are integers. Infinite $G$ then produces a contribution at least one in infinitely many dyadic blocks, because infinitely many increments are positive. After stabilization, a single divisible pair at 2 with no other factors gives exactly one on every dyadic block. A sparse sum of length-one pairs can leave arbitrarily long gaps.
+\step{Simultaneous sampling at the odd endpoint}
+If all $e_p$ are odd, each power of $p$ contributes at least $1/(p+1)$ to (6). Fix any finite set of primes $S$. There exist arbitrarily large integers $t$ and positive integers $j_p$ with
+\[
+ |t\log 2-j_p\log p|<(\log 2)/4 \quad(p\in S).
+\]
+Partition the unit cube into equal small boxes and compare more multiples of $(\log 2/\log p)_{p\in S}$ modulo one than boxes. Let the mesh tend to zero. Bounded positive differences along a subsequence would give an exact common period, whose multiples also work. The selected powers lie in two adjacent dyadic blocks. One receives at least half the sum over $S$ of $1/(p+1)$. By divergence over primes,
+\[
+ G\text{ finite}\quad\Longleftrightarrow\quad
+ \limsup_{t\to\infty} I(2^t)<1,\qquad
+ \limsup_{t\to\infty} I(2^t)=\infty\ \text{on odd parity}.         \tag{7}
+\]
+Merely counting first powers here would lose the odd obstruction, since their reciprocal mass on one dyadic block tends to zero.
+
+In fact replace the summand by any nondecreasing $f_p(b_{p,j})\ge0$ with $f_p(0)=0$. Over all integer starts $X$, the infimum of the limsup for infinite abstract groups with the stated parity and pairing is
+\[
+             \min\{\inf_p f_p(2),\ \sum_p f_p(1)\}.
+\]
+For the odd lower bound use $X=\lfloor2^t/\sqrt2\rfloor$ in the approximation, which now places all selected powers in one block for large $t$. The even bound follows from positive increments at unbounded levels. The models $(\Q_p/\Z_p)^2$ and $\Q/\Z$ give sharpness, since each prime occurs at most once per block. This includes $f_p(b)=b/2$ with sharp constant one.
+\step{Fewer derivatives in the lower and upper tests}
+Use the analytic reading
+\[
+ A_X=\frac1X\sum_{X<n\le2X}\frac{t_n(v_n)}{n^{k_X+1}},\quad
+ v_n=v_0+1/\log n,\qquad v_0=\log(1+5\sqrt{N_E}/(2\pi)),
+\]
+from F56 Steps 8--9. Write $Z_X=B_X(G)$ for the number of elements of order at most $X$ and $\mathcal E_X$ for the rational difference in F56 (9), eventually $A_X-Z_X$. We may equally use $A_X-H_X$ in all the following limiting comparisons. If $G$ is infinite both differences tend to $-\infty$, since both counts exhaust $G$ and $A_X$ is bounded.
+
+Suppose $G$ finite of order $S$. Then $e_p=0$, so the parity matches. With $F(z)=(\sqrt{N_E}/(2\pi))^z\Gamma(1+z)L(E,1+z)=\sum c_j z^j$ and $\Lambda=\Omega C R/\tau^2$ as in F51,
+\[
+ u(v)=\Lambda^{-1}\sum_{i=0}^{\lfloor r/2\rfloor}
+       c_{r-2i}v^{2i}/(2i)!,\qquad
+ D=\max(0,\lfloor r/2\rfloor-1).
+\]
+This is F55 Step 2. The degree in $v^2$ is at most $D$. Indeed for $r\ge2$ analytic order zero or one is excluded by Gross--Zagier--Kolyvagin, so $c_0=c_1=0$. In particular $u$ is constant through rank three. Since $v_0>0$, the order at $v_0$ of a nonzero $u-S$ is at most $D$. Using (8) of F56 and averaging, the alternative is
+\[
+ \mathcal E_X=O_E(X^{-2})\ \text{on full BSD},\quad\text{or}\quad
+ \mathcal E_X\sim c(\log X)^{-j},\quad c\ne0,\ 0\le j\le D.      \tag{8}
+\]
+Indeed $u\equiv S$ forces the full conclusion by coefficient comparison and $S>0$. This refinement uses finiteness only after separating the infinite case.
+\step{A signed average with a fixed-modulus lower test}
+Define $d_X^*=\max(0,\lfloor k_X/2\rfloor-1)$. The Selmer count remains $D_X$. Set
+\[
+ J(Y)=\frac1{\log\log Y}\sum_{3\le X\le Y}
+              \frac{(\log X)^{d_X^*-1}}{X}\mathcal E_X .
+\]
+Then
+\[
+ \boxed{\quad\text{Full BSD for }E\quad\Longleftrightarrow\quad
+           \limsup J(Y)\ge0,\qquad\liminf J(Y)\le0.\quad}        \tag{9}
+\]
+The first inequality alone is equivalent to the lower inequality of F56 (9) on an unbounded sequence. The second corresponds to the upper inequality. In fact only finitely many weights differ from the true-rank choice. On failure with finite $G$, (8) gives limit $c$ if $j=D$, and equivalent $c(\log Y)^{D-j}/((D-j)\log\log Y)$ otherwise, by integral comparison. With infinite $G$ even the weight $1/(X\log X)$ gives limit $-\infty$ by bounding the tail above by any negative constant times the weight. On success the numerator is bounded. An abstract even polynomial with discrepancy $c(v^2-v_0^2)^D$ would evade detection by a smaller weight exponent with this same denominator.
+
+There is also a separate lower test for each fixed $m\ge1$:
+\[
+ \limsup_{X\to\infty}(\log X)^{d_X^*}
+       (A_X-D_m/m^{k_X})\ge0 .
+\]
+Requiring this for every $m$ is equivalent to the lower half of (9). Indeed it bounds every $s_m$ by $u(v_0)$, forcing finiteness by taking common multiples of orders in any finite subset. Only now take $m$ to be the exponent to exclude a negative leading term. Conversely $s_m\le S$ and (8) suffice. These equivalent conditions still require arithmetic estimates.
+\step{Consequences of separate external inputs}
+This step is conditional. Distinguish the statements reported in the December 19, 2026 OpenAI manuscripts on rank over $\Q$, finiteness of Tate--Shafarevich groups and critical-line zeros, and the October 7 low-corank manuscript. See \texttt{records/sources.md}. We have not verified those manuscripts or replayed their formalizations.
+
+Assume for the low-corank application that Selmer corank at most one at one prime implies full BSD over $\Q$ for that curve. First, a slope giving $l_{p,j}<2+\eta$, where $\eta\in\{0,1\}$ and the root number is $(-1)^\eta$, forces Selmer corank $\eta$ at $p$ by (1) and parity. A literal single-count version is $D_{p^j}<p^{j(2+\eta)}$, since $v_p(D_{p^j})/j$ is at least the last slope and tends to the corank. On the low-corank input this proves full BSD for that curve, including both directions of (9). Conversely when the corank is at most one, this finite test eventually succeeds at that prime regardless of the finite lengths there. If both rank and finiteness are granted generally, the test succeeds for every curve of rank zero or one.
+
+On the general rank and finiteness inputs, set $x_E=c_r/(\Lambda S)$. Then
+\[
+ \mathcal E_X=S(x_E-1)+O_E(X^{-2}),\qquad
+ A_X-H_X=S(x_E-1)+O_E(X^{-2}).                                   \tag{10}
+\]
+The same conclusion follows from those two statements for just this curve. The additional critical-line assertion would give $x_E>0$, since $L(E,s)$ is positive for large real $s$ by Euler products and has no real zeros for $s>1$ on that assertion. This determines neither side of $x_E=1$ in general.
+
+For the marked curve of F51, rank equality with its inherited $r=4$ already gives $u=0$ in F56 Step 18, hence the slope $-7/4$ of F56 (19) on its analytic inputs. Also F49 Step 17 gives $|c_4/\Lambda-1|<10^{-1894}/(24\cdot246)$. Thus the lower comparison, if true, forces $S=1$ by integrality. The upper one is automatic if $S>1$, but does not force $S=1$. If $S=1$ the exact constant is still required. The conclusions on this branch do not enter the independent argument below.
+\clearpage\head{III. A one-sided comparison across a quadratic twist}
+\step{A signed polynomial inequality}
+Fix the operation $E\mapsto E'=E^{(2)}$ of twisting by 2 on rational isomorphism classes, choosing a fixed model of each class. The only property used is that applying it twice recovers the class. For real $x,y$ set
+\[
+ Q(x,y)=1+x^4y^2-2y^3=(y^3-1)^2+(x^4-y^4)y^2.                 \tag{11}
+\]
+If $Q(x,y)\le e<1$, then $y^3\ge(1-e)/2>0$ and $x^4<2y$. If $Q(x,y),Q(y,x)\le0$, both numbers are positive. Order them so $x\ge y$. The two terms on the right of (11) then force $y=1$ and $x=y$. Conversely both vanish at $(1,1)$. A single ordered inequality allows $x=11/10,y=2$ or $x=1/2,y=1$. The quantifier over curves supplies the second order, possibly at different indices. We next give finite readings that cannot hide a smaller analytic order behind a rapidly growing denominator.
+\step{Limiting the size of the arithmetic denominator}
+For integer $n\ge2$ let $X_n$ be the largest integer $1\le X\le n$ with
+\[
+ U_X=\prod_{p\le X}D_{p^{J_p}}\le n,\qquad
+ S_n=U_{X_n}/L_{X_n}^{\rho_n},\qquad L_X=\mathrm{lcm}(1,\ldots,X).
+\]
+Here $U_X=L_X^r s_{L_X}$ by Kummer and primary decomposition, including $U_1=1$. Every fixed $X$ eventually qualifies, and $X_n$ is nondecreasing. By Step 6, $1\le S_n\le n$ and eventually $S_n=\#G[L_{X_n}]$. Thus $S_n$ stabilizes at $S$ for finite $G$, and tends to infinity otherwise. Only the prime-power counts in this display are needed, together with rational point data.
+
+Let $N(n)$ count points including the origin of multiplicative abscissa height at most $2^{n^2}$. With $V_j$ the volume of the Euclidean unit ball in dimension $j$ and $V_0=1$, form
+\[
+ \Lambda_n=\frac{\Omega C V_{\rho_n}^2(n^2\log 2)^{\rho_n}}{N(n)^2},
+ \qquad
+ P_n(t)=\sum_{m\le 2^{12n}}\frac{A_m}{m^2}
+               \sum_{j=0}^n\frac{((1-t)\log m)^j}{j!}.
+\]
+Use the Dirichlet coefficients of F56 (14), including bad primes. Let $x_E(n)$ be any rational reading within $1/n^2$ of
+$n^{3\rho_n} P_n(n^{-3})/(\Lambda_n S_n)$, for instance by refining enclosures. These definitions prescribe finite data, without claiming efficient computation of Selmer groups.
+
+Write $a=\ord_{s=1} L(E,s)$ and $\delta=r-a$. Modularity gives finite order of vanishing and $c_a\ne0$ is the real leading coefficient of both the completed and uncompleted expansions. F56 Step 2 with radius $n$ gives $\Lambda_n=\Lambda(1+O_E(1/n))$. F56 (14) applies since $|1-n^{-3}|\le1$. Its exponential error absorbs every fixed power of $n$. Taylor expansion now gives
+\[
+ x_E(n)=\frac{c_a n^{3\delta}}{\Lambda S_n}(1+O_E(1/n))
+                                   +O(1/n^2).                    \tag{12}
+\]
+In particular $\delta>0$ forces $|x_E(n)|\gg_E n^{3\delta-1}$ even for infinite $G$. For $\delta\le0$ the limit exists. It is zero unless $\delta=0$ and $G$ is finite, when it is $c_r/(\Lambda S)$. On full BSD the reading is $1+O_E(1/n)$.
+\step{Uniform equivalence without external rank or finiteness inputs}
+With $x=x_E(n)$ and $y=x_{E'}(n)$, full BSD for every elliptic curve over $\Q$ is equivalent to
+\[
+ \boxed{\quad\text{for each } E,\quad Q(x,y)\le1/\lfloor\sqrt n\rfloor
+                      \quad\text{for arbitrarily large }n.\quad}   \tag{13}
+\]
+Indeed, success gives $Q(x,y)=O_E(1/n)$. Conversely take either pair and suppose the larger of its two discrepancies $\delta$ is positive. Orient the pair with this integer $d\ge1$ first. At all large indices $x^4\gg_E n^{12d-4}$ and $|y|\ll_E n^{3d}$. This contradicts $x^4<2y$ along the asserted sequence. Both limits now exist. Apply continuity separately in the two orders and use Step 11. Both limits must be one, excluding the zero alternatives and proving the entire formula by (12). The argument includes a fixed point of the involution. The quantification is universal with no uniform rate. It gives no estimate proving (13).
+\step{A fixed threshold for signed averages}
+Let $m_n=2\lfloor\sqrt n\rfloor+1$ and $q_E(n)=Q(x^{m_n},y^{m_n})$. A second equivalent condition is
+\[
+ \boxed{\quad\text{for each } E,\qquad
+        \liminf_{N\to\infty}\frac{1}{N-1}\sum_{n=2}^N q_E(n)<1.\quad}       \tag{14}
+\]
+On success the powers tend to one since $m_n=o(n)$, so the average tends to zero. Conversely each curve has arbitrarily large indices with $q_E(n)\le e$ for some fixed $0<e<1$ depending on that curve, by the definition of liminf and a tail comparison. At these indices
+\[
+ y\ge ((1-e)/2)^{1/(3m_n)},\qquad x^4<2^{1/m_n} y.
+\]
+Here oddness preserves the sign. The same maximal-discrepancy argument excludes divergent readings. The two orders now give limiting numbers $u,v\ge1$ with $u^4\le v$ and $v^4\le u$. Hence $u=v=1$. In fact arbitrarily late individual hits with any fixed slack in $(0,1)$ suffice in each order. Weakening strictness in (14) admits the abstract zero pair. Even powers admit the pair $(-1,-1)$. No density of simultaneous hits has been assumed.
+\step{Quantitative precision at a common index}
+Suppose both residuals of Step 11 are at most $\varepsilon$, where $0\le\varepsilon\le1/2$. At this common index,
+\[
+ \max(|x-1|,|y-1|)\le1-(1-\sqrt{\varepsilon})^{1/3},\qquad
+ |x-y|\le4^{2/3}\varepsilon.                                           \tag{15}
+\]
+Order $x\ge y$ by symmetry, so $y^3\ge1/4$ and $x^4<2y$. Equation (11) gives $(y^3-1)^2\le Q(x,y)$ and $4y^5(x-y)\le Q(x,y)$. On $[y,x]$ the derivative of $Q(x,t)$ is $2t(x^4-3t)<0$, hence $(x^3-1)^2\le Q(x,y)$ too. Use concavity of the cube root for the first bound and $4y^5\ge 4^{-2/3}$ for the second. Equality in the first is attained at $x=y=(1-\sqrt{\varepsilon})^{1/3}$. This is a bound on readings only. It supplies neither the required indices nor a certified cutoff for exact equality.
+\clearpage\head{IV. A fixed multiplier for a divisibility test}
+\step{An integer comparison with no prior rank equality}
+Here is a different route for one curve. Use $\rho_n,\Lambda_n,P_n$ from Step 12. Write $L(E,1+t)=\sum b_j t^j$. For the proof define
+\[
+ W(n)=\Lambda^{-1}\sum_{j=0}^r b_j n^{r+1-j},\quad
+ V(n)=n(W(n+1)-W(n)),\qquad d=r+1 .
+\]
+In particular $V(0)=0$, $\deg V\le d$. We can read $V$ up to $o(1)$ without supplying any Taylor coefficient. Use
+\[
+ Z_n=\frac{n^{1+\rho_n}P_n(1/n)}{\Lambda_{n^{\rho_n+4}}},\qquad
+ k_n=\operatorname{nint}\bigl(\text{a rational within }1/8
+                       \text{ of }n(Z_{n+1}-Z_n)\bigr).
+\]
+Take any tie rule. For large $n$ the height error in $Z_n$ is $O_E(n^{-3})$. Taylor expansion through $r+2$ and F56 (14) give
+$Z_n=W(n)+b_{r+1}/\Lambda+b_{r+2}/(n\Lambda)+O_E(n^{-2})$.
+Hence $|k_n-V(n)|<1$ eventually. This precision need only be absolute.
+
+Put $s=s_{n!}$ at index $n$. Fix an integer
+$M>\max(2^{d+1},\,d+\max_{0\le i\le d}|V(i)|)$.
+Any coarse upper bounds suffice, independently of $G$. Then
+\[
+ \boxed{\quad\text{Full BSD for }E\quad\Longleftrightarrow\quad
+       k_n\equiv n s_{n!}\pmod{M s_{n!}}\quad
+                     \text{for all large }n.\quad}               \tag{16}
+\]
+The multiplier is fixed but the modulus may grow. One may use $D_{n!}/(n!)^{\rho_n}$ in place of $s_{n!}$ since they agree eventually. Equivalently require the eventual congruence for arbitrarily large integers $M$, allowing the onset to depend on $M$. Indeed full BSD gives $V(n)=nS$ and eventual correct rounding. Conversely $s_{n!}$ divides every later count. If these counts are unbounded, the forward difference $\Delta^{d+1}k_n$ is divisible by $s_{n!}$, but has absolute value below $2^{d+1}$ since the polynomial is annihilated. Thus it vanishes eventually. If bounded, then $G$ is finite by exhaustion and $s_{n!}=S$ eventually. Now $\Delta^{d+1}k_n$ is divisible by $MS$ since $d\ge1$, so it again vanishes eventually.
+
+In either case $k_n$ agrees on a tail with a polynomial of degree at most $d$ by finite differences. Bounded error forces that polynomial to equal $V+e$ for a constant $|e|<1$. In the unbounded case, fix any large $N$. Its tail values belong to $s_{N!}\Z$, so all earlier integer values do too by backward differences with unit constant coefficient. Varying $N$ forces the polynomial to vanish. This contradicts (16) at $n\equiv1\bmod M$. In the finite case apply the same backward argument to $V(n)+e-nS$ modulo $MS$. At zero this forces $e=0$. For $1\le i\le d$, $|V(i)-iS|<MS$ by the choice of $M$. These $d+1$ zeros force $V(n)=nS$ identically, then $W(n)=nS$ since $W(0)=0$. Thus all $b_j$ below rank vanish and $b_r=\Lambda S>0$. We have no independent proof of this congruence. The additional factor $n$ in the readings fixes the otherwise undetermined constant rounding error.
+\clearpage\head{V. Two sign changes for the marked curve}
+\step{An integer certificate for the modular kernel}
+Return to $E:y^2=x^3-7585x$, $N=32\cdot7585^2$, $A=\sqrt N/(2\pi)$, $6828<A<6829$. Use the inherited modular form and even sign. With $a_n$ its classical coefficients, put
+\[
+ g(y)=\sum_{n\ge1}a_n e^{-ny},\quad f(t)=e^t g(e^t/A)/A,\quad
+ F(z)=2\int_0^\infty f(t)\cosh(zt)\,dt .
+\]
+The last equality is the split Mellin integral. On $[1/A,\infty)$ the signs of $g$ are $+,-,+$ with exactly two simple zeros, one in $(13/8192,14/8192)$ and one in $(14/64,15/64)$. We give the proof including its computational component in \texttt{checks/kernel.py}.
+
+At bad primes the local factors are one. At good primes $p\equiv3\bmod4$ pair opposite abscissae. At $p\equiv1\bmod4$ first compute the trace for $y^2=x^3-x$. Grouping by $x^2$ gives $-2\Re J(\chi,\chi^2)$ for a quartic character, by summing the two square roots with their quadratic character weights. This Gaussian Jacobi sum has norm $p$ by the Gauss sum identity. Full two-torsion and the half $(i,1-i)$ of $(0,0)$ give group order divisible by eight. Thus the trace is twice the signed odd coordinate selected by $a_p^{\rm base}\equiv p+1\bmod 8$. Extracting the term of degree $p-1$ in $(x^3-7585x)^{(p-1)/2}$ multiplies that trace modulo $p$ by $7585^{(p-1)/4}$. Hasse selects the balanced residue for $p\ge17$, and direct counting gives $-4$ at 13. The Euler recurrence gives the other coefficients. We have $|a_n|\le n$ by multiplicativity, since the trace at 3 vanishes and $j+1\le p^{j/2}$ for $p\ge5$.
+
+For $y\ge1/2$ use $a_1=1$, $a_2=\cdots=a_8=0$ and $\sum_{n\ge9}n e^{-(n-1)/2}<1$. Otherwise cover $[2^{-13},1/2]$ by $y=h(1+r)$,
+\[
+ h=m/2^{k+4},\quad m=17+2j,\quad |r|\le1/m,\quad
+ k=13,\ldots,2,\quad 0\le j<8 .
+\]
+Approximate $h g(y)$ by
+\[
+ \sum_{\ell=0}^{10}\frac{h(-hr)^\ell}{\ell!}
+       \sum_{1\le n\le80/h}a_n n^\ell E_n/P,\quad
+ P=2^{200},\quad E_0=P,\quad E_n=\lfloor E_{n-1}q/P\rfloor ,
+\]
+where $q$ is the floor of $P$ times the degree-50 Taylor sum for $e^{-h}$. The following bounds apply also to the derivative in $r$.
+
+For $t=nh>80$, use $e^{-16t/17}\le e^{-70}e^{-t/17}$. Comparing a term to the integral over $[n,n+1]$ costs at most a factor $e$. The omitted tail costs at most
+$e h^{-1}e^{-70}(17^2+2\cdot17^3)<10^{-19}$.
+The same comparison bounds each exact truncated Taylor coefficient by $e(\ell+1)/h$ in absolute value. The series remainder costs at most
+$3\cdot8192\sum_{\ell\ge11}\ell(\ell+1)17^{1-\ell}<2\cdot10^{-6}$.
+The initial error in $q$ is less than one unit since the even sum overestimates by at most $P/(2^{51}51!)<1$ after scaling. Induction gives error below $2n$ units in $E_n$. Since $n<2^{20}$, $nh\le80$, summing absolute exponential terms costs at most $2\cdot2^{60}(1+80)e^{80/17}/P<10^{-25}$ for this last error.
+
+The checker subtracts from the absolute constant coefficient the sum of absolute nonconstant terms at radius $1/m$, requiring a margin greater than $10^{-5}$ for the polynomial or its derivative. In increasing order it finds 29 positive cells, one decreasing, 56 negative, one increasing and nine positive. The neighboring cells certify the endpoint signs on both exceptional cells. This proves the two crossings without a hypothesis about the zeros of $L$.
+\step{Positive moment matrices and two strict analytic inequalities}
+Write $a<b$ for the squares of the two positive $t$ values at the crossings of $f$. The intervals give $4<a<9$, $49<b<64$. Let $\mu$ be the image of $f(t)\,dt$ on $t\ge0$ under $v=t^2$. Put
+\[
+ M_k=\int v^k\,d\mu=(2k)!\,c_{2k}/2,\qquad
+ d\nu=(v-a)(v-b)\,d\mu,\qquad
+ N_k=M_{k+2}-(a+b)M_{k+1}+abM_k .
+\]
+Then $\nu$ is positive with positive density on open intervals away from the crossings and zero endpoint. Every matrix $(N_{i+j+l})_{0\le i,j\le m}$ for integers $l,m\ge0$ is positive definite. Indeed its quadratic form integrates $v^l$ times a polynomial square, strictly positive for any nonzero polynomial. In particular $N_kN_{k+2}>N_{k+1}^2$.
+
+Let $H_j$ be the sum of all monomials of degree $j$ in the displayed variables. Use $M_0=0$ from F49 Step 17. For $k\ge2$, subtract the linear interpolant to $v^k$ at $a,b$ to obtain
+\[
+ \begin{aligned}
+ M_k&=H_{k-1}(a,b)c_2+\int H_{k-2}(v,a,b)\,d\nu\\
+    &\ge H_{k-2}(a,b)\bigl(12c_4-(a+b)\max(c_2,0)\bigr).
+ \end{aligned}                                                    \tag{17}
+\]
+Indeed the divided difference is $H_{k-2}(v,a,b)$ by geometric sums, the mass is $12c_4-(a+b)c_2$, and $H_{k-1}(a,b)\le(a+b)H_{k-2}(a,b)$. F49's enclosures give a lower bound $12\cdot244$ for the parenthesis. Hence $c_{2k}>0$ for $k\ge2$, $c_6>430$ and $c_8>345$, using $a+b>53$ and $b^2>49^2$.
+
+In particular put $D(s)=(F(\sqrt s)/s)'$ for $s>0$. Termwise differentiation gives
+\[
+ D(s)>c_4+860s,\qquad D(s)-sD'(s)<c_4-1035s^2.
+\]
+On F49's inputs the first expression exceeds $\Lambda$ for $s\ge10^{-1898}$ and the second lies below $\Lambda$ for $s\ge10^{-949}$. The quadratic coefficient cancels exactly. The two comparisons with $\Lambda$ continuing down to arbitrarily small positive arguments would imply $c_4=\Lambda$ by continuity. Their proved ranges have positive lower endpoints. In particular the new sign calculation does not prove that equality or $c_2=0$.
+\clearpage\head{VI. Arithmetic at and below the next prime}
+\step{One local dimension and a principal relation at 5233}
+Use the split CM notation of F53B and F55, with $p=5233$, $K=\Q(i)$ and $i\mapsto2253\bmod p$ at $\mathfrak p$. For $P_1=(-41,492)$ and $T=(0,0)$, exact affine arithmetic gives
+\[
+ [328]P_1=(0,2528p)\pmod{p^2}.
+\]
+Thus $[328]P_1-T$ is in the first formal subgroup and outside the second. The reduction group has even order below $2p$ by Hasse, so its order is prime to $p$. If this difference were a $p$-multiple, it would be a $p$-multiple inside the first subgroup and hence in the second. Since $[p]T=T$, $P_1$ has nonzero image modulo $p$ locally. This quotient has dimension one by the formal logarithm. The conjugate CM factor acts by a unit on the tangent space here. Under the strict localization convention on the four-dimensional point space the kernel therefore has dimension $h=3$.
+
+There is also an explicit relation in the projected ideal presentation of $D=K(E[\mathfrak p])$. At $q=188473$ with $i\mapsto92055$ we find
+\[
+ P_0=(29069,161306),\quad [p-1]P_0=-P_0,\quad [2253]P_0=[i]P_0 .
+\]
+Thus Frobenius fixes the marked line pointwise and the chosen prime splits completely. Choose a generator $P$ reducing to $P_0$ at $w$. Then $y(P)/x(P)-25$ has valuation one at $w$ and zero at the other places in its orbit. Indeed $x^2-625x-7585=0$ has a simple root at the given abscissa. Its lift on the line modulo $q^2$ is $(25220543564,26638369707)$, whose multiple by $p-1$ has first coordinate $23288506841$, so cannot be its negative. The other intersection besides $P_0,T$ reduces to $T-P_0$, outside the odd subgroup. Distinct marked generators reduce distinctly.
+
+See \texttt{records/H-first.md}, sections 2.1--2.4, for the finite verifier and the height and discriminant bounds putting the relation inside the Minkowski presentation. Only the identity term of this orbit contributes, since all other valuations vanish. This eliminates one column. To force $d=\dim A/pA\le4$ for the projected class module on $m$ columns requires relation rank at least $m-4$. Even exact total length five would allow Smith lengths $(3,1,1)$ and $(1,1,1,1,1)$ with the same three marks and even excess. This calculation does not exclude $d=5$ or prove the requisite transfer.
+\step{Twelve additional primes}
+Use the next twelve consecutive primes after 5107. For the least prime $q\equiv1\bmod p$, $m_j$ denotes the sum of rounded vector entries weighted by $\binom nj$ at index $n$, reduced modulo $p$. The four point and six pair evaluations determine the separate matrix $H_q$ by half-polarization. See \texttt{records/finite57.md}. In each case
+\[
+ m_0=m_1=m_2=m_3=0,\qquad m_4=4(a_q-2)\det H_q\ne0\pmod p .
+\]
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr@{\quad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+5113&51131&0&3727&4008&5179&20717&218&4488&3314\\
+5119&20477&-68&4308&204&5189&41513&104&4467&3483\\
+5147&41177&202&2551&1721&5197&20789&-284&1741&3819\\
+5153&61837&-228&2536&2865&5209&93763&0&3135&4166\\
+5167&186013&-714&1283&2823&5227&397253&916&1550&5053\\
+5171&10343&0&441&1884&5231&10463&0&1190&1159\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The worst rational allowance was below $0.000046583$ grid units, against a fixed ceiling $0.000060$. Every row was retained. Lean checks the supplied reduced vectors and the determinant congruences. Identification with modular symbols uses the inherited Gaussian, period and grid hypotheses. The transfer in F31 Steps 1--5, equation (1), uses the nonzero fourth residue. Determinant agreement is a separate test.
+
+\textbf{Conditional consequence.} With those inputs and the previous exclusions, the interval contains 524 consecutive primes from 1021 to 5231. Thus $G=\Sha(E/\Q)$ satisfies $G[p]=0$ for $p<5233$, including the earlier small primes. If $G$ is finite and nontrivial, pairing gives $\#G\ge5233^2=27\,384\,289$. Returning to F53 notation $S_n=\#G[n]$, we have $S_{j!}=1$ through $5232$, so F53 Step 6 gives
+\[
+ \boxed{\quad R_j(j!)-1/j\le Y_{2^j}\qquad(50\le j\le5232).\quad}
+\]
+No vanishing of $c_2$ is needed for this finite range.
+
+\textbf{Outstanding estimates.} Prove (14) for every curve, or the divisibility in (16) independently of the leading value formula. On the marked route one still needs control at 5233 and larger primes, the transfer hypotheses, and the exact endpoint signs of Step 18 as well as quadratic vanishing. F54's next adjacent start 12 needs $J_{13}=8192$. The interval does not reach it. Full BSD remains unproved here.
+\clearpage
+\fancyhead[L]{\small\color{sea}APPENDIX\quad / \quad F56 AS RECORDED}
+\setcounter{itemno}{0}
+\input{history/argument56.inc}
+\end{document}
