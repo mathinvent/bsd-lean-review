@@ -1,0 +1,341 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F50}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F54}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 25 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F54. Selmer levels and the central coefficient},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom\pdfbookmark[0]{F54. A uniform construction}{fiftyfour}
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH NOTES \quad / \quad 25 DECEMBER 2026}\par
+{\LARGE\bfseries Selmer levels and the central coefficient\par}
+\smallskip
+We construct finite Selmer presentations for every rational elliptic curve and every level using bounded algebraic integers. We then isolate a signed comparison with the central Taylor coefficient. Full BSD for an individual curve is equivalent to passing both tests in Step 9 at arbitrarily large indices. For the marked curve we establish eight adjacent pairs under the inherited inputs. Unbounded recurrence remains open. The F53B paper and earlier source appendices follow the new work.
+\smallskip
+\head{I. A common finite construction for all curves}
+\step{Specify the group and the height budget}
+Let $E/\Q$ be any elliptic curve, $m\ge2$, $V=E[m]$, and $S_0$ the rational primes dividing $2mN_E$. Put
+\[
+ D=\Q(i,E[m]),\quad n=[D:\Q]=2g,\quad \mathcal D=|\operatorname{disc}D|,\quad a=3.14 ,
+\]
+\[
+ M=(2/a)^g\sqrt{\mathcal D},\quad
+ T=(4/a)^g(n!/n^n)\sqrt{\mathcal D}.
+\]
+Adding $i$ keeps the geometry totally imaginary even for $m=2$. The Weil pairing supplies $\mu_m\subset D$. Let $S$ contain exactly the prime ideals of norm $\le M$ and all primes above $S_0$. Write $P$ for the largest norm above $S_0$ and $U=\mathcal O_{D,S}^\times$. Treat infinity separately. We will realize the $m$-Selmer group using the nonzero integral elements $x\in U$ with
+\[
+ \boxed{\quad H_\infty(x)^n\le L:=M\max\{M,T^2,P\}.\quad}
+\]
+Here $H_\infty$ is the largest complex absolute value. This is a finite set, of size at most $(1+2L^{1/n})^n$ by disjoint open polydiscs of radius $1/2$. No guess of a class number, rank, system of units or support of $\Sha$ enters the definition.
+
+The two convex bodies of F53B Step 11 give $1\le T\le M$ and a representative of norm at most $T$ in every ideal class. Hence $\mathcal O_{D,S}$ has trivial class group. Including only primes above $S_0$ without this last property may leave an obstruction measured precisely by $\mathrm{Cl}_*[m]$ in Step 3.
+\step{Generate the full group before taking roots}
+The displayed elements generate $U$. Shrinking the support requires checking the intermediate ideals. Write $S_X$ for prime ideals of norm at most $X$. For nonzero $u,v$ in a fractional ideal $I$ with $|Nu|,|Nv|\le M NI$, F53B Step 12 generates $v/u$ by integral $S_M$-units with house to the $n$th power at most $M^2$. Indeed a segment joins their normalized logarithmic shapes, and finitely many closed occurrence sets of admissible lattice points cover the segment. For an overlapping pair an element of $I^{-1}$ at opposite shape clears both ideals. Its two products are supported on $S_M$, with a common multiplier which cancels. In particular this covers ordinary units using $I=\mathcal O_D$.
+
+For each $\mathfrak q\in S\setminus S_T$ choose $\beta$ with $(\beta)=\mathfrak q A$, $NA\le T$. Compare $\beta$ in $\mathfrak q$ to a zero-shape polydisc choice $b$ there. Then $H_\infty(b)^n\le M N\mathfrak q\le L$ and $(b)=\mathfrak q C$ with $NC\le M$. The preceding path generates $\beta/b$. Removing signed powers of these $\beta$ leaves an $S_T$-unit.
+
+Represent each successive class of its signed prime word by an integral ideal of norm at most $T$, choosing the unit ideal at both ends. Orient an edge as $[I']=[I\mathfrak q]$. A polydisc choice $x\in I\mathfrak q$ gives $(x)=I\mathfrak q C$, $NC\le M$ and $H_\infty(x)^n\le MT^2$. Choose $w$ with $(w)=I'C$ and compare it in $C$ to a polydisc choice of house to the $n$th power at most $M^2$. Thus $x/w$ is generated. Multiplying these quotients or their reciprocals cancels every intermediate representative. The remaining ordinary unit was covered above.
+\step{Discard auxiliary ramification exactly}
+Let $S_*$ be the primes of $D$ over $S_0$, and $\mathrm{Cl}_*$ the ideal class group with these primes inverted. In $D^\times/D^{\times m}$ form
+\[
+ B_*=\{[z]:v_{\mathfrak q}(z)\equiv0\bmod m\ \ (\mathfrak q\notin S_*)\}.
+\]
+It suffices to take the products of Step 1 elements with exponents $0,\ldots,m-1$ and impose valuation congruences only at $S\setminus S_*$. Indeed the divisor outside $S$ is an $m$-fold multiple and its quotient by $m$ is principal there. Remove the corresponding $m$th power. Conversely all such products lie in $B_*$. This operation is on products, since imposing the filter on individual generators may lose cancellations.
+
+There is an exact sequence
+\[
+ 1\longrightarrow U_*/U_*^m\longrightarrow B_*
+       \longrightarrow \mathrm{Cl}_*[m]\longrightarrow 1,\qquad
+ U_*=\mathcal O_{D,S_*}^\times .
+\]
+Map to the class of the divided divisor off $S_*$. A principal divided divisor is removed by an $m$th power and conversely a class killed by $m$ gives a principal multiple there. Any root in $D$ of a unit off $S_*$ is again such a unit. As $D$ contains $\mu_m$, Dirichlet's unit theorem and Kummer theory give, for $L_m=D(\sqrt[m]{B_*})$,
+\[
+ [L_m:D]=m^{g+|S_*|}\#\mathrm{Cl}_*[m].
+\]
+The stable subgroup makes $L_m/\Q$ Galois. It is independent of the extra small primes. The displayed order is a consequence and need not be known in advance.
+\step{Capture every Selmer class}
+Write $\Gamma=\mathrm{Gal}(L_m/\Q)$ and $\Gamma_v$ for a decomposition subgroup. We claim that inflation identifies $\Sel_m(E)$ with the subgroup of $H^1(\Gamma,V)$ satisfying the local Kummer tests at $S_0$ and at infinity.
+
+Outside $S_0$ the curve has good reduction and $m$ is invertible. The local Kummer image equals the unramified subgroup. Indeed the formal kernel is uniquely $m$-divisible, reduction identifies the quotient by $m$ with the finite residue group modulo $m$, and preimages lift over unramified extensions by smoothness and the finite etale multiplication map. The unramified cohomology has size $|V/(\mathrm{Fr}-1)V|=|V^{\mathrm{Fr}}|$, the same size. Both the torsion field and $D$ are unramified there. A local $m$th root extension over $D$ is unramified there precisely when the valuation is a multiple of $m$, by the value group and lifting roots of residue units. Thus $L_m$ is unramified there as well.
+
+A Selmer cocycle restricted to the absolute Galois group of $D$ is a homomorphism. Choosing a basis identifies $V$ over $D$ with two copies of $\mu_m$. The two Kummer coordinates are unramified away from $S_*$, hence belong to $B_*$. The cocycle vanishes on the absolute Galois group of $L_m$ and factors through $\Gamma$. A coboundary on the absolute group between two such cocycles descends, since its defining point lies in $V$. Conversely every cocycle on $\Gamma$ is unramified off $S_0$. The claimed identification follows. This avoids assuming that restriction to the torsion field is injective or that taking invariants is exact.
+\step{Count lifts without a torsion correction}
+Let $Z_m$ be the set of maps $b:\Gamma\to V$ with
+\[
+ b(uv)=b(u)+u b(v),\qquad
+ [b|_{\Gamma_v}]\text{ inflating into }\operatorname{im}\partial_v
+ \quad(v\in S_0\cup\{\infty\}).
+\]
+Here $\partial_v:E(\Q_v)/mE(\Q_v)\to H^1(\Q_v,V)$ is the connecting map. Each local test is finite. Take representatives of the finite quotient, adjoin their division points to the local field already used, and pass to a finite Galois closure. Compare the inflated cocycle to the resulting Kummer cocycles modulo coboundaries on this common finite group. This suffices by injectivity of inflation when the kernel fixes $V$. At finite places the quotient can be represented using a sufficiently deep formal logarithm subgroup $U_v$ with $m U_v$ open, enumerating modulo $m U_v$ before quotienting. At the real place the identity component is divisible and only the component group remains.
+
+Put $G=\Sha(E/\Q)$ and $r=\operatorname{rank} E(\Q)$. The coboundaries have order $m^2/\#E(\Q)[m]$. By Kummer exactness,
+\[
+ \boxed{\quad \#Z_m=m^2 D_m=m^{r+2}\#G[m],\qquad
+ D_m=\#\Sel_m(E)/\#E(\Q)[m].\quad}
+\]
+This cancels the rational torsion before any analytic comparison. If a local test is encoded by additional witnesses they must be projected out, since this formula counts maps $b$ only. For homogeneous equations $A b+B w=0$ divide the number of pairs by $\#\ker B$, since the nonempty witness fibres are cosets of this kernel. In particular $\#Z_m$ and $D_m$ require no rank input. Recovering $\#G[m]$ by division also needs $r$. The count uses a finite linear problem over $\Z/m\Z$ with no semisimplicity hypothesis. It may be exceptionally large.
+
+The formula gives an all-curve input for F51 Step 4. It does not bound $\#G[m]$ uniformly in $m$. Even a correct eventual bound would still leave the exact central coefficient to be compared with its arithmetic normalization.
+\clearpage\head{II. A sparse comparison for every elliptic curve}
+\step{An observable with no rank supplied}
+Write $\tau=\#E(\Q)_{\rm tors}$, $\Omega$ for the full real period of a minimal differential, $C$ for the finite Tamagawa product and $R$ for the regulator with the full abscissa height convention of F51. Put $\Lambda=\Omega CR/\tau^2$, $A=\sqrt{N_E}/(2\pi)$ and
+\[
+ F(z)=A^z\Gamma(1+z)L(E,1+z)=\sum_{s\ge0}c_s z^s,\qquad a_E=\ord_0 F.
+\]
+For $i\ge1$ let $J_i=2^i$, $m_i=J_i!$, $X_i=\log m_i$, $S_i=\#G[m_i]$. In this section $S_i$ is indexed by the scale $i$, not by the torsion order. Define
+\[
+ B_i^*=\frac{m_i^2}{\Omega C\#Z_{m_i}}
+ \sum_{\pi H(U,V)\le 2m_i X_i}
+ \sum_{k=1}^{m_i^2}\frac{a_k}{k}
+   \exp\left(-\frac{k}{A m_i}\exp(\pi H(U,V)/m_i)\right).
+\]
+Here $U,V$ run over rational points, $H$ is the logarithm of the product of their naive abscissa heights, and $a_k$ are the Dirichlet coefficients. Bounded naive height permits finite enumeration. As in F51 Step 4, one may instead fix an integer upper cutoff for the height product within a factor two above the prescribed one, before requesting the approximation. The expansion is unchanged. By Steps 1--5 and the height integral in F51,
+\[
+ S_i B_i^*=\Lambda^{-1}\sum_{s=0}^r c_s X_i^{r-s}/(r-s)!
+                    +O_E(m_i^{-1/2}(1+X_i)^r).
+\]
+No assumption about the order of vanishing or finiteness enters this expansion. In particular we can use any computed $b_i$ satisfying $|b_i-B_i^*|\le i^{-3}$. The error is imposed \emph{after} normalization. We never multiply the numerical error by an uncontrolled kernel order.
+\step{A jump large enough to prevent a quick return}
+Fix $0<u<v$. Call $i$ a hit if $u\le b_i\le v$. Suppose $a_E<r$ and put $d=r-a_E>0$. We may suppose $c_{a_E}>0$, since otherwise there are no late hits. Then
+\[
+ S_i B_i^*=\kappa X_i^d(1+O_E(X_i^{-1})),\quad
+ \kappa=c_{a_E}/(\Lambda d!)>0,\quad X_i\sim i2^i\log 2 .
+\]
+In particular $S_i\asymp_{E,u,v}(i2^i)^d$ at large hits.
+
+Let $j>i$ and suppose $S_j>S_i$. There is a prime $p$ at which the kernel grows. Necessarily $G$ has an element of order $p^{1+v_p(m_i)}$, by taking multiples. Thus $p^{v_p(m_i)}\le S_i$ and $p\mid S_j/S_i$. For every large hit $i$,
+\[
+                       p>2^i/(2d+3).
+\]
+Indeed if $p\le 2^{i/2}$ then $\log S_i\ge(2^{i/2}-1)\log 2$. For $2^{i/2}<p\le2^i/(2d+3)$, the valuation is at least $2d+3$, so $\log S_i\ge(d+3/2)i\log 2$. Both contradict the hit bound. This treats an increase in an old primary exponent as well as arrival of a new prime. No uniform bound on the exponents was assumed.
+\step{Packing the exceptional indices}
+At two large hits $i<j$ either $S_j=S_i$, in which case $j-i=O_{E,u,v}(1)$, or
+\[
+ j\ge(1+1/d)i-O_{E,u,v}(1).
+\]
+In the first case $X_j/X_i$ is bounded while $X_j/X_i\ge 2^{j-i}$, by grouping factorials in blocks. In the second, when $j\le 2i$, Step 7 gives $2^i\ll S_j/S_i\ll 2^{d(j-i)}$. Larger $j$ already suffice. If all sufficiently large kernel quotients are squares then the second lower bound improves to $(1+2/d)i-O(1)$ by using $p^2$ and separating $j>3i$.
+
+Group the hits by equal $S_i$. These groups are consecutive among the hits by divisibility. Each has bounded size. The first indices grow at least geometrically after a fixed start. Therefore under the strict order discrepancy,
+\[
+                   \#\{i\le I:u\le b_i\le v\}=O_{E,u,v}(\log(2I)).
+\]
+If $a_E>r$ the expansion is zero up to a vanishing error, and if $a_E=r$ but $G$ is infinite then $S_i$ tends to infinity because the kernels are nested and exhaustive. In either case there are only finitely many hits. Thus any fixed positive window visited with the hit count divided by $\log(2I)$ unbounded already forces rank equality, finite $G$ and positive $c_r$.
+\step{Two adjacent tests with constant tolerance}
+For each $i$ form the positive part $x_i=\max(b_i,0)$. Consider
+\[
+    \frac12\ \le\ x_i^i\ \le\ 2,\qquad
+    \frac12\ \le\ x_{i+1}^{i+1}\ \le\ 2 .                 \tag{1}
+\]
+Then full BSD for $E$ is equivalent to (1) at arbitrarily large $i$. In fact each passing index has $b_i=1+O(1/i)$. The two hits cannot have different kernel orders when $d>0$ by Step 8. At the same order their ratio tends to $2^d$ by Step 7 and $X_{i+1}/X_i\to2$. This contradicts a ratio tending to one. The remaining cases of Step 8 give $a_E=r$, $G$ finite and hence $b_i\to c_r/(\Lambda\#G)$, which must equal one. Conversely BSD gives $b_i=1+O_E(i^{-3})$ once the group is exhausted. Then $x_i^i\to1$ and both tests hold eventually.
+
+The test can use rational $b_i$ with the stated error. An isolated success does not compare the two polynomial scales. More generally replace $i+1$ by $j>i$ with $j/i\to1$. On an equal-order pair $b_j/b_i=(X_j/X_i)^d(1+o(1))\ge2^d(1-o(1))$ in the positive degree case, even for increasing gaps. No global rank bound is needed. This differs from comparing two real values against a \emph{shared} kernel. Here the two levels use their own finite cochain systems.
+\step{Sharpness even with paired elementary groups}
+Here is a torsion model with zero approximation error, polynomial $X^2$ and infinitely many primes in its support. It passes the \emph{first} test of (1) at every sufficiently late $i$ in a sequence $i_0,2i_0,4i_0,\ldots$. This attains the logarithmic order of Step 8 and shows why the spacing in Step 9 matters.
+
+Start with a paired elementary 2-group of order $T^2$ where $T$ is the largest power of two below or equal to $X_{i_0}$. Take $i_0$ sufficiently large. At a stage $i$ with current group order $T^2$ and $\tfrac12 X_i\le T\le1.1 X_i$, let $y=X_{2i}/T$. Choose a prime
+\[
+              y<p\le y(1+(\log y)^{-2}).
+\]
+The classical prime number theorem with error $O(x\exp(-c\sqrt{\log x}))$ in the prime counting function gives such a prime, since the integral main term on the interval is of order $y/(\log y)^3$. As $X_{2i}/X_i\sim2\cdot 2^i$, we have $2^i<p<2^{2i}$ for large $i$. Add $(\Z/p\Z)^2$ and replace $T$ by $pT$. This does not change any earlier selected kernel and the new square root is $X_{2i}(1+O(i^{-2}))$. The invariant is restored.
+
+In the direct sum every fixed kernel is finite and future choices do not affect the selected levels. At $j=2i$ the ratio $X_j^2/S_j$ is $1+O(j^{-2})$, so its $j$th power tends to one. This example has perfect alternating pairings on its primary groups. It is not asserted to arise from a curve. Neither the jump argument nor an isolated sequence of normalized approximations yields the required adjacent successes.
+\step{A convergent series on every failing curve}
+Without any external rank or finiteness theorem set
+\[
+ z_i=(1-i|b_i-1|)_+,\qquad Z(I)=\sum_{i=1}^I z_i .
+\]
+If full BSD holds, $1-z_i=O_E(i^{-2})$ eventually by Step 9, so $Z(I)=I-O_E(1)$. In every other case $Z(I)=O_E(\log(2I))$. Indeed positive scores are fixed-window hits eventually. In the finite constant case with the wrong value there are no late scores. Thus for all elliptic curves over $\Q$,
+\[
+ \boxed{\quad \sum_{i\ge2}\frac{z_i}{i}=\infty
+                        \quad\Longleftrightarrow\quad\text{full BSD for }E.\quad}
+\]
+Partial summation gives convergence on failure. More precisely, for positive degree $d$ there cannot be distinct large positive scores on one plateau, by the ratio argument in Step 9. If successive kernel quotients are $\lambda$th powers, $\lambda=1$ or $2$, growth between such scores satisfies $j\ge(1+\lambda/d)i-O_E(1)$. Subtracting a sufficiently large constant from every index removes the additive loss. Hence
+\[
+ Z(I)\le\frac{\log I}{\log(1+\lambda/d)}+O_E(1).
+\]
+On the marked curve, using rank four, even sign and central vanishing of the value from F51 Step 5 and even primary growth from F52 Step 2, the only positive degree is two, so failure gives $Z(I)\le\log_2 I+O_E(1)$. The paired construction in Step 10 gives $z_i=1-O(1/i)$ along its doubling sequence. It attains the coefficient $1/\log 2$ in the abstract model. This establishes a quantitative upper bound under failure. A lower bound exceeding it remains to be proved on actual curves.
+\clearpage\head{III. Reducing the marked arithmetic problem}
+\step{Descent to one real torsion point}
+Return to $E:y^2=x^3-7585x$, $K=\Q(i)$, $\mathfrak p\mid p$ with $p\ge4813$, $k=\mathcal O_K/\mathfrak p$, $Q=\#k$ and $D=K(E[\mathfrak p])$. Use the CM and strict descent hypotheses of F53B. The scalar group is $\Delta=k^\times$ and $C_0=e(\mathrm{Cl}(D)/p)$ has dimension $d$ over $k$, for the faithful torsion orbit idempotent $e$. By F53B Steps 8--9, with $h$ the strict point dimension,
+\[
+ \Sha(E/\Q)[p]=0\quad\Longleftrightarrow\quad d=h,\qquad
+ h\in\{3,4\},\quad d-h\text{ even if }h=3.
+\]
+Suppose first that $p$ is inert. Complex conjugation $c$ acts on $\Delta$ by $x\mapsto x^p$ and preserves $e$. On the torsion line and $C_0$ it acts semilinearly. Multiplication by $i$ interchanges its two eigenspaces over $\F_p$ because $i^p=-i$. Thus $\dim_{\F_p}C_0^c=d$. Choose a nonzero fixed torsion point $v$. Its stabilizer in $\Delta\rtimes\langle c\rangle$ is $\langle c\rangle$. Hence
+\[
+ L=\Q(v)=D^{\langle c\rangle},\quad n=[L:\Q]=p^2-1,\quad
+ r_1=p-1,\quad r_2=(n-r_1)/2 .
+\]
+The embeddings are indexed by $k^\times$, of which exactly $p-1$ are fixed by Frobenius. For extension $j$ of ideals and norm $N$ down to $L$, $Nj=2$ and $jN=1+c$ additively, also at ramified primes. Hence on divisors and classes modulo $p$,
+\[
+               e_L=\tfrac12 N e j,\qquad je_L=ej,\qquad e_L^2=e_L .
+\]
+Extension identifies the projected class space over $L$ with $C_0^c$. This halves the degree for the principal element search while preserving the full multiplicity.
+\step{A smaller search with a support correction}
+For $L$ use
+\[
+ M=(2/3.14)^{r_2}\sqrt{\mathcal D_L},\quad
+ T=(4/3.14)^{r_2}(n!/n^n)\sqrt{\mathcal D_L},\quad Y=\max(M,T^2).
+\]
+Take $S$ to consist of primes of norm $\le Y$ above rational primes $\le M$. The generation argument of Step 2 applies with weights $1,2$ at real and complex places. Indeed for an ideal $I$ the two volumes become
+$2^{r_1}\pi^{r_2}M NI$ and $2^{r_1}(\pi/2)^{r_2} n^n T NI/n!$
+by using the variable $2|z|$ at each complex place. Both exceed $2^{n-r_2}\sqrt{\mathcal D_L}NI$. Thus integral $S$-units of house $\le(MY)^{1/n}$ generate. By the conductor and inertia inputs for the discriminant in F53B Step 14, $\mathcal D_L^2\le16^n7585^{3n/2}Q^{n-1}$. Now $r_2/n>.499$, so $M^{1/n}<1.6\cdot7585^{3/8}Q^{1/4}$. Using $(T/M)^{1/n}<.523$ as there gives $(MY)^{1/n}<26000 Q^{3/4}$.
+
+In $W=ej(\F_p^S)$ write the columns of the projected divisors of these generators in an $\F_p$-basis, forming $B$. Then
+\[
+                   W/\mathrm{im}\,B \simeq C_0^c.
+\]
+Indeed the primes of norm $\le T$ generate the classes. Reduce any representative on $S$ to them by the principal relations of Step 2. Only now apply $e_L$. Primes upstairs above these primes have norm at most $T^2$, as do their translates and the primes below the translates. Thus the result stays on $S$. A zero class modulo $p$ here lifts to a principal divisor on $S$ after subtracting $p$ times an $S$-lift of the dividing class. Projecting with $ej$ recovers the original vector modulo the columns. This proves exactness. The strict point forms are stable under conjugation by equivariance of localization at the unique prime. Their fixed forms have dimension $h$ and remain independent on $C_0^c$ since it spans $C_0$ over $k$. Deleting the $h$ rows selected by independent point evaluations leaves cokernel dimension $d-h$, by F53B Step 9. This gives a finite criterion, without a bound forcing the cokernel to vanish.
+\step{An exact count that would suffice}
+Allow either splitting type. Count degree-$Q$ fields $F/K$ up to $K$-isomorphism with normal closure $N$ containing $D$, translation group $U=\mathrm{Gal}(N/D)\simeq(k,+)$ with the given scalar action, and $\mathfrak d(F/K)=\mathfrak d(D/K)$. Their number is
+\[
+                        M_d=(Q^d-1)/(Q-1).
+\]
+Indeed a lift of a generator of $\Delta$ has $(Q-1)$st power fixed in $U$, thus trivial. All lifts are conjugate by translations since the generator minus one acts invertibly. The stabilizer of $F$ is a complement. Conversely the action on the letters $k$ is faithful so every such closure yields one field up to isomorphism.
+
+For lower inertia groups $I_j$ at a finite place, the discriminant exponent of an embedding set $X$ is
+$|I_0|^{-1}\sum_{j\ge0}\sum_{g\in I_j}(|X|-|X^g|)$
+by the different formula. Indeed a local orbit of size $m$ with stabilizer $H$ contributes $m\sum_j(|I_j|-|I_j\cap H|)/|I_0|$ by transitivity of differents and the residue degree. Compare $k$ to the regular $\Delta$-set plus a fixed letter. Only nonidentity translations differ, giving the exponent difference
+\[
+           \frac{Q}{|I_0|}\sum_{j\ge0}(|I_j\cap U|-1).
+\]
+Thus equality selects precisely the everywhere unramified extensions of $D$ in this class. By class field theory these correspond to kernels of nonzero equivariant maps from $\mathrm{Cl}(D)/p$ to $k$, hence projective points of $C_0^\vee$. Images are full by scalar invariance and equal kernels differ by a scalar. The strict forms supply $M_h$ fields. Failure of vanishing would add at least $Q^h$ fields, or $Q^h+Q^{h+1}$ when $h=3$.
+\step{The information in a short list of local algebras}
+At a finite place $v$ not completely split in $D/K$, every counted field satisfies
+$F\otimes K_v\simeq K_v\times(D\otimes K_v)$.
+For nontrivial inertia its injection into $\Delta$ forces a unique fixed letter preserved by the decomposition group. Otherwise a Frobenius with multiplier different from one fixes a letter. The remaining letters form the scalar set. At a split place take $x_v=e[\mathfrak Q]\bmod p\in C_0$ from a prime $\mathfrak Q$ above $v$. The translation defined by a form $f$ gives $Q$ split letters if $f(x_v)=0$, and $Q/p$ cycles of length $p$ otherwise. Each test is independent of the choice of prime. On any projective line of point forms a single test distinguishes at most one projective class from the rest, so pairwise distinction requires at least $Q$ split tests.
+
+Write $R_0$ for the strict point forms and $C=R_0^\perp$. For fewer than $Q$ split tests, every extra field is distinguished from every known one exactly when the tested vectors lying in $C$ span $C$. Sufficiency follows by evaluation. Otherwise choose a form $f\notin R_0$ killing that smaller span. Each remaining test cuts one proper affine hyperplane in each of $f+R_0$ and $R_0$. Fewer than $Q$ such hyperplanes cover neither space, by cardinality. Take nonzero forms in both avoiding the hyperplanes. Their tested local algebras agree. This obstruction applies only to local isomorphism types. It supplies no uniform upper bound on $M_d$.
+\clearpage\head{IV. A signed test independent of class groups}
+\step{Isolate three more real zeros in the squared variable}
+Use the marked completion $F(z)=A^z\Gamma(1+z)L(E,1+z)$, $A=\sqrt{N_E}/(2\pi)$, and
+\[
+       g(w)=F(\sqrt w)/w=c_2+wH(w),\qquad \Lambda=4\Omega R.
+\]
+Use F51's central enclosures and simple real root $u$ of $g$, $|u|<2.04\cdot10^{-1897}$. In particular $u=0$ if and only if $c_2=0$. We find three further simple zeros $-a,-b,-d$, with
+\[
+ 1.13<a<1.15,\qquad1.57<b<1.58,\qquad 2.77<d<2.79 .
+\]
+All other roots have modulus $>r=7/2$.
+
+Here are the estimates and a reproducible certificate. Let $y_k$ be the F51 integer quadrature for $c_{2k}$ extended to $k=48$, $S=10^{40}$, $p_j=\lfloor S r^j y_{j+2}\rfloor$, $P(w)=S^{-1}\sum_{j=0}^{46}p_j(w/r)^j$. Then $|w^2(H-P)|<.001$ on the closed disk. Indeed with $x=e^t/A$ the kernel is
+$2x\sum_m a_m e^{-mx}\sum_{k\ge2}w^kt^{2k}/(2k)!$.
+The second series is bounded by $e^{1.88|t|}$. On complex unit disks about $[0,13]$ the first factor uses $\Re x_{\rm complex}>x/6$, $|x_{\rm complex}|<3x$ and $|a_m|\le2m$. Thus the product is bounded by $10^7 e^{12.32}$. The 52 panels of width $1/4$, each with 17 equally spaced nodes, cost at most
+$13\cdot10^7e^{12.32}4^{-17}16!/16^{17}<.00013$
+by Cauchy's estimate and the nodal product bound $(i+1)!(16-i)!\le16!$ on the $i$th unit subinterval of $[0,16]$. For complex errors project along the error before applying the real remainder. The tail beyond $13$ costs less than $10^{-13}$ by integrating $4A^2 x^2 e^{-x}/(1-e^{-60})^2$ from $60$ to infinity. With absolute panel weight factor $<59$, truncating the exponential series costs at most $13\cdot59\cdot28000\cdot2\cdot25^{98}/98!<10^{-9}$. The Fourier cutoff costs at most
+$13\cdot59\cdot4e^{-57}(400001\cdot66+7000)e^{24.44}<.00059$
+by the F51 first omitted index bound. Fixed point errors cost below $10^{-12}$ per node by the estimate in record C, section 2. Floors cost at most $47r^2/S$.
+
+The floors of $10^6P(-t)$ at the six endpoints are
+$41851,-33689,-6076,4695,1292,-2598$. On $|w|=r$ expand $S^2|P|^2$ in $X=2+2\cos\arg w$. The constant exceeds $S^2/1600$ and the only negative coefficients, at $37,39,41,43,45$, are each dominated in absolute value by one fourth of their predecessor. Thus $|P|>1/40$. Starting with $\sum p_j X^j$ apply $Q(X)\mapsto Q(\sqrt X)Q(-\sqrt X)$ three times. The cubic coefficient in absolute value exceeds $1.8$ times the sum of the others in absolute value. These integer tests are in \texttt{checks/compare54.py}. Squaring roots preserves the count in the unit disk. By Rouch\'e first on that disk and then comparing $g$ to $wP$ on $|w|=r$, there are four zeros. The three sign changes and the central root exhaust them.
+\step{A decreasing upper bound for the central root}
+Write $h(w)=g(w)/(w-u)$, $k(w)=h(w)/(1+w/a)$. The order bound for $F$ from the split Mellin integral is at most one, so $h$ has a genus-zero product $h(0)\prod_\lambda(1+w/\lambda)$ with $\sum|\lambda|^{-1}<\infty$. If $-\lambda=(\sigma+i\gamma)^2$, the Euler product and reflection give $|\sigma|\le1/2$. Thus for $s=|\lambda|$, $\Re\lambda\ge s-1/2$ and $|\Im\lambda|\le\sqrt{s}$. For $s>3.5$, $\Re(\lambda^{-2})\ge(23/49)s^{-2}$. F51 gives $246.06<h_0<246.09$, $0<h_1<914.75$, $h_2>1518.74$ for the first coefficients, since $h_j=\sum_{i\ge0}u^i c_{4+2j+2i}$ and for $0\le j\le2$ the correction is below $3000|u|(.61)^{-j-1}/(1-|u|/.61)<3\cdot10^{-1893}$ by applying Cauchy's estimate to $|H|<3000$ on $|w|\le.61$ in F51 Step 17. Therefore
+\[
+ \sum\lambda^{-2}=(h_1/h_0)^2-2h_2/h_0<1.478,\qquad
+ \sum_{s>3.5}s^{-2}<.42
+\]
+after removing $a,b,d$ by Step 16.
+
+The logarithmic derivative $k'/k$ is the Laplace transform of $\sum_{\lambda\ne a}e^{-\lambda t}$, a strictly positive density for $t>0$. Indeed, for $0<t\le1.4$ the negative contribution is at most
+$.42\cdot27(4/e)^4 e^{.7}/(32\pi^3)<.109$
+by $(-\cos y)_+\le27y^4/(32\pi^3)$ and maximizing $(ts)^4e^{-ts}$. For $t\ge1.4$ the bound $.42(3.5)^2e^{-3t}$ follows by maximizing $s^2e^{-(s-.5)t}$. Both are dominated by $e^{-bt}$ on their ranges. Integration with every nonnegative integer power of $t$ is absolutely convergent by the product bound. This gives strict complete monotonicity of $k'/k$ and $h'/h$.
+
+Put $B_n=[x^n]1/g(1-x)$, $B_{-1}=0$, $r=1-u$ from now on, and $V_n=[x^n]1/h(1-x)$. Then
+\[
+ 10^{-5}(2.15)^{-n}<V_n=rB_n-B_{n-1}<(2.13)^{-n}.
+\]
+Indeed $D(x)=1/k(1-x)$ has positive coefficients by $D'/D=k'(1-x)/k(1-x)$ and $D(0)>0$. Thus $(1+a)^nV_n$ increases from $1/h(1)>10^{-5}$ by $F(1)\le A\zeta(3/2)^2<63000$, to $a/((1+a)k(-a))<1$. For the last inequality the sum of tail reciprocals is below $1.9$ by $h_1/h_0<3.72$. The tail product at $-a$ has logarithm at least $-1.15\cdot1.9-.42\cdot1.15^2/(2(1-1.15/3.5))>-3$. Thus $k(-a)>246(1-1.15/1.57)(1-1.15/2.77)e^{-3}>1$.
+
+In fact $1-B_{n-1}/B_n$ decreases strictly to $u$. Put $Y_n=r^{n+1}B_n$, $T_n=B_n/B_{n-1}$ for $n\ge1$ and $s_j=1+\sum_\lambda (r/(1+\lambda))^j$. Then $s_j>s_{j+1}$ for $j\ge1$. For a nonreal pair take $\tau=1+\lambda$ in the upper half-plane. Then $0<\theta=\arg\tau<\pi/6$ by $|\tau|^2\ge s^2+2s$, and $\theta<\arg(\tau-r)<2\theta$ since $\Re\tau>4$. This signs the difference through $j=3$. For $j\ge4$ the absolute tail after division by $r^j$ is at most $.42/4.3^{j-2}<.53/2.15^j$, less than the $a$ term. Subtracting consecutive logarithmic derivative recurrences for $1/((1-x)h(1-rx))$ gives
+\[
+ (n+1)(rT_{n+1}-1)=s_1-1-\sum_{j=1}^n(s_j-s_{j+1})Y_{n-j}/Y_n .
+\]
+The left side is positive. Assuming $T_1\ge\cdots\ge T_n$, each old ratio on the right increases weakly and a positive summand is newly subtracted. This proves strict decrease by induction. The limit follows from $Y_n=\sum_{j=0}^n r^jV_j\to1/g'(u)>0$.
+
+Consequently $c_2=0$ and $c_4=\Lambda$ together are equivalent to
+\[
+ \boxed{\quad 10^{-5}(2.15)^{-n-1}<1/\Lambda-B_n<(2.13)^{-n}\qquad(n\ge0).\quad}
+\]
+For $u=0$ sum the tails of $V$. Otherwise $B_n$ tends to zero or infinity. Bounded strict increase below $1/\Lambda$ equivalently tests $c_2=0,\ c_4\ge\Lambda$. The inherited enclosures imply the boxed test through $5680$ only as a finite check (record C, section 5). Record G proves the decreasing bound also for F51's finite Euler sums from index 23. The value of the limit is unresolved.
+\step{Rational rigidity of the oldform test}
+Write $D=7585$ in this step. Let $f$ be the marked form and $g_0=\eta(4\tau)^2\eta(8\tau)^2$ at level 32, with even completion $G$, $G(0)>1/5$ as in F53B. Perturb $f$ by $\sum_{d\mid D^2}C_d g_0(d\tau)$, keeping the first coefficient one and the completion even at level $32D^2$. Suppose the new Fourier coefficients at the 27 indices $d\mid D^2$ have absolute values $\le d$ and a common denominator $q\le10^{312}$. Then changes $\le10^{-1894}$ in absolute value at the three Taylor coefficients of degrees $0,2,4$ force every $C_d=0$.
+
+Indeed $q C_d$ are integers by convolution inversion with local coefficients $1,-a_p(g_0),p$. The marked coefficients vanish here except at 1, so $|C_d|/d\le\prod_{p\mid D}(1+2/\sqrt p+1/p)<4$. Index by $r\in\{-1,0,1\}^3$ via $D/d=\exp(r\cdot L)$ with $L=(\log5,\log37,\log41)$. The completion changes by
+\[
+           \frac{G(z)}{qD}\sum_r m_r e^{z(r\cdot L)},\qquad m_r=qD C_d/d.
+\]
+Evenness gives $m_r=m_{-r}$ and $m_{(1,1,1)}=0$. If $D/d=R/U$ in lowest terms, $m_r$ is divisible by $RU$ from the two opposite coefficients. Thus the total mass vanishes by integrality and the degree-zero bound.
+
+For degrees $j=2,4$ expand $(r\cdot L)^j$, reducing $r_i^3=r_i$. Omit terms already known to have zero sum. For degree two retain the three squares then mixed pairs in lexicographic order. At degree four retain the three pairs of squares and the three terms with exactly one square, in order of its index. Let $V_i$ be their coefficients including multinomial factors. Their grid sums against $m$ have form $2h_i a_i$ with integral $a_i$, where $h$ is respectively
+\[
+ (5,37,41,185,205,1517),\qquad (185,205,1517,7585,7585,7585).
+\]
+Each monomial uses at most $8,5,3$ nonzero opposite pairs for support size $1,2,3$. Thus $\|ha\|_2<496000q$ and $\|a\|_1\le62684q$ by $|m_r|<4qD$ (componentwise product). The coefficient bound gives
+$|2\sum a_i h_i V_i|\le5qD j!\,10^{-1894}$.
+With $S=10^{1895},10^{1894}$ respectively, take integers $v_i$ within 2 of $S h_i V_i$. Then $|a\cdot v|\le(455100+2\cdot62684)q$. The vector $(ha,a\cdot v)$ has length $<8\cdot10^{317}$.
+
+The integer check \texttt{checks/rigidityH.py} uses 2150 terms of the range-reduced inverse hyperbolic tangent series at scale $10^{2020}$ (error $<10^{-2015}$ on each log, as detailed in record H). It checks unimodularity and successive leading Gram determinant ratios for the rows $[\operatorname{diag}(h)\mid v]$. The minimum orthogonalized lengths divided by $10^{314}$ have floors $8664,210986$. Projection off all rows preceding the last nonzero coefficient forces $a=0$ at each stage. The remaining even grid monomial $r_1^2r_2^2r_3^2$ has zero sum by expanding the indicator $\prod_i(r_i^2+r_i)/8$ at the corner $(1,1,1)$ of vanishing mass. Odd sums vanish by symmetry. Tensor interpolation on the grid proves the assertion. This only excludes the specified family of perturbations.
+\step{Signed regulator bounds for every positive rank}
+Let $H$ be the canonical height Gram matrix of a basis of the free group, with full abscissa heights in the normalization of F50, $R=\det H$. For $u>0$ use Poisson summation twice to get
+\[
+ Z(u)=u^{-r}\left(\sum_{v\in\Z^r}e^{-\pi H[v]/u}\right)^2
+ =R^{-1}\!\sum_{v,w\in\Z^r}e^{-\pi u(H^{-1}[v]+H^{-1}[w])}.
+\]
+For $L\ge\mathrm{tr}(H)$ and shift $T:u\mapsto u+s$, $s>0$, each nonconstant term has multiplier in $[0,\rho]$ with $\rho=e^{-\pi s/L}$. Indeed the largest eigenvalue of $H$ is at most $L$. With Chebyshev polynomials $\mathcal T_m$, $m\ge1$, define
+\[
+ P_\pm(X)=\frac{\mathcal T_m(2X/\rho-1)\pm1}{\mathcal T_m(2/\rho-1)\pm1}.
+ \qquad P_-(T)Z(u)\le R^{-1}\le P_+(T)Z(u).
+\]
+The absolute errors are bounded by $2(Z(u)-R^{-1})/(\mathcal T_m(2/\rho-1)\pm1)$ by summing the signed contributions. The factors are optimal for an arbitrary positive measure on this interval among degree $\le m$ polynomials of prescribed sign with value one at 1. Indeed center the candidate range $[0,M]$ or $[-M,0]$ onto $[-1,1]$. A larger exterior value than the Chebyshev bound contradicts alternation at $m+1$ extrema after rescaling to agree at the exterior point. For rank zero use $Z=1$. These bounds assume a basis. In the marked case with $c_2=0$, the missing lower comparison requires $R^{-1}\ge4\Omega/c_4$. Steps 17 and 19 control the two sides separately. Their relative normalization remains open.
+\clearpage\head{V. The arithmetic interval}
+\step{Twelve additional primes}
+Use the next twelve consecutive primes after 4801. For the least prime $q\equiv1\bmod p$, $m_j$ denotes the sum of rounded vector entries weighted by $\binom nj$ at index $n$, reduced modulo $p$. The four point and six pair evaluations determine the separate matrix $H_q$ by half-polarization. See \texttt{records/finite54.md}. In each case
+\[
+ m_0=m_1=m_2=m_3=0,\qquad m_4=4(a_q-2)\det H_q\ne0\pmod p .
+\]
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr@{\quad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+4813&28879&0&1465&2825&4889&39113&-224&467&1530\\
+4817&125243&0&220&2381&4903&49031&0&1582&1028\\
+4831&48311&0&3997&1312&4909&58909&356&21&4545\\
+4861&29167&0&1739&4036&4919&9839&0&2684&2124\\
+4871&9743&0&2602&3328&4931&29587&0&4436&1911\\
+4877&68279&0&1349&441&4933&29599&0&2503&1537\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The worst rational allowance was below $0.000005026$ grid units, against a fixed ceiling $0.000022$. Every row was retained. Lean checks the supplied reduced vectors and the determinant congruences. Identification with modular symbols uses the inherited Gaussian, period and grid hypotheses. The transfer in F31 Steps 1--5, equation (1), uses the nonzero fourth residue. Determinant agreement is a separate test.
+
+\textbf{Conditional consequence.} With those inputs and the previous exclusions, the interval contains 488 consecutive primes from 1021 to 4933. Thus $G=\Sha(E/\Q)$ satisfies $G[p]=0$ for $p<4937$, including the earlier small primes. If $G$ is finite and nontrivial, pairing gives $\#G\ge4937^2=24\,373\,969$. Returning to F53 notation $S_n=\#G[n]$, we have $S_{j!}=1$ through $4936$, so F53 Step 6 gives
+\[
+ \boxed{\quad R_j(j!)-1/j\le Y_{2^j}\qquad(50\le j\le4936).\quad}
+\]
+No vanishing of $c_2$ is needed for this finite range.
+
+\textbf{Eight adjacent pairs for Step 9.} In the notation of Section II, $S_i=1$ for $4\le i\le12$, since $2^{12}=4096<4937$. Thus for $n=m_i$ the quantity $B_i^*$ is F53's $Y_n$. For $5\le i\le12$ we have $32!\le n\le4096!$ and $\log n<50000$. F53 Step 5 and the inherited central enclosures give
+\[
+ |B_i^*-1|\le \frac{10^9\cdot50001^4}{246\cdot32!}
+ +\frac{10^{-1894}}{246}\left(\frac1{24}+\frac{50000^2}4\right)<10^{-9}.
+\]
+At $i=4$, $n=16!>2\cdot10^{13}$ lies below the cutoff of that theorem. Recheck its proof with $30<X=\log n<31$. The displacement bound in F53 Step 4 uses $51(\sqrt{32}+1/2)/\sqrt n+44/n<.01$, $51/(2\sqrt n)<1/2$ and $1/2-4/31>1/3$. The integral and Fourier tails in its Step 5 use $14000\cdot16/(1-4/61)<300000$ and $768\cdot7000^5/n^2<1$. The four constants sum to $2\cdot10^8+300000+1+14000<2.01\cdot10^8$. This gives $|B_4^*-1|<.044$ by replacing $50001,32!,10^9$ in the first fraction by $32,2\cdot10^{13},2.01\cdot10^8$. Rounding the height cutoff upward as in Step 6 only reduces the omitted absolute tail, with retained volume at most $(2X+2)^4$.
+
+Hence $|b_4-1|<.06$ and $|b_i-1|<.01$ at the other eight indices, even allowing the prescribed numerical error. The fourth powers of $.94,1.06$ and the twelfth powers of $.99,1.01$ all lie strictly inside $[1/2,2]$. This proves (1) at each start $4\le i\le11$ under the stated inputs. These bounds already use only the earlier prime range through $4096$. The new rows extend the factorial comparison above without reaching the next power of two.
+
+\textbf{What remains open.} With the additional input $c_2=0$, F53 Steps 1 and 7 require $c_4\ge\Lambda$ and vanishing of $G[p]$ for all $p\ge4937$ for the unbounded lower comparison. The arithmetic test of F53B Step 15 or the count in Step 14 is still needed outside the finite range. The signed estimates do not establish equality. For general curves the missing theorem is to force the adjacent successes of Step 9 at unbounded indices, or the divergence in Step 11. The finite construction does not imply either assertion. Neither uniform rank equality nor full BSD has been proved here.
+\clearpage
+\fancyhead[L]{\small\color{sea}APPENDIX\quad / \quad F53B AS RECORDED}
+\setcounter{itemno}{0}
+\input{history/argument53B.inc}
+\end{document}

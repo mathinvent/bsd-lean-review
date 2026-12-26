@@ -1,0 +1,21 @@
+step	claim	status	scope	evidence	boundary
+1	Specify the group and the height budget	mathematical argument	Explicit stable support, with no CM or parity assumption.	F53B Steps 11–14 and first constructions A and B.	No uniform bound
+2	Generate the full group before taking roots	mathematical argument	Multiplicative generation with the smaller core proved.	F53B common multiplier and double representative, support inequalities rechecked.	No uniform bound
+3	Discard auxiliary ramification exactly	mathematical argument	Exact radical and degree formula.	Divisor exact sequence, roots of unity, Kummer pairing.	No uniform bound
+4	Capture every Selmer class	mathematical argument	Exact finite descent for all curves and levels.	Good reduction and Kummer argument, first-stage lift contrast.	No uniform bound
+5	Count lifts without a torsion correction	mathematical argument	Exact finite count including torsion, not a bound on the count.	Kummer sequence, finite group cochains, elementary cardinality.	No uniform bound
+6	An observable with no rank supplied	reduction on F51	On the F51 height expansion no rank, finiteness or global analytic sign is assumed.	F51 Steps 1–4, finite cochains in Steps 1–5.	No recurrence
+7	A jump large enough to prevent a quick return	reduction on F51	Uniform jump scale proved at hits including old primary factors.	Elementary divisor argument with no pairing.	No recurrence
+8	Packing the exceptional indices	reduction on F51	Logarithmic upper bound on positive hits in the wrong-order case.	Steps 6–7. Increasing factorial log ratio and growing divisors.	No recurrence
+9	Two adjacent tests with constant tolerance	reduction on F51	Full formula equivalent to arbitrarily late paired constant-tolerance tests. Existence remains open.	Steps 6–8, independent comparison with F52 Steps 14–15.	No recurrence
+10	Sharpness even with paired elementary groups	abstract model only	Logarithmic bound sharp in an abstract paired model, including the powered test.	Classical PNT with remainder, construction by induction.	No recurrence
+11	A convergent series on every failing curve	reduction on F51	Summability under every failure, paired sharpness under inherited parity.	Records E and F, Steps 6–10.	No recurrence
+12	Descent to one real torsion point	conditional on marked inputs	Descent under the marked CM hypotheses for inert primes.	A, F53B Steps 5 and 8.	No prime-uniform vanishing
+13	A smaller search with a support correction	conditional on marked inputs	Retain the squared cutoff after reduction.	A §§3–5, F53B 9–14.	No prime-uniform vanishing
+14	An exact count that would suffice	conditional on marked inputs	Exact threshold under the CM and point inputs.	B §1.	No prime-uniform vanishing
+15	The information in a short list of local algebras	conditional on marked inputs	Short lists need the full annihilator span.	B §2.	No prime-uniform vanishing
+16	Isolate three more real zeros in the squared variable	conditional on marked inputs	Four simple roots inside the disk on the inherited bounds.	compare54.py, C §2 and G audit.	No central equality
+17	A decreasing upper bound for the central root	conditional on marked inputs	Signed decreasing bound and an exact criterion. Equality unproved.	C §§3–5, G §§2–3.	No central equality
+18	Rational rigidity of the oldform test	conditional on marked inputs	Verified rigidity under a common denominator through 10^312, beyond the initial 10^255.	D §§1–2, H §§1–2 and both integer scripts.	No central equality
+19	Signed regulator bounds for every positive rank	mathematical argument	Uniform one-sided approximations with a given basis. No comparison of the two spectra proved.	C §5, G §1 and F50.	No central equality
+20	Twelve additional primes	finite calculation and conditional transfer	Conditional exclusion through 4933 and factorial comparison through 4936.	finite54.md, raw and exact checks, Wolfram and Lean.	Eight adjacent starts 4–11 only established here. First prime outside range 4937.

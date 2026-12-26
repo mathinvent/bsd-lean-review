@@ -1,0 +1,4 @@
+dcd2eb9ef45ea9c32763a111f630be49656926224afddca60a31b32bc8f03b79  BSD-F54-Checkpoint.zip
+2caf6a16e5915fb6a736b936653717e019ced6809f6190007fb925ef3d70b343  BSD-F54-Overleaf.zip
+03df40549d8dca94151c0ff1bdb3a10b856cfd0a2d57c39beae4a8809caece2c  BSD-F54-Review.zip
+d8e7a7f242ebf07843edf977abc8bba4d9730d43b1a53983feabb6b42997fbc4  BSD-F54-Validation.pdf

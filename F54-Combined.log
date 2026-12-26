@@ -1,0 +1,41 @@
+'F54.fibreCount' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F54.commonProduct' depends on axioms: [propext]
+'F54.recover' does not depend on any axioms
+'F54.cancelTorsion' depends on axioms: [propext]
+'F54.localCount' depends on axioms: [propext]
+'F54.changeCost' depends on axioms: [propext]
+'F54.pairedCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F54.hitConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F54.plateauConflict' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F54.powerWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F54.at4813' does not depend on any axioms
+'F54.ratio4813' does not depend on any axioms
+'F54.at4817' does not depend on any axioms
+'F54.ratio4817' does not depend on any axioms
+'F54.at4831' does not depend on any axioms
+'F54.ratio4831' does not depend on any axioms
+'F54.at4861' does not depend on any axioms
+'F54.ratio4861' does not depend on any axioms
+'F54.at4871' does not depend on any axioms
+'F54.ratio4871' does not depend on any axioms
+'F54.at4877' does not depend on any axioms
+'F54.ratio4877' does not depend on any axioms
+'F54.at4889' does not depend on any axioms
+'F54.ratio4889' does not depend on any axioms
+'F54.at4903' does not depend on any axioms
+'F54.ratio4903' does not depend on any axioms
+'F54.at4909' does not depend on any axioms
+'F54.ratio4909' does not depend on any axioms
+'F54.at4919' does not depend on any axioms
+'F54.ratio4919' does not depend on any axioms
+'F54.at4931' does not depend on any axioms
+'F54.ratio4931' does not depend on any axioms
+'F54.at4933' does not depend on any axioms
+'F54.ratio4933' does not depend on any axioms
+'F54.zeroOfBoundedRise' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F54.riseWhenZero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F54.ratioDecreases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F54.minorIdentity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F54.testCost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F54.signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F54.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
