@@ -1,0 +1,314 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F50}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F55}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 25 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F55. Rounding signed height sums},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom\pdfbookmark[0]{F55. A single arithmetic level}{fiftyfive}
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH NOTES \quad / \quad 25 DECEMBER 2026}\par
+{\LARGE\bfseries Rounding signed height sums at one level\par}
+\smallskip
+For every elliptic curve over $\Q$ we construct a list of finite real sums using rational points and Fourier coefficients. Passing a nearest-integer test at arbitrarily large factorial levels is equivalent to full Birch--Swinnerton-Dyer for the curve. We do not prove that the required agreement occurs. The F54 paper and earlier arguments follow this supplement.
+\smallskip
+\head{I. Signed sums with absolute error tending to zero}
+\step{Two independent inputs}
+Fix $E/\Q$. Use arithmetic rank $r$, $G=\Sha(E/\Q)$, torsion order $\tau$, Tamagawa product $C$, full real period $\Omega$ of a minimal differential, full abscissa canonical height $q$ and regulator $R$ as in F51. Set $\Lambda=\Omega CR/\tau^2$. F54 Step 5 gives for integers $n\ge2$ the quantities
+\[
+ D_n=\#Z_n/n^2=n^r S_n,\qquad S_n=\#G[n],\qquad b=\log_2 D_2\ge r.
+\]
+The count is of maps without witnesses. Kummer exactness gives these formulas. No basis or rank is needed to specify the sums.
+
+Use $A=\sqrt{N_E}/(2\pi)$, $F(z)=A^z\Gamma(1+z)L(E,1+z)=\sum c_jz^j$, sign $\epsilon$ and
+\[
+ k(t)=x\sum_{\ell\ge1}a_\ell e^{-\ell x},\quad K(t)=\sum_{\ell\ge1}(a_\ell/\ell)e^{-\ell x},\quad x=e^t/A.
+\]
+Then $K'=-k$, $k(-t)=\epsilon k(t)$ and $\int_{\mathbf R}t^j k(t)\,dt=j!c_j$ by F51 Step 1. Take $X_j=X_0+j$ for $0\le j\le b+1$, $X_0=\log(1+5A)$. On $t\ge X_0$ we have $k(t)>0$ since $a_1=1$, $|a_\ell|\le2\ell$ and $2\sum_{\ell\ge2}\ell e^{-5(\ell-1)}<1$.
+\step{A test without assuming parity}
+For real $X$ put $\phi_X(s)=K(s-X)+K(s+X)$ and
+\[
+ U_r(X)=\frac1{r!}\int_0^\infty t^r\{k(t-X)+k(t+X)\}\,dt,\quad
+ P_r(X)=\sum_{j=0}^r\frac{c_j X^{r-j}}{(r-j)!}.
+\]
+For $r=0$ this gives $\phi_X(0)$. Extending the first integral to the whole line and reflecting the discarded part proves
+\[
+ U_r(X)=P_r(X)+\frac{1-(-1)^r\epsilon}{r!}\int_X^\infty(t-X)^r k(t)\,dt. \tag{1}
+\]
+If parity disagrees then $U_r^{(r+1)}(X)=2(-1)^{r+1}k(X)$, of strict constant sign on the chosen interval. If parity agrees then $U_r=P_r$. Consequently for $B\ne0$,
+\[
+ U_r(X_j)=B\text{ for every }j\quad\Longleftrightarrow\quad
+ \operatorname{ord}_0 F=r,\quad c_r=B .
+\]
+In the wrong parity case $r+2$ equal readings contradict repeated Rolle. Otherwise $r+1$ determine the polynomial. Conversely a leading coefficient of degree $r$ forces matching parity. In the wrong parity case the absolute $(r+1)$st forward difference at $X_0$ is at least $2\min_{[X_0,X_{r+1}]}k>0$ by integration over a unit cube.
+\step{Remove the lattice discretization error}
+For any fixed compact interval of $X$ and any $L>0$,
+\[
+ \sum_{P,Q\in E(\Q)}
+  \phi_X\left(\frac{\pi(q(P)+q(Q))}{n}\right)
+   =\frac{\tau^2 n^r}{R}U_r(X)+O_{E,L}(n^{-L}).                  \tag{2}
+\]
+Constants may depend on the interval. For $r=0$ the identity is exact. Otherwise the free pair lattice $\mathcal L$ in Euclidean dimension $2r$ has covolume $R$. The functions $f_X(v)=\phi_X(\pi\|v\|^2)$ are uniformly Schwartz. Every derivative costs only powers of $\|v\|$ and of $e^{\pi\|v\|^2\pm X}/A$ against exponential decay in the latter variable by termwise differentiation. Polar integration and integration by parts give
+\[
+ \widehat f_X(0)=\frac1{(r-1)!}\int_0^\infty s^{r-1}\phi_X(s)\,ds=U_r(X).
+\]
+Poisson summation with phase $-2\pi i$ times the dot product gives (2) with $U_r(X)$ replaced by $\sum_{\xi\in\mathcal L^\vee}\widehat f_X(\sqrt n\,\xi)$ and no remainder. The nonzero sum is $O(n^{-M/2}\sum_{\xi\ne0}\|\xi\|^{-M})$ for $M>2r+2L$. Thus (2) is an absolute estimate after restoring $n^r$.
+\step{A finite sum to round}
+With $h$ the naive multiplicative abscissa height and $h(O)=1$ take
+\[
+ q_n(P)=4^{-n}\log h(2^nP),\qquad K_n(t)=\sum_{\ell=1}^{n^2}
+ \frac{a_\ell}{\ell}e^{-\ell e^t/A}.
+\]
+Replace $K$ by $K_n$ in $\phi_X$ to obtain $\phi_{n,X}$ and set
+\[
+ T_n(X)=\frac1{\Omega C}
+ \sum_{\substack{P,Q\in E(\Q)\\ h(P)h(Q)\le2^{n^2}}}
+ \phi_{n,X}\left(\frac{\pi(q_n(P)+q_n(Q))}{n}\right).
+\]
+Only finitely many point operations are needed. For every $L>0$ uniformly on compact shift intervals,
+\[
+          T_n(X)=n^r U_r(X)/\Lambda+O_{E,L}(n^{-L}).              \tag{3}
+\]
+Indeed $|q_n-q|\le C_E4^{-n}$ by bounded difference and quadraticity. There are $O_E((1+n^2)^r)$ retained pairs by F51 Step 2. The derivative of $\phi_X$ is bounded for $s\ge0$. Thus replacing heights costs $O_E((1+n^2)^r4^{-n}/n)$. Each series tail costs $O_E(e^{-\delta n^2})$ for some $\delta>0$. For omitted pairs the canonical height sum exceeds $n^2\log2-O_E(1)$. In each unit shell $j\le q(P)+q(Q)<j+1$ there are $O_E((1+j)^r)$ pairs. The absolute majorant on this shell is $O_{E,M}((1+j/n)^{-M})$ for any $M$. Summing from $j\gg n^2$ gives $O_{E,M}(n^{2r+2-M})$ for $M>r+1$. This and (2) prove (3). The sizes make direct computation costly.
+\step{One arithmetic count per level}
+Take any rational $t_{n,j}$ approximating $nT_n(X_j)$ within $1/n$ in absolute value. Say a level passes when
+\[
+             \boxed{\quad \max_{0\le j\le b+1}|t_{n,j}-nD_n|<1/2 .\quad}      \tag{4}
+\]
+The rational test avoids a real half-integer decision. Such approximations can be made by refining enclosures of the finite expression, including its positive period. For every $E/\Q$ and every such family of approximations the following are equivalent.
+\begin{enumerate}
+ \item Rank equality, finiteness of $G$ and $c_r=\Lambda\#G$ all hold.
+ \item Every sufficiently large factorial $n=m!$ passes.
+ \item Arbitrarily large factorials pass.
+\end{enumerate}
+Under the first assertion (1) gives $U_r=c_r$ and $S_n=\#G$ on all sufficiently large factorials. Then (3) gives (4). Conversely along passing factorials,
+\[
+                S_n=U_r(X_j)/\Lambda+O_E(n^{-r-1}).
+\]
+The nested kernels exhaust the torsion group $G$. Bounded orders force $G$ finite. Step 2 with $B=\Lambda\#G>0$ gives the full conclusion. The factor $n$ in (4) ensures vanishing normalized error also at rank zero, where the unamplified tolerance alone would allow an incorrect constant in the real model. Only one arithmetic level enters each comparison after computing the fixed $b$. The different shifts still matter. Nothing above forces (4) at unbounded levels.
+\clearpage\head{II. A uniform gap on ordinary integer intervals}
+\step{A positive density alone can be deceptive}
+Put $u_j=U_r(X_j)/\Lambda$. For all integers $n$ tending to infinity,
+\[
+           t_{n,j}-nD_n=n^{r+1}(u_j-S_n)+O_E(1/n).              \tag{5}
+\]
+Each fixed $u_j$ is separated by a positive distance from every positive integer other than itself, uniformly over those integers. Thus apart from finitely many exceptions a level passes exactly when \emph{all} $u_j$ equal $S_n$.
+
+Suppose there are infinitely many passes. Then $u_j$ have one common positive integer value $B$ and Step 2 with common reading $\Lambda B$ gives rank equality. Every kernel of size $B$ is the same subgroup $H$. Indeed at each prime the kernels are nested, and their sizes are specified by the primary parts of $B$. Write $e=\exp H$, taking $e=1$ for the trivial group. We have $H=G[e]$ since any realizing level is a multiple of $e$. Let $\mathcal P$ be the primes $p$ with $G[ep]\ne H$. Up to finitely many exceptions the passes are precisely
+\[
+                 n=em,\qquad p\nmid m\quad(p\in\mathcal P).      \tag{6}
+\]
+Indeed if $G[em]$ is larger, its quotient by $H$ contains an element of prime order $p\mid m$, represented by a point killed by $ep$. This proves both directions. Finite sieving gives natural density $e^{-1}\prod_{p\in\mathcal P}(1-1/p)$, since a divergent reciprocal sum makes the upper bound zero, and a convergent one bounds the omitted density by its tail. This density can approach one on failure in the abstract model $G=(\Z/p)^2$, $u_j=1$.
+\step{A fixed weight detects every infinite group}
+For an interval $I$ of consecutive integers $\ge2$ define the rational proportion
+\[
+ W(I)=\frac{\sum_{n\in I}D_n^2\,{\bf1}_{\{n\ {\rm passes}\}}}
+            {\sum_{n\in I}D_n^2}.
+\]
+Take any sequence with $|I|\to\infty$, with no restriction on location. Under weights $n^\alpha$ for any fixed $\alpha\ge0$, every fixed residue class modulo $d$ has proportion tending uniformly to $1/d$. Partial summation bounds the discrepancy in the sum by $O(\max(I)^\alpha)$ against a total $\gg_\alpha |I|\max(I)^\alpha$ from the upper half.
+
+If $G$ is infinite it has finite subgroups of arbitrarily large order $h$, by generating them from finite subsets. On every multiple of $h$ we have $S_n\ge h$. Under weights $n^{2r}$ the mean of $S_n^2$ thus has lower limit at least $h$, for every such $h$. Meanwhile $S_n$ on passing levels is bounded by (5). Hence $W(I)\to0$. This uses neither a growth rate for $G$ nor a pairing on its primary components.
+\step{A sharp numerical separation for finite groups}
+Suppose now $G$ finite with exponent $M$. The limiting distribution under $D_n^2=n^{2r}S_n^2$ is the uniform distribution modulo $M$ reweighted by $S_n^2$. This follows from Step 7 by periodicity, ignoring finitely many exceptions. The prime coordinates remain independent by factorization. Write $p^a\Vert M$ and $s_i=\#G_p[p^i]$ for $0\le i\le a$. The perfect alternating Cassels--Tate pairing in this finite case gives at least two cyclic summands of largest order. Thus $s_{a-j}/s_a\le p^{-2j}$. Relative to the full local mass at $a$, the mass at truncated valuation $a-j$ is
+\[
+ R_{p,j}=(1-1/p)p^j(s_{a-j}/s_a)^2\le(1-1/p)p^{-3j},\qquad 1\le j\le a.
+\]
+Consequently the full mass is at least
+\[
+ \prod_{p\mid M}\frac{1-p^{-3}}{1-p^{-4}}
+       > c:=\frac{\zeta(4)}{\zeta(3)} .
+\]
+If BSD holds this is a lower bound on the limiting pass probability. Otherwise a common attainable target fixes a unique vector of truncated valuations by strict increase of $s_i$ and primary factorization. Some coordinate is deficient by Step 2. Its relative mass is at most $1/16$ since $(p-1)/p^4$ decreases for $p\ge2$. Its probability is at most $1/17$. Unattainable targets give zero. Hence
+\[
+ \boxed{\quad\lim W(I)>c\ \text{under full BSD},\qquad
+               \lim W(I)\le1/17\ \text{otherwise}.\quad}         \tag{7}
+\]
+In particular a limsup strictly above $1/17$ suffices. Both endpoints are sharp in paired models. Use the order-four example ($p=2$) of Step 6 for the upper failure bound. For the lower bound take $(\Z/M)^2$ with common target $M^2$ and let $M=m!$ grow. Each prime factor tends to its infinite geometric sum after inversion and the tail converges by comparison with $\sum p^{-3}$. These models make no assertion of elliptic realization.
+\step{The critical power and a rank-free alternative}
+Replace $D_n^2$ by $D_n^\alpha$, $\alpha>0$. In the finite paired model the infimum of the limiting probability of full capture, over all finite paired groups, is
+\[
+ c_\alpha=
+ \begin{cases}
+     0 & 0<\alpha\le1,\\
+     \zeta(2\alpha)/\zeta(2\alpha-1)&\alpha>1.
+ \end{cases}
+\]
+For $\alpha>1$ replace $3$ in the geometric ratio by $2\alpha-1$ and use the same exhaustion. For $0<\alpha\le1$ already squarefree $M$ in $(\Z/M)^2$ gives relative losses $(1-1/p)p^{1-2\alpha}\ge1/(2p)$ at each prime. The product of their reciprocally normalized masses goes to zero over primorials by divergence of $\sum_p1/p$. The proof of zero limiting mass for infinite $G$ works for $\alpha>1$ since the lower bound becomes $h^{\alpha-1}$. The original gap (7) also holds without pairing if one uses fourth powers instead, since a single cyclic factor gives the needed decay.
+
+Another option keeps the arithmetic count in the denominator. For $X\ge2$ integral let $k=\lfloor\log_2 X\rfloor$, $y_{n,j}=t_{n,j}/(nD_n)$ and
+\[
+       M_{X,j}=X^{-1}\sum_{X<n\le2X}(2-y_{n,j})_+^k.
+\]
+By (5), $y_{n,j}=u_j/S_n+O_E(n^{-2})$. If $G$ is infinite, or finite with $u_j<\#G$, take $d$ with $S_d>\max(0,u_j)$. On multiples of $d$ the base is eventually at least $1+\delta$ for some $\delta>0$. If $G$ is finite with $u_j>\#G$ every base is eventually at most $1-\delta$ for some $\delta>0$. In the remaining case only multiples of the exponent $M$ have $\#G/S_n=1$, with the other ratios integers at least two. Hence $M_{X,j}=1/M+O_E(1/X)$ there, since $k/X^2=O(1/X)$. Thus $1/k\le M_{X,j}\le k$ at arbitrarily large $X$ for each $j$, even separately, would suffice and is necessary.
+\step{A signed target admitting cancellations}
+Let each $n$ receive score $+1$ when $t_{n,j}-nD_n\ge1/2$, $-1$ when it is $\le-1/2$, and $0$ otherwise. Let $L_j(I)$ be its mean under $D_n^2$. For each $j$ the limit exists, and
+\[
+ \boxed{\quad\text{full BSD}\quad\Longleftrightarrow\quad
+               1-2c<\lim L_j(I)<1\quad\text{for all }j .\quad}       \tag{8}
+\]
+Indeed when $G$ is infinite, bounded $S_n$ carry negligible mass by Step 7, so the limit is $-1$. For finite $G$ the eventual score equals $\operatorname{sgn}(u_j-S_n)$ by (5). If $u_j<\#G$ the limit is below $1-2c$, if $u_j>\#G$ it is one, and at equality it belongs to $[0,1-c)$. Apply Step 2. One may even replace the tolerance $1/2$ by $\sqrt n$, since this tends to infinity but is $o(n)$.
+
+For example, independent of rank, it would suffice to have a limit point strictly above $1-2c$ for each score and infinitely many nonpositive scores at each shift. The former excludes all deficits and infinite $G$. The latter excludes each excess, which would eventually give only positive scores. The hard step is to bound the signed imbalance for actual point sums and Selmer counts. A lower estimate cannot follow from divisibility alone. The paired model of Step 6 can agree through any prescribed finite range by choosing $p$ above it, yet have a limiting failure probability arbitrarily close to one under these weights.
+\step{The bounds after excluding small primes}
+Suppose $G[p]=0$ for all primes $p<P$, with $P$ prime. Put
+\[
+ \eta_P=\frac1{2(P-1)^2},\qquad \delta_P=\frac{P-1}{P^4+P-1}.
+\]
+Together with (7) we obtain $>\max(c,1-\eta_P)$ on success and $\le\delta_P$ on failure. Indeed the sum of the deficient relative masses at $p$ is bounded by $(p-1)/(p(p^3-1))<p^{-3}$. Sum over integers $\ge P$ and use the integral bound. A wrong common attainable value fixes a deficient coordinate with conditional proportion at most $\delta_P$ by monotonicity of $(p-1)/p^4$. The infinite case still gives zero. Thus even separate limsups exceeding $\delta_P$ for the individual shifts would suffice. This uses (5) for each shift before applying Step 2 to the resulting common value.
+
+For the marked curve and $P=5011$ on the inputs in Step 20, the failure ceiling is below $8\cdot10^{-12}$, with success above $1-2\cdot10^{-8}$. This separation is asymptotic only. To see the limitation, the model $(\Z/p)^2$ for any $p\ge P$ with common target one matches every level below $p$ and its full limiting pass fraction is $(p-1)/(p^4+p-1)$. No estimate on a fixed prefix forces the limit.
+\clearpage\head{III. Independent arithmetic tests for the marked curve}
+\step{Three returns constrain the earlier factorial test}
+This step uses the F54 readings $b_i$ at $(2^i)!$, not the new readings. On $E:y^2=x^3-7585x$ use the inherited rank four, even sign and $c_0=0$. Assume unbounded individual successes $1/2\le\max(0,b_i)^i\le2$ but failure of BSD. F54 leaves only a positive degree-two main term since a constant at unbounded hits would force the full formula. With $N_i=2^i$, $L=\log 2$, $X_i=\log(N_i!)$, $T_i=\sqrt{\#G[N_i!]}$, we have at hits
+\[
+ T_i=C_* X_i(1+O(1/i)),\qquad X_i=N_i(Li-1)+O(i)
+\]
+for a fixed $C_*>0$. Every primary part is finite, since unbounded exponent at a fixed $p$ would force $\#G[N_i!]\ge p^{\lfloor N_i/p\rfloor}$. Thus the finite-primary pairing makes the $T_i$ integral and nested in divisibility. Any prime $p$ in a later quotient must exceed $N_i/2$ at a large hit. Otherwise $p^{\lfloor N_i/p\rfloor}\le T_i$ contradicts the displayed bound by using $p\le\sqrt{N_i}$, $\sqrt{N_i}<p\le N_i/3$ and $N_i/3<p\le N_i/2$ separately.
+
+For two late hits $i<j$ the quotient exceeds one and $j\ge2i-2$, since at $j\le2i-3$ the quotient is at most $(1/4+o(1))N_i$. For $j=2i-2$ it must be one prime $p=(1/2+O(1/i))N_i$, which already divides $T_i$. With a preceding hit $\ell<i$ this prime was absent at $\ell$. Therefore
+\[
+         \frac{T_i}{pT_\ell}=\frac{2Li}{X_\ell}(1+O(1/\ell))
+\]
+is either one or exceeds $N_\ell/2$. In particular such a triple with $i=o(\ell 2^\ell)$ at unbounded starts rules out the failure alternative. For a chain $i_0<\cdots<i_s$ of late hits, $s\ge1$, we obtain $i_s\ge2^s(i_0-3/2)+1$. Indeed ordinarily $i-1$ at least doubles at the next hit. Pair each exceptional transition after the first with its preceding transition. They are disjoint since $i$ must be exponentially large in $\ell$, and together $2i-3\ge4(\ell-1)$. An initial exception loses only one after doubling. Records A and B discuss the extremal models and higher degrees.
+\step{A sufficient test with four auxiliary factors}
+Use the marked hypotheses of F53B and F54 at $p\ge5011$. In this part $K=\Q(i)$, $\mathfrak p\mid p$, $k=\mathcal O_K/\mathfrak p$, $Q=\#k$, $D=K(E[\mathfrak p])$ and $\Delta=k^\times$. Let $e$ project to the torsion orbit, $\mathcal O=e\Z_p[\Delta]$ the unramified coefficient ring and
+\[
+ A_0=e\mathrm{Cl}(D)[p^\infty]\simeq\bigoplus_{i=1}^d \mathcal O/p^{a_i},
+ \qquad a_1\ge\cdots\ge a_d>0 .
+\]
+The strict point forms on $A_0/p$ span a subspace of dimension $h=3$ or $4$, and $d\ge h$, with $d-h$ even for $h=3$. The goal is $d=h$.
+
+Assume a compatible family $\kappa_m(N)\in e(D^\times/D^{\times p^m})$ indexed by squarefree products of allowed primes of $K$ split in $D(\mu_{p^m})$, omitting a fixed finite exceptional set. Assume valuations vanish modulo $p^m$ off $N$, and at a fresh prime $\mathfrak l$ the projected valuation of $\kappa_m(N\mathfrak l)$ equals, up to a unit, the residue logarithm of $\kappa_m(N)$ at $\mathfrak l$. This means the multiplicative residue modulo $p^m$th powers in a cyclic coordinate, choosing the generator consistently across the free orbit. These are the finite local relations in Ohshita, Kyoto J. Math. 53 (2013), Proposition 3.9, with first auxiliary product one. See record E for the elliptic-unit hypotheses. We keep their application to the chosen systems explicit.
+
+At precision $m=1$, suppose $\kappa_1(N)\ne0$. Write $B_N$ for $A_0$ modulo the span of the projected prime classes over $N$. If $B_N\ne0$, choose a fresh prime with nonzero residue coordinate and nonzero class in $B_N/p$ as justified next. The valuation of $\kappa_1(N\mathfrak l)$ gives a principal relation expressing a nonzero multiple of this new class as zero in $B_N/p$, a contradiction. Thus $B_N=0$ and $d\le\nu(N)$, the number of factors. A nonzero witness with $\nu(N)\le4$ forces $d=h$ in both branches, hence $G[p]=0$. This direction needs no initial unit index formula.
+\step{Prime selection and the exact depth profile}
+Define depth as the largest $u\le m$ such that the class is divisible by $p^u$. If $u<m$, divide the class to precision $m-u$. Its reduction modulo $p$ is nonzero by maximality. Over $L=D(\mu_{p^m})$ this reduction remains nonzero. In the split case the cyclotomic group over $D$ has a central prime-to-$p$ element acting nontrivially on $\mu_p$ by inertia at the other prime above $p$. Its first cohomology with these coefficients vanishes by the central element argument. In the inert case the inflation kernel has cyclotomic character, different from the faithful orbit since $\Delta$ acts through the norm on $\mu_p$ and trivially by conjugation on $\mathrm{Gal}(L/D)$. Apply inflation-restriction. Thus a nontrivial Frobenius on the $p$th root of the divided representative forces exact residue depth $u$.
+
+The class field for $A_0$ over $D$ is disjoint from $L$ over $D$, since any intersection would give a trivial-action quotient and a nonidentity scalar minus one acts invertibly. In the joint normal closure over $K$, restrict to the subgroup fixing $L$. Each bad condition is contained in a proper subgroup of index at least $p$. These are trivial Kummer action, failure to have maximum order in a nonzero $B_N$, and failure to extend the point columns when their span is incomplete. The second is the kernel of multiplication by $p^{j-1}$ for exponent $p^j$ in the quotient. The third uses the evaluation map to the dual of the strict forms. The union has fraction at most $3/p<1$. Chebotarev realizes a permitted element with a suitable lift. No independence of the Kummer and class fields is required.
+
+For a chosen prime of maximum order $p^j$, let $t$ be the new depth. Then $t\le u$. Dividing the new class gives
+\[
+                  p^{u-t}v x_{\mathfrak l}\in p^{m-t} B_N,
+                       \qquad v\in\mathcal O^\times .
+\]
+A maximum-order element generates a cyclic summand, by a unit coordinate in a longest factor. Since $u<m$, projection there forces $u-t\ge j$. Iteration to zero quotient proves depth at least $\min(m,\operatorname{length} B_N)$ for every class. Removing $i$ generators loses at most $\sum_{j\le i}a_j$ in length, as seen on successive torsion layers of their span. If $m>\sum_j a_j$ and an initial system has depth exactly $\sum_j a_j$, all maximum-order steps must give equality. Hence
+\[
+ \min_{\nu(N)=i}\operatorname{depth}\kappa_m(N)=\sum_{j>i}a_j
+                         \qquad(0\le i\le d).
+\]
+This converse depends on the exact initial index for the chosen lattice. Only a derivative of depth zero survives reduction to precision one. Identifying that reduction with the precision-one system requires the norm compatibility of record E. For linear combinations take common generators and common comparison units in the local relations. No uniform nonvanishing at four factors has been shown.
+\step{A lower bound for local separation}
+Use F54 Steps 14--15. Put $C_0=A_0/p$, $V=C_0^\vee$, $R_0$ the strict forms and $W=R_0^\perp$. A split test at $x$ sees only whether $f(x)=0$. Let $B$ span the tested vectors in $W$. Pass to $C_0/B$ and its dual, replacing $W$ by $W/B$ of dimension $t$. Forms not vanishing on $B$ were already distinguished. For $t>0$, let $m$ count the remaining distinct projective tests $x_i$ outside this residual $W$. Separation of every extra form from every known one requires
+\[
+              m\ge Q\quad(t=1),\qquad m\ge2Q-1\quad(t\ge2).
+\]
+Indeed $m=0$ fails. Take a nonzero point form $r_0$ with fewest zeros $s<m/Q$, by averaging over the nonzero point forms. Let $L$ span the zero tests. In $L^\perp$ complement the point forms there by $Z$. Its dimension $c=t-\dim(W\cap L)$ is at least $t-\max(0,s-1)$ since any test spanning $L$ lies outside $W$.
+
+For $c>0$ let $P(f)$ be the product of the $m-s$ other evaluations. Then $P(r_0)\ne0$ and for every $0\ne z\in Z$ both $P(z)$ and $P(r_0+z)$ must vanish under separation. Thus $(P(r_0+z)-P(z))/P(r_0)$ represents the zero indicator on $Z$ with degree at most $m-s-1$. Its unique reduced polynomial $\prod_{i=1}^c(1-z_i^{Q-1})$ has degree $c(Q-1)$, by univariate interpolation successively in each coordinate. Reduction by $z_i^Q=z_i$ never raises degree. For $s\le1$ the bounds follow. For $s\ge2$ already $m>2Q$. The bounds are attained at $t=1,2$ by the union of the lines $x+\lambda w_i$ for $x$ outside $W$ and a basis $w_i$ of $W$. An extra form varies on some line, a point form is constant. This restriction concerns unlabelled local algebras only.
+\clearpage\head{IV. Two signed bounds on the marked analytic data}
+\step{The maximal interval of positive derivatives}
+Keep the inputs of F54 Steps 16--17 and its record C. In this section only,
+\[
+ g(w)=F(\sqrt w)/w=(w-u)h(w),\qquad h(w)=h(0)\prod_\lambda(1+w/\lambda).
+\]
+Here $F(0)=0$, $|u|<2.04\cdot10^{-1897}$ and $h(0)>246.06$. The first three $\lambda$ lie in $(1.13,1.15)$, $(1.57,1.58)$ and $(2.77,2.79)$. Each remaining $\lambda$ has $s=|\lambda|>3.5$ and satisfies $\Re\lambda\ge s-1/2$ and $(\Im\lambda)^2\le s-1/4$. Indeed with $-\lambda=(\sigma+i\gamma)^2$ use $|\sigma|\le1/2$ and $4\sigma^2(s-\sigma^2)\le s-1/4$. Put
+\[
+ S(y)=\sum_\lambda(\lambda-y)^{-1},\quad 3.71<S(0)<3.72,\quad
+ T=\sum_\lambda|\lambda|^{-2}<1.74 .
+\]
+For the last two bounds use $h'(0)/h(0)$ and add $.42$ to the three inverse square bounds, respectively.
+
+For $0\le y\le1/4$ define $h_j(y)=[v^j]h(-y+v)$. Each normalized real linear or conjugate quadratic factor $p$ of $h(-y+v)$ satisfies $p'\le p'(0)p$ coefficientwise. Indeed for a pair, $(\Re\lambda-y)^2\ge(s-.75)^2>s-.25\ge(\Im\lambda)^2$. With $z=(\lambda-y)^{-1}$ this gives $2|z|^2<4(\Re z)^2$. Thus $S'(y)>0$, and multiplication and locally uniform convergence give
+\[
+              0<(j+1)h_{j+1}(y)\le S(y)h_j(y).
+\]
+There are infinitely many factors by gamma growth on the positive ray.
+
+There is a unique $y_*\in(.23,.25)$ with $(y_*+u)S(y_*)=1$. The product increases where positive. At $.23$ use $S(y)\le3.72+yT/(1-y/1.13)$, and at $.25$ use $S(y)>3.71+y(1/1.15^2+1/1.58^2+1/2.79^2)$. At $-y_*$ the derivative of $g$ vanishes, but every Taylor coefficient of order $j\ge2$ is at least $(1-1/j)h_{j-1}(y_*)$. Thus $(-y_*,\infty)$ is the largest open ray on which every derivative of positive order is strictly positive. On $I=[-.001,.001]$ even $g'>240$, since $\sum|\lambda|^{-1}\le(7/6)S(0)$, $h(-.001)\ge h(0)(1-.001(7/6)3.72)$ and $S(.001)<4.35$.
+\step{The extremal real interpolation nodes}
+Fix $n\ge1$ and $\rho>1/4$. For any multiset $X$ of $n+1$ real nodes at least $\rho$, let $P_X$ interpolate $g$ with derivatives at repeated nodes, of degree at most $n$. For each $w\in I$, the two quantities
+\[
+ (-1)^{n+1}(g(w)-P_X(w)),\qquad (-1)^n(g'(w)-P_X'(w))
+\]
+are positive and uniquely minimized when every node is $\rho$. For the repeated node use Taylor's theorem separately on $g$ and $g'$. Holding $n$ nodes $Z$ fixed, move one node from $x$ to $y>x$. Newton interpolation gives
+\[
+ P_{Z,y}(w)-P_{Z,x}(w)=(y-x)g[Z,x,y]\prod_{z\in Z}(w-z).
+\]
+The divided difference is positive by the mean value theorem with multiplicities. The product and its derivative have signs $(-1)^n$ and $(-1)^{n-1}$. This proves both strict inequalities for the increase. Over the open Euler region the infimum is consequently at a repeated node approaching $1/4$ from above. No convergence at the boundary is required. This result is restricted to real Hermite interpolation and the derivative of its interpolant.
+\step{A finite approximation with both error bounds}
+Fix $1/4<\rho\le.251$. Let $P_n$ be the Taylor polynomial at $\rho$. Define
+\[
+ B=9\cdot7000^{80}80!/6400,\quad
+ R_n=B\left(\frac{.252}{6400-.251}\right)^{n+1},\quad J_n=(n+1)R_n/.252.
+\]
+On $I$, the errors of $P_n$ and $P_n'$ are bounded by $R_n,J_n$. Indeed $g(6400)<B$ by $A<7000$ and $|L(E,81)|\le2\zeta(80)$. All Taylor coefficients at $\rho$ are positive including the constant, so one may bound the tail by the total at 6400 times the largest ratio of weights. For the derivative this ratio is bounded using $j(.252)^{j-1}/(6400-.251)^j$, decreasing for $j\ge1$.
+
+Set $K_t^*(w)=(\cosh(t\sqrt w)-1)/w$ by analytic continuation at zero. By the split Mellin identity, using $F(0)=0$ before truncating, $g$ is the limit of
+\[
+ g_M(w)=2\int_{1/A}^\infty\sum_{m=1}^M a_m e^{-mx}K^*_{\log(Ax)}(w)\,dx.
+\]
+Use $P_{n,M}$ for its Taylor polynomial at $\rho$. The Taylor weights $.252^j$ and $j(.252)^{j-1}$ are at most $2^j$. The kernel has nonnegative Taylor coefficients at $\rho$, so the two errors in changing polynomials are dominated using $K_t^*(\rho+2)\le e^{2t}$ for $t\ge0$. As $|a_m|\le2m$, the bound for either change is
+\[
+ 4\sum_{m>M} e^{-m/A}(1+2A/m+2A^2/m^2)
+       <8A e^{-M/A}<\eta_\ell
+\]
+for $M=31\,000\,000+70\,000\ell^2$, $\eta_\ell=10^{-1918-4\ell^2}$, $\ell\ge0$ integral. Here one uses the geometric sum, $e>2.71828$ and $e^{10}>10^4$.
+\step{Nested intervals for the root and the fourth coefficient}
+For $n=529+2\ell,530+2\ell$ let $v_n$ be the root in $I$ of $P_{n,M}+(-1)^n2\eta_\ell$ and put $\beta_n=P_{n,M}'(0)-(-1)^n2\eta_\ell$. Then
+\[
+ v_{530+2\ell}<u<v_{529+2\ell},\qquad
+ \beta_{530+2\ell}<c_4<\beta_{529+2\ell}.
+\]
+In fact $g'(0)=c_4$, and Step 17 supplies opposite signs for the two errors. Including the Fourier error, the corrections enlarge their signed magnitudes by between $\eta_\ell$ and $3\eta_\ell$. Each corrected polynomial is increasing on $I$ and changes sign there by $g'>240$, $|u|<10^{-6}$ and Step 18. With $n=529+2\ell$, the widths are bounded respectively by
+\[
+       (R_n+R_{n+1}+6\eta_\ell)/240,\qquad
+                       J_n+J_{n+1}+6\eta_\ell .
+\]
+The first bound uses the mean value theorem on $g$ between the two endpoints. At $\ell=0$ these bounds are less than $50859\cdot10^{-1918}$ and $25672\cdot10^{-1912}$.
+
+For the same $\rho$ at all orders, both intervals nest strictly. At zero $g_j=[w^j]g$ satisfies $g_{j+1}/g_j<3.73/j$ for $j\ge1$ by Step 16, using $g_j=h_{j-1}(0)-u h_j(0)$. Translating to $\rho$ preserves this bound since $(j+k+1)/((j+1)(j+k))\le1/j$ in the binomial sums. Thus consecutive derivative term magnitudes on $I$ have ratio at most $3.73(.252)(j+1)/j^2<1$ for $j\ge2$. Value term ratios are smaller. Adding two terms strictly tightens each signed approximation, and $3\eta_{\ell+1}<\eta_\ell$. Monotonicity of the polynomials gives the root assertion.
+
+Consequently $c_2=0$ and $c_4=\Lambda=4\Omega R$ hold exactly when every pair of brackets contains $0$ and $\Lambda$, respectively. The width bounds are rigorous on the inherited inputs. The endpoints have not been evaluated here. Containment at all orders remains open.
+\clearpage\head{V. The arithmetic interval}
+\step{Twelve additional primes}
+Use the next twelve consecutive primes after 4933. For the least prime $q\equiv1\bmod p$, $m_j$ denotes the sum of rounded vector entries weighted by $\binom nj$ at index $n$, reduced modulo $p$. The four point and six pair evaluations determine the separate matrix $H_q$ by half-polarization. See \texttt{records/finite55.md}. In each case
+\[
+ m_0=m_1=m_2=m_3=0,\qquad m_4=4(a_q-2)\det H_q\ne0\pmod p .
+\]
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr@{\quad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+4937&69119&0&3203&1451&4973&69623&0&3862&3247\\
+4943&9887&0&890&3596&4987&19949&-164&965&2815\\
+4951&89119&0&3092&2089&4993&19973&254&4390&2273\\
+4957&89227&0&3941&127&4999&19997&52&683&2078\\
+4967&29803&0&2908&2120&5003&10007&0&4942&633\\
+4969&59629&-454&296&3683&5009&90163&0&1954&1008\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The worst rational allowance was below $0.000002506$ grid units, against a fixed ceiling $0.000022$. Every row was retained. Lean checks the supplied reduced vectors and the determinant congruences. Identification with modular symbols uses the inherited Gaussian, period and grid hypotheses. The transfer in F31 Steps 1--5, equation (1), uses the nonzero fourth residue. Determinant agreement is a separate test.
+
+\textbf{Conditional consequence.} With those inputs and the previous exclusions, the interval contains 500 consecutive primes from 1021 to 5009. Thus $G=\Sha(E/\Q)$ satisfies $G[p]=0$ for $p<5011$, including the earlier small primes. If $G$ is finite and nontrivial, pairing gives $\#G\ge5011^2=25\,110\,121$. Returning to F53 notation $S_n=\#G[n]$, we have $S_{j!}=1$ through $5010$, so F53 Step 6 gives
+\[
+ \boxed{\quad R_j(j!)-1/j\le Y_{2^j}\qquad(50\le j\le5010).\quad}
+\]
+No vanishing of $c_2$ is needed for this finite range.
+
+\textbf{What remains open.} This extension neither reaches $8192$ in F54's adjacent test nor supplies a pass of the new test (4). For the marked curve, a uniform four-factor witness as in Step 13 would finish the remaining prime exclusions on the stated inputs. One must also prove the exact analytic equalities in Step 19 for this route. For general curves, the central problem is to obtain a lower bound strictly above $1/17$ for the limsup in (7) directly from the arithmetic and analytic sums, or to force the two signed inequalities in (8). No such estimate has been proved here.
+\clearpage
+\fancyhead[L]{\small\color{sea}APPENDIX\quad / \quad F54 AS RECORDED}
+\setcounter{itemno}{0}
+\input{history/argument54.inc}
+\end{document}
