@@ -1,0 +1,9 @@
+# F58 verification on Sprites
+
+Run bash run.sh from this directory with the pinned Lean 4.37.1 and Mathlib dependencies installed. The script builds PaperAudit, checks Combined.lean, then tests 40 declarations in separate Lean invocations against types stored under expected. The statements are extracted from the reviewed headers, so the test detects type drift and build failures. Mathematical fidelity still requires reading those headers against the paper. The verifier rejects any axiom outside propext, Classical.choice and Quot.sound. Of 40 checks, 26 use none. Sources and expected types are bound by sources.sha256. See setup.log, build58.log, rows.log, total.log, separate.jsonl and stage.ok.
+
+* Phase proves six auxiliary statements on exponents, two interval estimates, count doubling, recovery by differences and the logical implication from the two assumed limits to the bias test. In particular phaseBias takes both limits as hypotheses.
+* Arithmetic proves ten small checks. They concern multiples, paired jumps, the missed-factor lower bound, a recurrence implication, two disk constants, the parity argument, four integral point identities, a rejected auxiliary and the numeric threshold.
+* RowsA58 through RowsC58 give 12 evaluations via Moments and 12 determinant and residue identities by reduction. Each expected ratio type uses a fully expanded 24-term determinant. The matching of those numbers to the matrices and of the supplied lists to the integer files is checked in Python.
+
+Boundaries include all analytic estimates, Selmer and pairing theory, central values, external theorems, generation of local witnesses, the numerical grid and the arithmetic interpretation of the vectors. None is certified by these Lean statements. No general BSD theorem is declared. The first isolated run failed the unused-binder warning for localBound in the expected type. Prefixing the unused binder with an underscore fixed the harness. The retained run passed.

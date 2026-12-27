@@ -1,0 +1,356 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,margin=0.86in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,lmodern,xcolor,fancyhdr,microtype}
+\usepackage[hypertexnames=false,colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\definecolor{ink}{HTML}{182F50}\definecolor{sea}{HTML}{026D65}
+\pagestyle{fancy}\fancyhf{}\fancyhead[L]{\small\color{sea}BIRCH--SWINNERTON-DYER\quad / \quad F58}
+\fancyhead[R]{\small\color{ink}Andrew S. Rice}\fancyfoot[R]{\thepage}
+\fancyfoot[L]{\small\color{sea}Research notes \quad / \quad 26 December 2026}
+\setlength{\parskip}{4pt}\setlength{\parindent}{0pt}\setlength{\emergencystretch}{2em}
+\newcommand{\Q}{\mathbf Q}\newcommand{\F}{\mathbf F}\newcommand{\Z}{\mathbf Z}
+\newcommand{\Sha}{\mathrm{Sha}}\newcommand{\Sel}{\mathrm{Sel}}\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\head}[1]{\par{\large\bfseries\color{ink}#1}\par}
+\newcounter{itemno}\newcommand{\step}[1]{\refstepcounter{itemno}\par\smallskip{\bfseries\color{sea}\theitemno.\enspace #1.}\enspace}
+\newcommand{\B}{\widehat B}\newcommand{\A}{\widehat A}
+\hypersetup{pdftitle={F58. A phase test for the leading coefficient},pdfauthor={Andrew S. Rice}}
+\begin{document}\raggedbottom\pdfbookmark[0]{F58. A phase test for the leading coefficient}{fiftyeight}
+{\small\bfseries\color{sea} ANDREW S. RICE \quad / \quad RESEARCH NOTES \quad / \quad 26 DECEMBER 2026}\par
+{\LARGE\bfseries A phase test for the leading coefficient in BSD\par}
+\smallskip
+For every elliptic curve over the rationals we construct a sequence whose limiting distribution distinguishes the full formula from every failure. We prove the alternatives and investigate whether the required bias follows from independent arithmetic. This last step is open. Earlier work is appended with its original qualifications.
+\head{I. An oscillating comparison for every curve}
+\step{One real sample and an increasing arithmetic count}
+Let $E/\Q$ have rank $r$, $G=\Sha(E/\Q)$, and $\Lambda=\Omega C R/\tau^2>0$ as in F57, with full abscissa height regulator $R$. Write $L(E,1+t)=\sum_{j\ge0}b_jt^j$. The target is
+\[
+ G\text{ finite},\quad b_0=\cdots=b_{r-1}=0,\quad b_r=\Lambda\#G .       \tag{1}
+\]
+When $r=0$ the list of lower coefficients is empty. For integers $n\ge2$ use the mod-two span bound $\rho_n$ of F57 Step 6, eventually $r$. Set $D_m=\#\Sel_m(E)/\#E(\Q)[m]$ and
+\[
+ a_n=(2\rho_n+3)^{-1},\quad t_n=n^{-2a_n},\quad
+ S_n=D_{n!}/(n!)^{\rho_n}.
+\]
+Kummer gives $D_m=m^r\#G[m]$. Eventually $S_n=\#G[n!]$ and these counts form a divisibility chain exhausting the torsion group $G$. Thus either $S_n=S=\#G$ eventually or $S_n\to\infty$.
+
+Use the two finite quantities of F57 Step 12,
+\[
+ \Lambda_n=\frac{\Omega C V_{\rho_n}^2(n^2\log2)^{\rho_n}}{N(n)^2},
+ \qquad P_n(t)=\sum_{m\le 2^{12n}}\frac{A_m}{m^2}
+                  \sum_{j=0}^n\frac{((1-t)\log m)^j}{j!}.
+\]
+Here $V_k$ is unit ball volume, $N(n)$ counts rational points of multiplicative abscissa height at most $2^{n^2}$ including the origin, and $A_m$ are the ordinary Dirichlet coefficients including the bad factors. Take $\theta_n$ rational within $1/n$ of
+\[
+                 n^{a_n}\left(\frac{P_n(t_n)}
+               {t_n^{\rho_n}\Lambda_n S_n}-1\right).                     \tag{2}
+\]
+Any such choice works. Each input is finite, without a claim of practical complexity. With $\alpha=1/(2r+3)$,
+\[
+ \theta_n=f_{S_n}(n)+O_E(n^{-\alpha}),\qquad
+ f_s(x)=\frac1s\sum_{j=0}^r\frac{b_j}{\Lambda}x^{(2r-2j+1)\alpha}
+                                    -x^\alpha .                         \tag{3}
+\]
+Indeed F56 (14) applies on this real ray, and the lattice estimate gives $\Lambda_n/\Lambda=1+O_E(n^{-1})$. The largest exponent is $1-2\alpha$. The analytic remainder after term $r$ costs $O_E(n^{-\alpha})$, uniformly for $S_n\ge1$. On (1) the main term is zero eventually.
+\step{A first derivative estimate with a moving denominator}
+Put $e(u)=\exp(2\pi i u)$. We use the following elementary estimate. If $g'$ is monotone on an interval with $\lambda\le|g'|\le1/2$ for $\lambda>0$, the sum of $e(g(n))$ over its integers is $O(1/\lambda)$. Conjugate to make the derivative positive. The increments $v_n=g(n+1)-g(n)$ are monotone in $[\lambda,1/2]$. Sum
+\[
+ e(g(n))=\frac{e(g(n+1))-e(g(n))}{e(v_n)-1}
+\]
+by parts, omitting the last integer at cost at most one. The reciprocals have constant real part and monotone imaginary part $-\frac12\cot(\pi v_n)$, giving total variation and endpoint sizes $O(1/\lambda)$.
+
+Fix $0\ne h\in\Z$. Throughout $[X,2X]$ we have $|h f'_s|\ll_{E,h} X^{-2\alpha}$ for every $s\ge1$. The derivative is monotone on at most $r+1$ intervals unless constant, since after a power of $x$ is removed its derivative is a polynomial in $x^{2\alpha}$ of degree at most $r$. Thus away from any exceptional interval, a lower bound $|f_s'|\gg_E X^{-1+\alpha/2}$ suffices for total cost $O_{E,h}(X^{1-\alpha/2})$ per fixed $s$. No lower bound on the distance of a Taylor coefficient to rational numbers is needed.
+\step{One short interval accounts for all possible stationary points}
+Suppose $b_j\ne0$ for some $j<r$. Take the least such $j$, set $d=r-j\ge1$, $c=b_j/\Lambda$, and write
+\[
+ \frac{x^{1-\alpha}}{\alpha}f_s'(x)=\frac{B(x)}s-1,\qquad
+ B(x)=(2d+1)c x^{2d\alpha}+O_E(x^{(2d-2)\alpha}).
+\]
+This is an exact polynomial in $x^{2\alpha}$ with the indicated leading term. If $c<0$ there is no cancellation for large $X$. If $c>0$, then on the whole block
+$B(x)\asymp_E X^{2d\alpha}$ and $B'(x)\asymp_E X^{2d\alpha-1}$ by differentiating the polynomial. Where
+\[
+                         |B(x)/s-1|< X^{-\alpha/2},                     \tag{4}
+\]
+one must have $s\asymp_E X^{2d\alpha}$. The left side before taking absolute values has derivative $\gg_E1/X$ there. Monotonicity and the mean value theorem put the exceptional points in one interval of length $O_E(X^{1-\alpha/2})$. Count these integers trivially. Step 2 on the complement gives a bound of this same order on every subinterval, uniformly in $s$.
+
+If all coefficients below rank vanish, $B=b_r/\Lambda$ is constant. On failure of (1), $|B/S_n-1|$ is bounded away from zero eventually, since either $S_n$ is an incorrect constant or it tends to infinity. This includes $b_r=0$ and $r=0$. Thus Step 2 applies directly whenever the actual count is held fixed.
+\step{Uniform cancellation within a block on failure}
+In fact on failure, for every subinterval $I\subset[X,2X]$ and fixed $h\ne0$,
+\[
+                 \left|\sum_{n\in I}e(h\theta_n)\right|
+                         \ll_{E,h} X^{1-\alpha/2}.                       \tag{5}
+\]
+In Step 3 with $d>0$ stop at the first count $S_n>X^{2d\alpha+1}$ if present. From there $f_{S_n}(n)=-n^\alpha+O_E(X^{\alpha-1})$ and Step 2 controls the simple phase. Before this point there are $O_E(\log X)$ constant intervals because distinct counts at least double. For $c>0$ only a bounded number of distinct counts can meet $[\frac12\min B,2\max B]$ on the block, as the endpoint ratio is bounded. Apply Step 3 only to those. All others, including the negative-leading case, have $|B/s-1|\ge1/2$ and cost $O_{E,h}(X^{1-\alpha})$ each. Their total is absorbed by (5). For constant $B$ use the same split at $S_n>X$ with no exceptional counts. Finally (3) changes the sum by $O_{E,h}(X^{1-\alpha})$. This proof allows arbitrarily large jumps and uses no assertion about Selmer parity.
+\clearpage\step{A bounded average for all three conclusions}
+Write $C_E(N)=N^{-1}\sum_{2\le n\le N}\cos(2\pi\theta_n)$. Then
+\[
+ C_E(N)=\begin{cases}
+ 1+O_E(N^{-2\alpha})&\text{on (1)},\\
+ O_E(N^{-\alpha/2})&\text{otherwise}.
+ \end{cases}                                                            \tag{6}
+\]
+The first line uses $1-\cos t\le t^2/2$. The second follows by dyadic summation. In particular full BSD for every elliptic curve over the rationals is equivalent to
+\[
+        \boxed{\qquad \text{for every }E/\Q,\quad
+                \limsup_{N\to\infty} C_E(N)>0 .\qquad}                   \tag{7}
+\]
+No common positive lower bound is required. More generally the fractional parts on failure are uniformly distributed, even on varying intervals in $[X,2X]$ of length $\gg X^{1-\alpha/2+\epsilon}$ for any fixed $\epsilon>0$ for which such intervals exist. Apply the Weyl criterion to (5), or approximate continuous periodic functions by trigonometric polynomials and squeeze interval indicators from above and below. On success the circle values converge to the identity. Thus it suffices to exhibit a fixed arc of normalized length $l<1$ and a fixed $\eta>0$ with observed proportion at least $l+\eta$ along an unbounded sequence of prefixes. A shrinking excess need not suffice. The proof of the alternatives does not provide this excess.
+
+Integer powers could hide an integer discrepancy in the phase. The fractional powers in (3) prevent this. The signed test of F57 Step 14 has been replaced here by a bounded single-curve test. The proof does not rely on any general external rank or finiteness claim.
+\bigskip\head{II. How sparse can a congruence proof be?}
+\step{Rounding with vanishing input error}
+Use F57 Step 16 with its rational error reduced from $1/8$ to $1/n$. Set
+\[
+ D=r+1,\quad W(X)=\Lambda^{-1}\sum_{i=0}^r b_i X^{r+1-i},\quad
+ V(X)=X(W(X+1)-W(X)),\quad s_n=\#G[n!] .
+\]
+Thus $V(0)=W(0)=0$ and $\deg V\le D$. If $s_n$ stabilizes at $S$, (1) is equivalent to $V=SX$, by comparing $\Delta W$ with $S$ and using $W(0)=0$.
+
+Form $Z_n=n^{1+\rho_n}P_n(1/n)/\Lambda_{n^{\rho_n+4}}$. Round a rational within $1/n$ of $n(Z_{n+1}-Z_n)$ to the nearest integer $k_n$, with any tie rule. The lattice error after scaling is $O_E(n^{-3})$ and
+$Z_n=W(n)+b_{r+1}/\Lambda+b_{r+2}/(n\Lambda)+O_E(n^{-2})$ by F56 (14). Consequently
+\[
+ k_n=\operatorname{nint}(V(n)+O_E(1/n)),\quad
+ \mathcal H_M=\{n\ge2:k_n\equiv n s_n\bmod M s_n\},\quad M\in\Z,\ M\ge2 . \tag{8}
+\]
+One can replace $s_n$ by $S_n$ of Step 1 on a common tail for all $M$. On (1) all large $n$ belong to every $\mathcal H_M$.
+\step{Divergent kernels on polynomial samples}
+Suppose $s_n\to\infty$ and $V\ne0$. For any fixed $M$ and nonconstant integral polynomial $n=n(j)\to\infty$, the indices $j$ with $n(j)\in\mathcal H_M$ have density zero.
+
+Recall that a polynomial with an irrational nonconstant coefficient is uniformly distributed modulo one. For irrational leading coefficient apply the exponential criterion, using geometric sums in degree one. In higher degree the squared normalized sum has limsup at most $1/H$ for each fixed $H$ by averaging $H$ translates, Cauchy--Schwarz and expansion of the square. The diagonal contributes $1/H$ while each nonzero fixed shift gives a lower degree difference with irrational leading coefficient. Endpoint costs are $O(H/N)$ before taking the limit. Split into residue classes modulo a common denominator for rational higher coefficients. This also proves the vector version when every nonzero integral combination passes the scalar criterion.
+
+For any fixed $L=s_m$, late hits require $k_n\in L\Z$. With an irrational nonconstant coefficient of $V$, upper frequency is at most $1/L$ by (8). For rational $V$, clear denominators by $b\ge1$. A hit requires $bV(n(j))-u\equiv0\bmod L$ for some integer $|u|\le b$. For any fixed nonconstant integral polynomial $F$ the fraction of roots modulo $L$ tends to zero as $L\to\infty$. Indeed fix $T$ and consider $T$ consecutive inputs. For $e=\deg F$ and $e+1$ distinct roots among them, Lagrange interpolation after clearing denominators gives $L$ dividing the leading coefficient times a nonzero Vandermonde product of absolute size at most $T^{e(e+1)/2}$. This is impossible for large $L$. Partition long intervals and then let $T$ grow. Apply this with $s_m\to\infty$. If $V=0$, late hits instead occur precisely at multiples of $M$.
+\step{Exact limiting frequencies on sparse samples}
+Let $A=\lfloor\log M\rfloor$, $t$ a fixed positive integer. Write $U_{M,t}$ for the limiting proportion of positive integers $j$ with $Mj^2+iA\in\mathcal H_M$ for all $1\le i\le t$. For sufficiently large $M$ the limit exists. On (1) it is one. Otherwise
+\[
+ U_{M,t}=\begin{cases}
+ (MS)^{-t}&s_n\to S<\infty,\quad\ell\ge t,\\
+ 0&\text{otherwise},
+ \end{cases}                                                         \tag{9}
+\]
+where $\ell$ is the largest irrational coefficient index of $P=V-SX$, zero for rational $P$. The infinite case follows from Step 7 and $0<A<M$.
+
+For finite $S$ and $P\ne0$, suppose $t\le\ell$. For any nonzero integer vector $w$, the first nonzero moment $\sum_{i=1}^t w_i i^b$ occurs at $b<t$ by Vandermonde invertibility. In $\sum_i w_iP(X+iA)$ the coefficient of $X^{\ell-b}$ is irrational. Lower terms of $P$ contribute zero to this coefficient by moment cancellation. Higher terms contribute rational quantities. Substituting $Mj^2$ and dividing by $MS$ preserves an irrational nonconstant coefficient. Step 7 gives joint uniform distribution modulo one. The hits require distance to zero at most $1/(2MS)+o(1)$ in each coordinate. Distance less than $1/(2MS)-\epsilon$ suffices eventually for each fixed $\epsilon>0$. Squeeze the box volumes.
+
+For $t>\ell$, the $\ell$-th difference $\Delta_A^\ell P$ has rational nonconstant coefficients with common denominator $b$ independent of integer $A$. Late hits at the first $\ell+1$ positions put $b\Delta_A^\ell P(A)$ within $2^\ell b$ of $M\Z$, by (8) and reduction of the nonconstant terms modulo $M$. But this expression is a polynomial in $A$ of degree $\deg P\ge1$ with nonzero leading coefficient, since the corresponding unit difference of the highest monomial at 1 is positive. Its magnitude diverges and is $o(M)$. Thus no such late hits occur. Consequently $U_{M,1}>1/M$ for arbitrarily large $M$ suffices, taking the limit in $j$ first.
+\step{No frequency assumption on a short progression}
+Another equivalent criterion for (1) is that for arbitrarily large fixed $M$ there are arbitrarily late progressions
+\[
+                   x,x+A,\ldots,x+DA\quad\text{in }\mathcal H_M .          \tag{10}
+\]
+If $s_n$ stabilizes but $P\ne0$, let $e=\deg P$, $a$ its leading coefficient. The $e$-th difference of $k_n-nS$ is divisible by $MS$ and within $2^e$ of $e!a A^e$. For large $M$ its absolute value is strictly between zero and $M$. For unbounded $s_n$ and nonzero $V$, take $e=\deg V$ and difference $k_n$ itself. The resulting integer is nonzero for large $M$, bounded with $M$ fixed, and divisible by $s_x\to\infty$. For $V=0$, two consecutive hits in the progression require $M\mid A$, impossible. Conversely (1) gives every sufficiently late progression.
+
+Any positive integer step tending to infinity with $A^D=o(M)$ works. The model $V=X+X^D$, $S=1$, $M=A^D$ succeeds on all multiples of $A$. The model $V=X+\sqrt2 X^D$, $S=1$ permits $D$ hits by (9), even though $V\ne X$. Both are polynomial models only. Antidifferencing $V/X$ gives a unique $W$ with $W(0)=0$.
+\step{Growth gap for individual exact equalities}
+Let $H=\{n\ge2:k_n=n s_n\}$. On failure of (1), either $H$ is finite or $V$ has degree $d\ge2$, positive leading coefficient, and for all sufficiently large $n<m$ in $H$,
+\[
+                  m\gg_E n^{1+2/(d-1)}.                               \tag{11}
+\]
+Consequently there are $O_E(1+\log\log(3X))$ hits up to $X$ on failure.
+
+For infinitely many hits use $s_n=V(n)/n+O(1/n)$. A linear or zero polynomial would force stabilization at a positive integral slope and (1), or no late hits. Otherwise $s_n\asymp_E n^{d-1}$ on hits. Distinct late hits give strictly increasing counts because the derivative of $V(x)/x$ is eventually bounded below positively. A divisible primary component would give $s_n\ge p^{v_p(n!)}$ at every index for some fixed prime, contradicting polynomial growth. Thus all primary components are finite, and Cassels--Tate alternation modulo divisibles gives paired lengths in each by F57 Step 1. Every strict jump in one prime now contributes a factor at least $p^2$.
+
+If a prime $p$ contributes between $n$ and $m$, the earlier kernel already contains a cyclic group of order $p^{v_p(n!)}$. Necessarily $p>n/d$ for all large hits. For $p\le\sqrt n$ the valuation is at least $\lfloor\sqrt n\rfloor$. For $\sqrt n<p\le n/d$, set $j=\lfloor n/p\rfloor\ge d$. If $j\ge2d$ then $p^j>n^d$, and otherwise $p>n/(2d)$ gives $p^j\gg_d n^d$. Both contradict the upper bound. Hence $m^{d-1}\gg_E s_m\ge p^2s_n\gg_E n^{d+1}$, proving (11). Iterate the logarithmic inequality starting sufficiently late.
+
+The paired model $G=\bigoplus_i(\Z/p_i)^2$, $V=X^3$, $k_n=n^3$ has exact hits at $n_i=\prod_{j\le i}p_j$ if $p_{i+1}$ is strictly between $n_i$ and $2n_i$ by Bertrand's postulate. This gives the sharp exponent two at $d=3$ and the stated counting order for abstract data. No realization as an elliptic curve is claimed.
+\bigskip\head{III. What a finite descent and a twist can certify}
+\step{An explicit gap for missed primary factors}
+Take $E_1=E$ and $E_2=E^{(2)}$. Assume for this step rank equality and finite $G_i$ on both. Put $B_i=b_{r_i}/\Lambda_i$, $H_i=\#G_i[m_i]=D_{m_i}/m_i^{r_i}$ with $m_i\ge1$ chosen separately. Suppose independent estimates give
+\[
+  9/10\le B_i/H_i\le11/10.
+\]
+Set $x_i=B_i/\#G_i$, $F(x,y)=(y^{-3}+x^4/y)/2$, and let $J$ be the larger of the two oriented values of $F$. If $H_i=\#G_i$ on both sides then
+\[
+ J\le \tfrac12((10/9)^3+(11/10)^4(10/9))<3/2.
+\]
+Otherwise $J>24$. Indeed by the paired cyclic decomposition in Step 10 the quotient $\#G_i/H_i=q_i^2$ is a square, even when the restricted pairing is degenerate. A missed factor gives $x_i\le11/40$ and $J\ge(40/11)^3/2>24$. If the analogous kernel sizes at $m_i p$ equal $H_i$ for all primes $p<P$ on both sides, then each nontrivial $q_i$ is at least $P$, by the cyclic decomposition. The lower bound becomes $(10P^2/11)^3/2$.
+
+For $u=\max x_i$, $v=\min x_i$, monotonicity gives $J=F(u,v)\ge F(x_i,x_i)=\cosh(3\log x_i)$ for each $i$. Thus $J\le1$ is exactly the formula for both curves. The gap only isolates a missed factor. Independent control of $J$ and exact normalization are still necessary for this approach.
+\step{Pairs on which the required bias follows}
+Write $C_t:y^2=x^3-t^2x$. Twisting by 2 interchanges the two curves $C_t,C_{2t}$ up to isomorphism for odd positive squarefree $t$. Put
+\[
+  T_j(t)=\sum_{y^2+jx^2+8z^2=t}(-1)^z,\qquad
+  A(t)=T_2(t),\quad B(t)=T_4(t)
+\]
+over all integer triples. By Tunnell's theorem (see Burungale--Tian, \href{https://arxiv.org/abs/2104.06732}{arXiv:2104.06732}), nonvanishing of $A(t),B(t)$ respectively is equivalent to nonvanishing of the corresponding central values on these curves. The rank-zero CM theorem of Burungale--Flach (\href{https://arxiv.org/abs/2206.09874}{arXiv:2206.09874}, Corollary 2 and its application over $\Q$) gives (1) and hence the bias in Step 5 for each nonvanishing case. This deduces bias from a known formula and cannot provide an independent proof of that formula.
+
+Their Corollary 3 also gives (1) with $o(H)$ exceptions among squarefree positive indices up to $H$ in classes $1,2,3\bmod8$. For $t\equiv1\bmod8$ both members work except for at most $o(H)+o(2H)=o(H)$ indices $t\le H$. By expanding the squarefree indicator the number of such $t$ before exclusions is
+\[
+ \frac{H}{8}\sum_{k\ {\rm odd}}\mu(k)/k^2+O(\sqrt H)=H/\pi^2+O(\sqrt H).
+\]
+Counting odd $t\le H$ and even $2t\le H$ gives a subset of relative density $1/4$ among all positive squarefree indices. This makes no independence assumption and gives no conclusion for primes alone.
+\step{The surviving orbits of two ternary forms}
+For any prime $p\equiv1\bmod8$ set $\epsilon=2^{(p-1)/4}\bmod p\in\{1,-1\}$ with the sign interpreted as an integer. We have
+\[
+ A(p)\equiv 8\,{\bf1}_{\epsilon(-1)^{(p-1)/8}=-1}\pmod {16},
+ \qquad
+ B(p)\equiv 8\,{\bf1}_{p\equiv9\bmod16}\pmod {16}.
+\]
+In particular, every prime $p\equiv9\bmod16$ with $\epsilon=1$ works for both orientations. A squarefree density theorem alone cannot establish this result on a set of prime indices.
+
+Write $p=a^2+8b^2$, $a,b>0$. Splitting in the norm-Euclidean ring $\mathbb Z[\sqrt{-2}]$ gives $p=a^2+2w^2$ uniquely up to signs, with $w=2b$ by reduction modulo 8. Since $(-1)^{(p-1)/4}=1$, the Legendre symbol of $a/(2b)$, a square root of $-2\bmod p$, equals $\epsilon$. Quadratic reciprocity gives $(b/p)=1$ by reducing $p$ modulo the odd part of $b$, and $(a/p)=(8/a)=(2/a)$ in Jacobi notation. Thus $\epsilon=(2/a)$. Reducing $a^2+8b^2$ modulo 16 yields $(-1)^b=\epsilon(-1)^{(p-1)/8}$.
+
+In $A(p)$ one has $x=2u$ by reduction modulo 8. The equation becomes $y^2+8u^2+8z^2=p$. When $uz\ne0$ and $|u|\ne|z|$, signs and interchange of $u,z$ give 0 or $\pm16$ per orbit. On the axes the total is $4(1+(-1)^b)$. The diagonal $|u|=|z|>0$ contributes $\pm8$ since $p=y^2+16u^2$ has exactly one solution in positive integers by unique factorization in $\mathbb Z[i]$ and $p\equiv1\bmod8$. This proves the first congruence. The second will follow in Step 14.
+
+In $B(p)$ again $x=2u$. Write $U$ for the unsigned count of $y^2+16u^2+8z^2=p$. Changing the signs of weights for odd $z$ gives $B(p)\equiv U-8{\bf1}_{b\ {\rm odd}}\bmod16$. Indeed when $u\ne0$ the change per sign orbit is a multiple of 16, and $u=0$ gives the unique representation from the first paragraph of this proof. The number of representations $R$ of $p=i^2+j^2+2k^2$ equals $2U$. Here $k$ is even, exactly one of $i,j$ is odd and the other is divisible by 4. The map $(i,j,k)\mapsto(i+j,i-j,2k)$ bijects these triples with representations of $2p$ by three squares having the last coordinate even. That coordinate is the unique even one. Gauss's three-square formula (for squarefree $2p\equiv2\bmod4$) gives $3R=r_3(2p)=12h(-8p)$, so $U=2h(-8p)$.
+\step{An explicit thin family and its prime density}
+For completeness, $h(-8p)\equiv0\bmod8$ for $\epsilon=1$ and $4\bmod8$ for $\epsilon=-1$. To see this, use the norm-Euclidean ring $\mathbb Z[\sqrt2]$ to write $p=u^2-2v^2$, with $u,v>0$ coprime (the unit $1+\sqrt2$ corrects the norm sign). As in the reciprocity calculation in Step 13, $\epsilon=(u/v\bmod p\,/p)=(u/p)(v/p)=(-2/u)$, using $u$ odd and $(2/p)=1$. In $K=\mathbb Q(\sqrt{-2p})$, write $\mathfrak p_2$ for the ramified prime over 2. It is nonprincipal as $x^2+2py^2=2$ is impossible. The element $2v+\sqrt{-2p}$ has norm $2u^2$ and its principal ideal is $\mathfrak p_2\mathfrak j^2$ with $N\mathfrak j=u$. Indeed the ideal and its conjugate have no common odd prime factor, since the difference divides out all candidates except primes over $2p$, and $p\nmid u$. Thus $[\mathfrak j]$ has order 4.
+
+   The 2-primary class group is cyclic. A class of order dividing 2 is fixed by conjugation, and has a conjugation-stable ideal representative. In fact if $\overline{\mathfrak a}=(\alpha)\mathfrak a$, then $N\alpha=1$ and $\alpha=\beta/\bar\beta$ with $\beta=1+\alpha$, or $\beta=\sqrt{-2p}$ if $\alpha=-1$. Use $(\beta)\mathfrak a$. Such ideals modulo principal ideals are generated by the two ramified primes, whose product is principal. The character $\chi(\mathfrak b)=(-2/N\mathfrak b)$ on ideals prime to 2 descends to classes since odd principal norms are $1,3\bmod8$, also after clearing an odd denominator. It is nontrivial by choosing a prime $\ell\equiv5\bmod8$ with $(\ell/p)=-1$ by Dirichlet's theorem. Then $\ell$ splits in $K$ and either prime above it has character $-1$. The kernel is the subgroup of squares, so an order-4 class belongs to it exactly when $8\mid h(-8p)$. Apply this to $\chi(\mathfrak j)=(-2/u)=\epsilon$. Combining with the unsigned count proves the second congruence.
+
+The prime criterion has natural density $1/16$ among primes. The Galois extension $M=\mathbb Q(\zeta_{16},\sqrt[4]2)$ has degree 16. Its cyclotomic subfield contains $\sqrt2$ and cannot contain $\sqrt[4]2$ since $\mathbb Q(\sqrt[4]2)$ is nonnormal. Above the automorphism $\zeta_{16}\mapsto\zeta_{16}^9$ exactly one lift fixes $\sqrt[4]2$. It fixes every root of $T^4-2$, hence forms a singleton conjugacy class. For $p\equiv9\bmod16$, fixing a fourth root modulo $p$ is equivalent to fixing them all and to $\epsilon=1$. Apply Chebotarev.
+
+An exact integer check of both congruences for the 2,384 primes $p\le100000,\ p\equiv1\bmod8$ found 595 meeting the simultaneous criterion and no discrepancy. We summed the coefficients through degree 100000 of $\sum_y q^{y^2}\sum_x q^{j x^2}\sum_z(-1)^z q^{8z^2}$ for $j=2,4$. The first three qualifying triples $(p,A,B)$ are $(73,8,-8),(89,-8,-8),(233,-8,-8)$. This check is supplementary.
+\step{A twist orbit with both ranks equal to two}
+Neither orientation has a rank-zero or rank-one partner in this example. For $d=561,1122$, use the usual full 2-descent map $(x,y)\mapsto(s,t)=(x,x-d)$ modulo squares. The points with $x=0,d$ give $(-1,-d),(d,2)$. The table gives two more points on each curve. A row encodes $mn(m^2-n^2)=dh^2$ and $(x,y)=(dm/n,d^2h/n^2)$.
+\[
+\begin{array}{rrrr|rr}d&m&n&h&s&t\\ \hline
+561&17&16&4&33&561\\561&33&16&28&17&33\\
+1122&25&8&10&561&33\\1122&297&128&1560&17&561\end{array}
+\]
+The four images for each $d$ are independent. The negative pair is separated by sign. For 561 the only nonempty product of positive pairs with square first coordinate multiplies all three and has second class 34. For 1122 the first coordinates are independent. Thus the rank is at least two.
+
+Selmer classes have support in $2,3,11,17,\infty$, and $s,t$ have matching signs at infinity. Multiplication by $(-1,-d)$ reduces the count to positive pairs. At each $p=3,11,17$ the images of the two torsion generators exhaust $C_d(\mathbb Q_p)/2$, of order four by the local open pro-$p$ subgroup and full 2-torsion. Independence follows from the two valuation coordinates. The following exact check counts 16 positive pairs remaining for each curve before the test at 2.
+ Take $s,t$ independently among the 16 divisors of 1122. With $i=v_p(t)$, $j=v_p(s)$ require $s(-1)^id^j$ and $t(-d)^i2^j$ squares locally (even valuation and square unit residue).
+
+For $d=561$, $(2,33)$ fails at 2 since $v_2(x)$ must be even. For negative valuation all three factors have the same valuation, and for positive valuation $x\pm d$ are units. For $d=1122$, $(1,34)$ fails. If $x$ is a square with valuation at most zero, $x-d$ has even valuation. Otherwise $x=4w^2$ with $w\in\mathbb Z_2$. The two factors $x\pm d$ must both have class 34, so $2w^2\pm561$ must both be 1 modulo 8, impossible by subtraction. No exceptional torsion image gives either forbidden local class. Each failure cuts the subgroup size by at least two, so restoring the sign gives at most 16 classes. The rational points already supply 16. The Kummer exact sequence proves rank 2 and $\Sha[2]=0$ on each curve.
+
+\textit{Checking the analytic orders.}
+
+The two Tunnell counts at 561 have respectively $(32,32),(16,16)$ triples by even and odd $z$, by direct enumeration of $|x|\le 17,\ |y|\le23,\ |z|\le8$. Thus both central values vanish. The base curves $C_1,C_2$ have conductors 32 and 64 and sign $+1$ (nonzero central values by Tunnell). The twists by fundamental discriminant 561 have conductors $N=32\cdot561^2,64\cdot561^2$ and sign $+1$ by the coprime quadratic twist formula since $561\equiv1\bmod8$. Hence both vanish to order at least two.
+
+Write $c=2\pi/\sqrt N$, and $a_m$ for the Dirichlet coefficients of the curve. Splitting the Mellin integral at its symmetry point and differentiating twice, the vanishing of $L(1),L'(1)$ gives
+\[
+ L''(1)=2\sum_{m\ge1}\frac{a_m}{m}F(cm),\qquad
+ F(x)=x\int_1^\infty e^{-xt}\log^2t\,dt
+ =(\log x+\gamma)^2+\frac{\pi^2}{6}
+ -2x\sum_{k\ge0}\frac{(-x)^k}{k!(k+1)^3}.
+\]
+The expansion subtracts the integral from 0 to 1 from the differentiated gamma integral. The Hasse bound at good primes $p\ge5$ gives $|a_{p^j}|\le(j+1)p^{j/2}\le p^j$, with zero coefficients at powers of the additive primes. Thus $|a_m|\le m$. Since $\log t\le t-1$, $F(x)\le2e^{-x}/x^2$. The tail beyond $M=9000$ is at most $4\cdot715^3e^{-M/715}/M^2<0.000062$ using $c>1/715$. For retained $x<18$ the omitted alternating series after $k=119$ contributes at most $2\cdot18^{121}/(120!\,121^3)<2\cdot10^{-53}$ to each $F$.
+At 48 decimal digits with interval arithmetic the retained sums lie in $(40.62489,40.62490)$ and $(90.71130,90.71131)$ respectively. Use $a_p=p-\#C_d(\F_p)+1$ at good primes, the quadratic Euler recurrence there, zero at bad prime powers and multiplicativity. The interval for Euler's constant is $[0.57721566490153286060,0.57721566490153286061]$. Adding both errors gives
+\[
+ 40.6248<L''(C_{561},1)<40.6250,\qquad
+ 90.7112<L''(C_{1122},1)<90.7114 .
+\]
+The computational claims use the accompanying \texttt{pair.py} and interval library. Rank two forces every prime Selmer corank to be at least two. This rules out the premise that every orbit under twisting by 2 has a member of rank or prime Selmer corank at most one. It leaves odd primary factors and the two exact leading identities unresolved here.
+\clearpage\head{IV. The marked curve and a possible split pair of zeros}
+\step{A disk count independent of rank equality}
+Return to $E:y^2=x^3-7585x$ with $A=\sqrt{32\cdot7585^2}/(2\pi)$. Use the two sign changes of F57 Step 17, its notation $f$, and
+\[
+ F(z)=A^z\Gamma(1+z)L(E,1+z)=2\int_0^\infty f(t)\cosh(zt)\,dt=\sum c_j z^j .
+\]
+Here $F$ replaces the function of Step 11. F49 Step 17 supplies $c_0=0$, $\Lambda=4\Omega R>246$ and $|2c_2|, |24(c_4-\Lambda)|<10^{-1894}$ as inherited inputs. We do not import an earlier zero count.
+Let $m_j=2\int_0^\infty t^{2j}f(t)\,dt=(2j)!c_{2j}$. Write $0<d<e$ for the squares of the sign-change locations. Then
+\[
+ m_{j+2}>(d+e)m_{j+1}-de\,m_j \qquad(j\ge0)
+\]
+by integration against $t^{2j}(t^2-d)(t^2-e)$. Here $m_0=0$ and $m_2>0$. In particular $m_2>e m_1$ for either sign of $m_1$, and induction yields $m_{j+1}>e m_j$ for all $j\ge1$. Thus every coefficient from $c_4$ onward of even degree is strictly positive.
+
+For an explicit disk use the standard elliptic Euler factors and Hasse bound. With $h=4/5$ and $\sigma=1/2+h=13/10$, the inert good primes $p\equiv3\pmod4$ have trace zero by pairing $x$ with $-x$ in the character sum. Their real factors are below one. The bad primes 2, 5, 37 and 41 have additive reduction by their conductor exponents. Bounding the good factors and permitting extra factors at 37 and 41 gives
+\[
+ L(1+h)\le\prod_{p\equiv1\ (4),\,p\ne5}(1-p^{-\sigma})^{-2}
+ \le \zeta(\sigma)L(\sigma,\chi_{-4})(1-2^{-\sigma})(1-5^{-\sigma})^2 .
+\]
+The second inequality discards a product of factors $1-p^{-2\sigma}$ for inert primes. The alternating series gives $L(\sigma,\chi_{-4})<1$, the integral test gives $\zeta(\sigma)\le13/3$, and log-convexity gives $\Gamma(1+h)\le1$. Since $A<7000$ and $7000^4<1200^5$,
+\[
+ 0<F(h)<1200(13/3)(3/5)(8/9)^2<2500 .
+\]
+Define $D(w)=F(\sqrt w)/w=c_2+c_4 w+w^2 B(w)$ by analytic continuation. Coefficient positivity gives
+\[
+ \sup_{|w|\le h^2}|B(w)|\le (F(h)+|c_2|h^2)/h^6<9541 .
+\]
+The F49 input gives $c_4>245.99$. On $|w|=(3/20)^2$, $9541|w|<215$. Thus $|c_2+w^2B(w)|<c_4|w|$. Rouch\'e gives exactly one simple zero of $D$ inside, necessarily real. When $c_2\ne0$, repeating the comparison at $|w|=|c_2|/245$ puts that zero strictly inside this smaller circle, with sign opposite $c_2$ by the equation for $D$. Consequently the only alternatives inside $|z|<3/20$ are a quadruple central zero if $c_2=0$ or a double central zero together with a simple pair $\pm z_*$ where $|z_*|<4.52\cdot10^{-949}$. The pair is real for $c_2<0$ and purely imaginary for $c_2>0$.
+
+A zero count on the larger circle cannot distinguish these alternatives. Excluding off-line zeros alone would still leave the imaginary pair.
+\step{Two coefficients from positive measures}
+
+Now choose any $1/2<h<2$, independent of the disk calculation. Set $x=\cosh(ht)$, let $\mu$ be the pushforward of $2f(t)\,dt$, and write $1<a<b$ for the two sign locations in this coordinate. Put
+\[
+ P(x)=(x-a)(x-b),\qquad \nu=P\mu\ge0,\qquad M=\int x\,d\mu=F(h).
+\]
+The inputs are $a,b$ and $F(jh)$ for $0\le j\le2n+2$, with $n\ge1$. The theorem is conditional on these inputs being known exactly. Since $F(jh)=\int T_j(x)\,d\mu$, the Chebyshev polynomials determine the power moments of $\mu$ through $2n+2$ and hence $\nu_0,\ldots,\nu_{2n}$, where $\nu_j=\int x^j\,d\nu$.
+
+For a positive measure $\eta$ on $[1,\infty)$ write $J_\eta(u)=\int (x+u)^{-1}\,d\eta$. Polynomial division and $\mu_0=0$ yield
+\[
+ \int\frac{d\mu(x)}{x+u}=\frac{J_\nu(u)-M}{(u+a)(u+b)}.
+\]
+Let $r(u)=\operatorname{arcosh}u$. For any real $\lambda$,
+\[
+ \begin{split}
+ c_2&=\int_1^\infty W_{\rm quad}(u)(M-J_\nu(u))\,du,\qquad
+ W_{\rm quad}(u)=\frac{r(u)}{h^2(u+a)(u+b)},\\
+ c_4+\lambda c_2&=\int_1^\infty W_\lambda(u)(M-J_\nu(u))\,du,\qquad
+ W_\lambda(u)=\frac{r(u)(r(u)^2-\pi^2+6\lambda h^2)}{6h^4(u+a)(u+b)}.
+ \end{split} \tag{12}
+\]
+For the proof, each of $g(x)=\operatorname{arcosh}^2(x)/(2h^2)$ and $g(x)=\operatorname{arcosh}^4(x)/(24h^4)$ extends analytically off $(-\infty,-1]$. The square removes the branch at 1. On the upper lip at $-u$, the inverse hyperbolic cosine has value $r(u)+i\pi$. Cauchy's formula subtracted at 1 gives
+\[
+ g(x)=\frac1\pi\int_1^\infty \Im g(-u+i0)
+ \left(\frac1{1+u}-\frac1{x+u}\right)du .
+\]
+Indeed the outer contour contributes $O(\log^4 R/R)$ and the inner endpoint is bounded. The first two imaginary parts divided by $\pi$ are $r/h^2$ and $r(r^2-\pi^2)/(6h^4)$. The subtracted kernel is bounded by $(x-1)/(1+u)^2$, so the finite first absolute moment justifies integration. This proves (12).
+For each $u\ge1$ the elementary bounds
+\[
+ \frac{\nu_0^2}{\nu_1+u\nu_0}\le J_\nu(u)\le\frac{\nu_0}{1+u}
+\]
+follow by Cauchy--Schwarz and the support restriction. In (12) both weights are nonnegative for $\lambda\ge\pi^2/(6h^2)$. Substitution of the upper bound then gives lower bounds for both coefficient expressions and conversely. Only the first two moments of $\nu$ are needed for these bounds. They do not force either endpoint equality. The additional quadrature proposals in the working notes are separate from this argument.
+\bigskip\head{V. Local generation and global exclusions}
+\step{The local quotient on the marked curve}
+Let $P_1=(-81,288)$, $P_2=(-49,504)$, $P_3=(-41,492)$ and $P_4=(-4,174)$. For $p\ge5351$, the model has good reduction since $7585=5\cdot37\cdot41$ and $\Delta=64\cdot7585^3$. Write $N_p=\#E(\mathbf F_p)$. The point $(0,0)$ forces $N_p$ even. Hasse gives $0<N_p<2p$, so $p\nmid N_p$. Write $E_k$ for the kernel of reduction modulo $p^k$. The formal logarithm identifies $E_k$ with $p^k\mathbf Z_p$ for $k\ge1$, with $\log_E(t)\equiv t\bmod p^2$ on $E_1$, where $t=-x/y$. Thus $pE_1=E_2$. The reduction sequence gives
+\[
+ E(\mathbf Q_p)/pE(\mathbf Q_p)\simeq E_1/E_2\simeq \mathbf F_p.
+\]
+Indeed, multiplication by $p$ is bijective on the reduction group, so $E_1$ surjects onto the quotient with kernel $pE_1$. An explicit coordinate for the quotient is
+\[
+ \lambda_p(P)=N_p^{-1}\frac{t([N_p]P)}p\bmod p.
+\]
+It restricts to $t(P)/p\bmod p$ on $E_1$. If $p\nmid n$ and $[n]\bar P=O$, the same formula holds with $n$ in place of $N_p$, by additivity. This permits a different witness $n$ for each point. Nonzero image for any point implies surjectivity.
+\step{The first point generates at 77,791 primes}
+
+Let $\psi_n$ denote the usual division polynomial. For these four points $2y$ is a unit at all primes under consideration. For $p\nmid n$, $p\mid\psi_n(P)$ detects $[n]\bar P=O$. In this case $v_p(t([n]P))=v_p(\psi_n(P))$. Indeed, $\phi_n=x\psi_n^2-\psi_{n-1}\psi_{n+1}$ is a unit because $[n\pm1]\bar P=\pm\bar P\ne O$. The identity $\omega_n^2=\phi_n^3-7585\phi_n\psi_n^4$ makes $\omega_n$ a unit too, and $t([n]P)=-\phi_n\psi_n/\omega_n$. Hence a single pair
+\[
+ p\nmid n,\qquad \psi_n(P)\equiv p u\bmod p^2,\quad u\ne0\bmod p
+\]
+certifies the claim at $p$. The residue $u$ need not equal $\lambda_p(P)$.
+
+In particular the exact obstruction to a nonzero image among the four marked points is
+\[
+ p^2\mid\gcd_{1\le i\le4}\psi_{N_p}(P_i).
+\]
+Torsion contributes zero because the reduction group has order prime to $p$ and $E_1$ is torsion-free. Under the supplied basis hypothesis this simultaneous condition is equivalent to zero image of all $E(\mathbf Q)$. A single vanishing test cannot certify the obstruction. For instance, outside the target range at $p=29$, $N_p=40$ and the first two division polynomial quotients modulo 29 are 0 and 11.
+In \texttt{checks/witnesses.tsv} each row lists $p,n,u$ for $P_1$. For $p\equiv3\bmod4$ try $p+1$. Otherwise write $p=a^2+b^2$ and try $p+1\pm2a,p+1\pm2b$. No trace formula is needed as each witness is checked directly. For every prime $5351\le p\le10^6$ the standard recurrences modulo $p^2$ give a successful row. For example $5351,5352,168$ gives $\lambda_{5351}=470$ by direct addition. A second computation using affine addition in local charts confirmed all 77,791 nonzero coordinates. The two searches chose different indices at four primes, first at 12113, where indices 11920 and 12218 both give 7422. See the comparison in \texttt{records/H.md}.
+
+Thus the localization of $P_1$ generates the quotient throughout the tested range. This does not exclude any global $\Sha[p]$ on its own. No assertion for all larger primes follows.
+\step{The next twelve global tests}
+Use the next twelve consecutive primes after 5231. For the least prime $q\equiv1\bmod p$, $m_j$ denotes the sum of rounded vector entries weighted by $\binom nj$ at index $n$, reduced modulo $p$. The four point and six pair evaluations determine the separate matrix $H_q$ by half-polarization. See \texttt{records/finite58.md}. In each case
+\[
+ m_0=m_1=m_2=m_3=0,\qquad m_4=4(a_q-2)\det H_q\ne0\pmod p .
+\]
+\begin{center}
+\small\setlength{\tabcolsep}{4pt}
+\begin{tabular}{rrrrr@{\quad}rrrrr}
+\toprule
+$p$&$q$&$a_q$&$m_4$&$\det H_q$&$p$&$q$&$a_q$&$m_4$&$\det H_q$\\\midrule
+5233&115127&0&4068&2108&5297&74159&0&204&2623\\
+5237&41897&-118&822&1373&5303&10607&0&1702&1113\\
+5261&31567&0&5143&1330&5309&42473&346&2536&3428\\
+5273&63277&-378&314&201&5323&53231&0&3050&3611\\
+5279&10559&0&3702&857&5333&10667&0&5306&670\\
+5281&31687&0&903&4508&5347&32083&0&1038&1207\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The worst rational allowance was below $0.000003910$ grid units, against a fixed ceiling $0.000010$. Every row was retained. Lean checks the supplied reduced vectors and the determinant congruences. Identification with modular symbols uses the inherited Gaussian, period and grid hypotheses. The transfer in F31 Steps 1--5, equation (1), uses the nonzero fourth residue. Determinant agreement is a separate test.
+
+\textbf{Conditional consequence.} Assuming the F31 transfer, those identifications and all previous exclusions including the small primes, the interval contains 536 consecutive primes from 1021 to 5347. Thus $G=\Sha(E/\Q)$ satisfies $G[p]=0$ for $p<5351$, including the earlier small primes. If $G$ is finite and nontrivial, pairing gives $\#G\ge5351^2=28\,633\,201$. Returning to F53 notation $S_n=\#G[n]$, we have $S_{j!}=1$ through $5350$, so F53 Step 6 gives
+\[
+ \boxed{\quad R_j(j!)-1/j\le Y_{2^j}\qquad(50\le j\le5350).\quad}
+\]
+No vanishing of $c_2$ is needed for this finite range.
+
+A separate proposed check at $p=5233,q=188473$ is invalid. Although $q+1-86=36p$, the residue of $q-1$ modulo $p$ is 84. We reject this extra check. The least-prime row at $q=115127$ is unaffected.
+
+\textbf{Open obligations.} The first remaining global prime here is 5351. This interval does not reach $J_{13}=8192$ in F54. The marked analytic problem still needs exact vanishing and an exact leading term. For the uniform problem prove a positive limiting bias in Step 5 from independent arithmetic, or establish the progressions of Step 9. The finite checks above do not give either conclusion.
+\clearpage
+\fancyhead[L]{\small\color{sea}APPENDIX\quad / \quad F57 AS RECORDED}
+\setcounter{itemno}{0}
+\input{history/argument57.inc}
+\end{document}

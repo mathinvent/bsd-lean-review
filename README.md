@@ -1,15 +1,14 @@
-# BSD research and Lean review
+# Birch and Swinnerton-Dyer research record
 
-Andrew S. Rice · Private working record
+Andrew S. Rice · F58 · 26 December 2026
 
-**[F57 · Prime powers and the leading coefficient](https://github.com/mathinvent/bsd-lean-review/releases/tag/F57)** is the latest research round. Full Birch–Swinnerton-Dyer remains unproved here.
+**Full BSD remains open in this work.** The new argument reduces the uniform leading-term problem to a strict positive bias for a bounded sequence on each elliptic curve over Q. Equations (7) and (10) are equivalent tests. Neither required arithmetic assertion is established here.
 
-* [Research summary](F57-progress.md) and [F57 guide](F57.md)
-* [Claims ledger](F57-claims.tsv) and [Lean scope](F57-formal.md)
-* [Cumulative paper](BSD-F57-Validation.pdf) and [source project](BSD-F57-Overleaf.zip)
-* [Review archive](BSD-F57-Review.zip) and [release digests](F57-SHA256SUMS.txt)
+Read the [paper](BSD-F58-Validation.pdf), [results and open obligations](F58-progress.md), [claim ledger](F58-claims.tsv) and [formalization limits](F58-formal.md). The cumulative manuscript includes the previous text. The 40 Lean declarations cover auxiliary implications, inequalities and finite identities. A computational local generation test and a conditional global transfer have separate scopes.
 
-The release holds the complete checkpoint, including the earlier archive. Download the project for the actual directory structure and pinned Lean dependencies. The flattened root files are reading copies. Lean checked 42 declarations including 24 finite checks for twelve additional primes. The arithmetic and analytic reductions still require independent estimates.
+## Reproduction
 
-[Previous release F56](https://github.com/mathinvent/bsd-lean-review/releases/tag/F56) · [All releases](https://github.com/mathinvent/bsd-lean-review/releases)
-
+* [F58 release](https://github.com/mathinvent/bsd-lean-review/releases/tag/F58) includes the checkpoint with prior provenance. Compare the four asset digests with [F58-SHA256SUMS.txt](F58-SHA256SUMS.txt).
+* Extract [BSD-F58-Review.zip](BSD-F58-Review.zip) for the complete Lean project, logs, signed vectors, independent reports and replay scripts. [BSD-F58-Overleaf.zip](BSD-F58-Overleaf.zip) also contains the exploratory panels. See [F58.md](F58.md).
+* Standalone files prefixed F58 are inspection copies. Build inside the extracted project so imports and relative paths are preserved. The raw traces, isolation results and expanded determinant checks are included.
+* Previous release [F57](https://github.com/mathinvent/bsd-lean-review/releases/tag/F57). Earlier tagged work remains available with its original assumptions.

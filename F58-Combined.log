@@ -1,0 +1,40 @@
+'F58.sublinear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F58.stationWindow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F58.farDerivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F58.jumps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F58.phaseBias' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F58.delayRecover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F58.noSmallMultiple' depends on axioms: [propext]
+'F58.pairedJump' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F58.gapDen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F58.gapFloor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F58.momentRec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F58.diskMajorant' does not depend on any axioms
+'F58.localBound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'F58.pointTable' depends on axioms: [propext]
+'F58.excludedAux' does not depend on any axioms
+'F58.threshold' depends on axioms: [propext]
+'F58.at5233' does not depend on any axioms
+'F58.ratio5233' does not depend on any axioms
+'F58.at5237' does not depend on any axioms
+'F58.ratio5237' does not depend on any axioms
+'F58.at5261' does not depend on any axioms
+'F58.ratio5261' does not depend on any axioms
+'F58.at5273' does not depend on any axioms
+'F58.ratio5273' does not depend on any axioms
+'F58.at5279' does not depend on any axioms
+'F58.ratio5279' does not depend on any axioms
+'F58.at5281' does not depend on any axioms
+'F58.ratio5281' does not depend on any axioms
+'F58.at5297' does not depend on any axioms
+'F58.ratio5297' does not depend on any axioms
+'F58.at5303' does not depend on any axioms
+'F58.ratio5303' does not depend on any axioms
+'F58.at5309' does not depend on any axioms
+'F58.ratio5309' does not depend on any axioms
+'F58.at5323' does not depend on any axioms
+'F58.ratio5323' does not depend on any axioms
+'F58.at5333' does not depend on any axioms
+'F58.ratio5333' does not depend on any axioms
+'F58.at5347' does not depend on any axioms
+'F58.ratio5347' does not depend on any axioms
