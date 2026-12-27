@@ -1,0 +1,11 @@
+# Lean verification for F59-Signed
+
+On 27 December 2026 the project was run on the existing BSD verification Sprite in a separate signed-averages project. The preparation helper resolved Lean 4.37.1. Mathlib is pinned by lake-manifest.json. The 12 vector and determinant statements in each group were recovered from interrupted work. Their three source files and Moments.lean were matched by SHA-256 against the local regeneration. F59-Signed leaves the separate residue project untouched.
+
+From this directory, with the pinned dependencies available, run `lake exe cache get` if needed and `bash run.sh`. The build targets PaperAudit explicitly. The isolation helper uses the bundled check_claims.py routines, one importing process per expected proposition. It checks the declaration against a sibling expected file with warnings treated as errors and records the transitive axioms. See modules.json, Combined.lean, total.log and separate.jsonl. A second build in an empty project directory sharing only the dependency checkout reproduced the exact source list and individual results. See rebuild.log. This is a rebuild of the audit modules. Mathlib itself was reused.
+
+36 declarations were accepted, 25 with no axioms reported. The remaining axiom names are propext, Classical.choice and Quot.sound. The Grid and Diagonal notes map nine results to Steps 4–5 and 13–14. In gridNoLateJumps the sequence is the sum of the weights with the vanishing error removed. It has the same limit. In diagonalHit the limit is the normalized limit from Step 14.
+
+Layers.firstOdd checks the integer parity and size step in Step 18. Layers.depthBound checks its last contradiction. The actual declarations are in namespace F59. finiteThreshold checks the square in Step 19. The 24 at and ratio statements check the first five binomial sums of the supplied vectors and the expanded determinants, congruences and nonvanishing. The separate Python checks bind the inputs to the matrix and vector data.
+
+No result here formalizes all of a proof of BSD, identification of the arithmetic inputs, prime scheduling, integrality over a localized ring, the mean reconstruction, or the external December proof. No analytic or arithmetic hypothesis in the paper becomes unconditional because a scalar implication compiled.
